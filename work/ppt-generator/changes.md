@@ -151,6 +151,11 @@
   变更内容：新增 PPTX 生成逻辑、依赖与单测
   影响范围：/code/ppt-generator/lib/pptx/builder.ts、/code/ppt-generator/tests/unit/pptx-builder.test.ts、/code/ppt-generator/package.json、/code/ppt-generator/bun.lock
   需要复核的点：图片来源与字体样式在不同环境的兼容性
+- 日期：2026-01-15
+  原因：执行 T038 PPTX API
+  变更内容：实现 PPTX 生成与下载 API，并补充单元测试覆盖
+  影响范围：/code/ppt-generator/app/api/pptx/generate/route.ts、/code/ppt-generator/app/api/pptx/[jobId]/route.ts、/code/ppt-generator/tests/unit/pptx-api.test.ts
+  需要复核的点：下载响应头与错误码对前端提示的影响
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
