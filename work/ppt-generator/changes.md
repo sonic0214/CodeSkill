@@ -76,6 +76,11 @@
   变更内容：新增 Markdown 到 Outline 的解析逻辑与单元测试
   影响范围：/code/ppt-generator/lib/outline/parse.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts
   需要复核的点：解析规则需与设计保持一致
+- 日期：2026-01-15
+  原因：执行 T014 页数校验
+  变更内容：新增大纲页数校验逻辑与单元测试
+  影响范围：/code/ppt-generator/lib/outline/validate.ts、/code/ppt-generator/tests/unit/outline-validate.test.ts
+  需要复核的点：提示文案需保持一致
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
