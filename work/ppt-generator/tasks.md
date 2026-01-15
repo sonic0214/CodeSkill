@@ -29,7 +29,7 @@ description: "功能实现任务清单"
 
 - [x] T001 按设计创建 `/code/ppt-generator/` 结构
 - [x] T002 初始化 Next.js + Tailwind（使用 bun，路径：`/code/ppt-generator/`）
-- [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/ppt-generator/`）
+- [x] T003 [P] 配置 lint/format 与测试运行器（`/code/ppt-generator/`）
 - [ ] T004 [P] 添加环境变量示例（`/code/ppt-generator/.env.example`）
 
 ---
