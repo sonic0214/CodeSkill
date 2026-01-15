@@ -59,7 +59,7 @@ description: "功能实现任务清单"
 ### 用户故事 1 的测试（强制 TDD，MECE）
 
 - [x] T010 [P] [US1] API 测试：/api/outline/parse（`/code/ppt-generator/tests/unit/outline-parse.test.ts`）
-- [ ] T011 [P] [US1] 集成测试：parse+validate（`/code/ppt-generator/tests/integration/outline-validate.test.ts`）
+- [x] T011 [P] [US1] 集成测试：parse+validate（`/code/ppt-generator/tests/integration/outline-validate.test.ts`）
 - [ ] T012 [P] [US1] E2E 测试：markdown→outline 展示（`/code/ppt-generator/tests/e2e/outline-flow.spec.ts`）
 
 ### 用户故事 1 的实现

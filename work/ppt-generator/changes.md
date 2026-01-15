@@ -61,6 +61,11 @@
   变更内容：新增 /api/outline/parse 的测试占位
   影响范围：/code/ppt-generator/tests/unit/outline-parse.test.ts
   需要复核的点：待启用测试断言
+- 日期：2026-01-15
+  原因：执行 T011 集成测试骨架
+  变更内容：新增 outline 解析与校验的集成测试占位
+  影响范围：/code/ppt-generator/tests/integration/outline-validate.test.ts
+  需要复核的点：待启用测试断言
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
