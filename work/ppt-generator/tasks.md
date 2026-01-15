@@ -119,7 +119,7 @@ description: "功能实现任务清单"
 - [x] T037 [US3] 实现 PPTX 生成（`/code/ppt-generator/lib/pptx/builder.ts`）
 - [x] T038 [US3] 实现 PPTX 生成与下载 API（`/code/ppt-generator/app/api/pptx/generate/route.ts`, `/code/ppt-generator/app/api/pptx/[jobId]/route.ts`）
 - [x] T039 [US3] 实现 PromptEditor、JobProgress、DownloadPanel 与页面流程（`/code/ppt-generator/components/PromptEditor.tsx`, `/code/ppt-generator/components/JobProgress.tsx`, `/code/ppt-generator/components/DownloadPanel.tsx`, `/code/ppt-generator/app/page.tsx`）
-- [ ] CR05 阶段 5 代码评审（覆盖 US3 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR05.md`，模板：`work/_templates/code-review.md`；通过后进入收尾阶段）
+- [x] CR05 阶段 5 代码评审（覆盖 US3 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR05.md`，模板：`work/_templates/code-review.md`；通过后进入收尾阶段）
 
 **检查点**：用户故事 3 可独立运行与测试，且代码评审通过
 

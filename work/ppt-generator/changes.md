@@ -161,6 +161,11 @@
   变更内容：补充提示词生成、图片生成与下载流程 UI，并更新端到端测试
   影响范围：/code/ppt-generator/components/PromptEditor.tsx、/code/ppt-generator/components/JobProgress.tsx、/code/ppt-generator/components/DownloadPanel.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/tests/e2e/full-flow.spec.ts
   需要复核的点：前端状态机与 API 错误提示一致性
+- 日期：2026-01-15
+  原因：执行 CR05 阶段 5 代码评审
+  变更内容：新增阶段 5 代码评审记录
+  影响范围：work/ppt-generator/reviews/CR05.md
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
