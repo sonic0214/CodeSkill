@@ -43,8 +43,8 @@ export function OutlineEditor({ outline, warnings }: OutlineEditorProps) {
               </div>
               {slide.bullets.length > 0 ? (
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
-                  {slide.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                  {slide.bullets.map((bullet, bulletIndex) => (
+                    <li key={`${slide.id}-${bulletIndex}`}>{bullet}</li>
                   ))}
                 </ul>
               ) : (

@@ -48,4 +48,17 @@ describe("/api/outline/parse", () => {
     expect(data.outline.slides).toHaveLength(1);
     expect(data.warnings).toEqual([]);
   });
+
+  it("rejects empty markdown", async () => {
+    const response = await POST(
+      new Request("http://localhost/api/outline/parse", {
+        method: "POST",
+        body: JSON.stringify({ markdown: "   " }),
+      }),
+    );
+
+    expect(response.status).toBe(400);
+    const data = await response.json();
+    expect(data.error).toBe("Markdown is required");
+  });
 });

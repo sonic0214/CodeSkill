@@ -26,7 +26,16 @@ export async function POST(request: Request) {
     });
   }
 
-  const outline = parseMarkdownToOutline(payload.markdown);
+  const markdown = payload.markdown.trim();
+
+  if (!markdown) {
+    return new Response(JSON.stringify({ error: "Markdown is required" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const outline = parseMarkdownToOutline(markdown);
   const validation = validateOutline(outline);
   const responseBody = JSON.stringify({
     outline,

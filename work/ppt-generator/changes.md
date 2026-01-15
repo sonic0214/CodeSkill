@@ -96,6 +96,16 @@
   变更内容：新增阶段 3 代码评审记录
   影响范围：work/ppt-generator/reviews/CR03.md
   需要复核的点：低优先级缺陷待跟进
+- 日期：2026-01-15
+  原因：修复 CR03 低优先级问题
+  变更内容：大纲 API 增加空白校验，OutlineEditor 列表 key 调整，并更新评审结论
+  影响范围：/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/reviews/CR03.md
+  需要复核的点：无
+- 日期：2026-01-15
+  原因：调整技能指引
+  变更内容：强化测试失败自动修复与评审问题闭环
+  影响范围：skills/verification-before-completion/SKILL.md、skills/vibe-code-review/SKILL.md
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

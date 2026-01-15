@@ -30,12 +30,20 @@ BEFORE claiming any status or expressing satisfaction:
 2. RUN: Execute the FULL command (fresh, complete)
 3. READ: Full output, check exit code, count failures
 4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
+   - If NO: Fix the issue, re-run verification, repeat until pass or you must stop
    - If YES: State claim WITH evidence
 5. ONLY THEN: Make the claim
 
 Skip any step = lying, not verifying
 ```
+
+## Failure Handling (Required)
+
+If verification fails:
+- Enter systematic debugging immediately
+- Fix the cause, not the symptom
+- Re-run the same verification command
+- Repeat until it passes or you explicitly report the blocking reason
 
 ## Common Failures
 
