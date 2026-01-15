@@ -28,6 +28,7 @@ description: "功能实现任务清单模板"
 - [ ] T001 按设计创建 `/code/<project>/` 结构
 - [ ] T002 初始化 Next.js + Tailwind（`/code/<project>/`）
 - [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/<project>/`）
+- [ ] CR01 阶段 1 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/<feature>/reviews/CR01.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 2）
 
 ---
 
@@ -39,8 +40,9 @@ description: "功能实现任务清单模板"
 - [ ] T005 [P] 实现共享 schema/types（`/code/<project>/lib/schema.ts`）
 - [ ] T006 [P] 搭建 JobStore 抽象（`/code/<project>/lib/jobstore/`）
 - [ ] T007 配置环境变量示例（`/code/<project>/.env.example`）
+- [ ] CR02 阶段 2 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/<feature>/reviews/CR02.md`，模板：`work/_templates/code-review.md`；通过后进入用户故事阶段）
 
-**检查点**：基础能力完成后，用户故事可并行推进
+**检查点**：基础能力完成且代码评审通过后，用户故事可并行推进
 
 ---
 
@@ -61,8 +63,9 @@ description: "功能实现任务清单模板"
 - [ ] T013 [P] [US1] 实现 [module]（`/code/<project>/lib/...`）
 - [ ] T014 [US1] 实现 [API]（`/code/<project>/app/api/...`）
 - [ ] T015 [US1] 实现 [UI]（`/code/<project>/components/...`）
+- [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/<feature>/reviews/CR03.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 4）
 
-**检查点**：用户故事 1 可独立运行与测试
+**检查点**：用户故事 1 可独立运行与测试，且代码评审通过
 
 ---
 
@@ -83,8 +86,9 @@ description: "功能实现任务清单模板"
 - [ ] T023 [P] [US2] 实现 [module]（`/code/<project>/lib/...`）
 - [ ] T024 [US2] 实现 [API]（`/code/<project>/app/api/...`）
 - [ ] T025 [US2] 实现 [UI]（`/code/<project>/components/...`）
+- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/<feature>/reviews/CR04.md`，模板：`work/_templates/code-review.md`；通过后进入下一阶段）
 
-**检查点**：用户故事 2 可独立运行与测试
+**检查点**：用户故事 2 可独立运行与测试，且代码评审通过
 
 ---
 
@@ -96,12 +100,13 @@ description: "功能实现任务清单模板"
 - [ ] TXXX 代码清理与重构
 - [ ] TXXX 跨故事性能优化
 - [ ] TXXX 安全加固
+- [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/<feature>/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---
 
 ## 依赖与执行顺序
 
-- 初始化（阶段1）→ 基础能力（阶段2）→ 用户故事（阶段3+）→ 收尾（最终）
+- 初始化（阶段1）→ 代码评审 → 基础能力（阶段2）→ 代码评审 → 用户故事（阶段3+，每阶段结束代码评审）→ 收尾（最终）
 - 每个用户故事内：测试先行 → 实现 → 验证 → 检查点
 
 ## 并行机会

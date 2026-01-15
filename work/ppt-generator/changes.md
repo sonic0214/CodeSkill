@@ -16,6 +16,16 @@
   变更内容：引入 Vitest/RTL/jsdom 与 Prettier，新增测试与配置
   影响范围：/code/ppt-generator
   需要复核的点：无
+- 日期：2026-01-15
+  原因：流程加入阶段性代码评审
+  变更内容：在任务清单与模板中加入每阶段完成后的代码评审检查点
+  影响范围：work/ppt-generator/tasks.md、work/_templates/task.md
+  需要复核的点：无
+- 日期：2026-01-15
+  原因：补充代码评审输出格式
+  变更内容：新增代码评审模板与评审输出目录，并在任务清单标注产出路径
+  影响范围：work/_templates/code-review.md、work/ppt-generator/reviews/、work/ppt-generator/tasks.md、work/_templates/task.md
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
