@@ -27,3 +27,4 @@
 - 最近完成：T004B package.json 名称已修正
 - 最近完成：T005 API 路由骨架已搭建
 - 最近完成：T006 schema/types 已实现
+- 最近完成：T007 JobStore 抽象已完成

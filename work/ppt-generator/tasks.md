@@ -43,7 +43,7 @@ description: "功能实现任务清单"
 
 - [x] T005 搭建 API 路由骨架（`/code/ppt-generator/app/api/`）
 - [x] T006 [P] 实现共享 schema/types（`/code/ppt-generator/lib/schema.ts`）
-- [ ] T007 [P] 搭建 JobStore 抽象（`/code/ppt-generator/lib/jobstore/fs.ts`）
+- [x] T007 [P] 搭建 JobStore 抽象（`/code/ppt-generator/lib/jobstore/fs.ts`）
 - [ ] CR02 阶段 2 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR02.md`，模板：`work/_templates/code-review.md`；通过后进入用户故事阶段）
 
 **检查点**：基础能力完成且代码评审通过后，用户故事可并行推进

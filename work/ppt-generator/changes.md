@@ -46,6 +46,11 @@
   变更内容：新增 `lib/schema.ts` 与 schema 单测
   影响范围：/code/ppt-generator/lib/schema.ts、/code/ppt-generator/tests/unit/schema.test.ts
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T007 搭建 JobStore 抽象
+  变更内容：新增 FileJobStore 实现与单测
+  影响范围：/code/ppt-generator/lib/jobstore/fs.ts、/code/ppt-generator/tests/unit/jobstore-fs.test.ts
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
