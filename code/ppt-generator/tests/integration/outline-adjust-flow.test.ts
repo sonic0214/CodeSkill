@@ -3,17 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Outline } from "../../lib/schema";
 import { POST } from "../../app/api/outline/adjust/route";
 
-const { adjustOutlineWithInstruction } = vi.hoisted(() => ({
-  adjustOutlineWithInstruction: vi.fn(),
-}));
+const adjustOutlineWithInstruction = vi.fn();
 
-vi.mock(
-  "../../lib/outline/adjust",
-  () => ({
-    adjustOutlineWithInstruction,
-  }),
-  { virtual: true },
-);
+vi.mock("../../lib/outline/adjust", () => ({
+  adjustOutlineWithInstruction,
+}));
 
 const makeOutline = (count: number): Outline => ({
   title: "测试标题",
