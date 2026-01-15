@@ -36,6 +36,11 @@
   变更内容：将 `package.json` 的 `name` 调整为 `ppt-generator`
   影响范围：/code/ppt-generator/package.json
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T005 搭建 API 路由骨架
+  变更内容：新增 API 路由占位与路由存在性测试
+  影响范围：/code/ppt-generator/app/api、/code/ppt-generator/tests/unit/api-skeleton.test.ts
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
