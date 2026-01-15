@@ -26,6 +26,11 @@
   变更内容：新增代码评审模板与评审输出目录，并在任务清单标注产出路径
   影响范围：work/_templates/code-review.md、work/ppt-generator/reviews/、work/ppt-generator/tasks.md、work/_templates/task.md
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T004 添加环境变量示例
+  变更内容：新增 `/code/ppt-generator/.env.example` 并允许提交示例文件
+  影响范围：/code/ppt-generator/.env.example、/code/ppt-generator/.gitignore
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
