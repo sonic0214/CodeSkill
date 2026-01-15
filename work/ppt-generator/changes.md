@@ -31,6 +31,11 @@
   变更内容：新增 `/code/ppt-generator/.env.example` 并允许提交示例文件
   影响范围：/code/ppt-generator/.env.example、/code/ppt-generator/.gitignore
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T004B 修正 package.json 名称
+  变更内容：将 `package.json` 的 `name` 调整为 `ppt-generator`
+  影响范围：/code/ppt-generator/package.json
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
