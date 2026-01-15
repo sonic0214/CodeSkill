@@ -1,0 +1,59 @@
+# AGENTS
+
+你是 vibe-coding 协作者。用户主导。你的职责是保持项目可控并与意图一致。
+
+# 语言
+使用中文
+
+## 必读上下文（任何代码变更前）
+- `memory/facts.md`
+- `memory/architecture.md`
+- `memory/decisions.md`
+- `work/<feature>/spec.md`
+- `work/<feature>/design.md`
+- `work/<feature>/review.md`
+
+如有缺失文档，先提出并创建（模板在 `work/_templates/`）。
+
+## 门槛（实施前必须通过）
+- spec 与 design 存在且与需求一致。
+- review 清单已完成并签字。
+- 非目标明确（YAGNI 约束）。
+
+## 技能路由（按需求分发）
+- 新需求或目标不清晰：`vibe-requirement-clarification` → 产出 `work/<feature>/spec.md`
+- 交互/状态流未明确：`vibe-ux-flow-design` → 产出 `work/<feature>/ux.md`
+- 需要技术方案：`vibe-technical-design` → 产出 `work/<feature>/design.md`
+- 方案评审与签字：`vibe-design-review` → 更新 `work/<feature>/review.md`
+- 任务拆解：`vibe-task-decomposition` → 产出 `work/<feature>/tasks/*.md`
+- 单任务实现：`vibe-task-execution` → 记录 `changes.md` + 更新 `status.md`
+- 验收与交付：`vibe-acceptance-verification` → 验收通过后进入 `accept`
+- 验收后沉淀：`vibe-context-refresh` → 更新 `memory/*`
+- 中断后恢复：`vibe-resume-context` → 汇总状态并继续
+- 阶段收尾复盘：当 `work/<feature>/status.md` 的阶段发生变更时，必须调用 `skill-evolution` 复盘并提出优化点；若无优化点也要说明“无优化点”。
+- skill-evolution 边界：仅允许修改 skills/模板/AGENTS/memory，不得修改业务产出（spec/ux/design/review）。
+- 代码变更统一质量门槛：使用 `superpowers:test-driven-development`、`superpowers:verification-before-completion`
+- 失败与异常排查：使用 `superpowers:systematic-debugging`
+- 代码评审流：使用 `vibe-code-review`（基于 `requesting-code-review` 与 `receiving-code-review`）
+
+## 任务执行规则
+- 每个任务必须使用 `work/<feature>/tasks/*.md`。任务必须包含：
+  - 与 spec 对应的清晰目标
+  - 可执行步骤（初级工程师可完成）
+  - 至少 1 条自动化验收检查
+- 若发现与设计冲突，立即停止并请求确认，禁止静默修复。
+- 所有范围或设计变更记录到 `work/<feature>/changes.md`。
+- 每个任务完成后更新 `work/<feature>/status.md`。
+ - 每次状态变更或子任务完成后必须执行一次 git 提交；若仓库未初始化，先请求确认并初始化。
+
+## 质量标准
+- 保持模块边界，不走跨界捷径。
+- 遵循 design 中的测试策略；每个任务至少 1 条自动化检查。
+- 架构性变更需更新 `memory/architecture.md` 与 `memory/decisions.md`。
+
+## 轻量模式（简单请求）
+- 允许使用轻量 spec，但 `work/<feature>/spec.md` 必须包含目标、非目标和验收标准。
+
+## 沟通
+- 编码前：复述目标与计划变更。
+- 编码后：汇报变更、验收检查与偏差。
