@@ -64,7 +64,7 @@ export function AIAdjustPanel({
         用自然语言调整大纲
       </h2>
       <p className="mt-2 text-sm text-slate-600">
-        输入指令让 AI 调整结构，如"补充第3页要点""合并前两页""删除最后一页"
+        输入指令让 AI 调整结构，如&ldquo;补充第3页要点&rdquo;&ldquo;合并前两页&rdquo;&ldquo;删除最后一页&rdquo;
       </p>
 
       <div className="mt-4">

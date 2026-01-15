@@ -5,16 +5,9 @@ import type { Outline } from "../lib/schema";
 type OutlineEditorProps = {
   outline: Outline | null;
   warnings: string[];
-  showAIAdjust?: boolean;
-  onOutlineChange?: (outline: Outline) => void;
 };
 
-export function OutlineEditor({
-  outline,
-  warnings,
-  showAIAdjust = false,
-  onOutlineChange,
-}: OutlineEditorProps) {
+export function OutlineEditor({ outline, warnings }: OutlineEditorProps) {
   return (
     <section className="rounded-3xl border border-white/50 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.12)] backdrop-blur">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">

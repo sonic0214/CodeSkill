@@ -76,7 +76,7 @@ export class ModelScopeTextClient {
     try {
       const parsed = JSON.parse(result.content);
       return parsed as T;
-    } catch (error) {
+    } catch {
       throw new Error(
         `Failed to parse JSON response: ${result.content}`,
       );

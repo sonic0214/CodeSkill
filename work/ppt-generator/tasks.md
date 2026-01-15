@@ -92,7 +92,7 @@ description: "功能实现任务清单"
 - [x] T024 [US2] 实现大纲调整逻辑（`/code/ppt-generator/lib/outline/adjust.ts`）
 - [x] T025 [US2] 实现调整 API（`/code/ppt-generator/app/api/outline/adjust/route.ts`）
 - [x] T026 [US2] 实现 AIAdjustPanel 与 OutlineEditor 编辑能力（`/code/ppt-generator/components/AIAdjustPanel.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
-- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR04.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 5）
+- [x] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR04.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 5）
 
 **检查点**：用户故事 2 可独立运行与测试，且代码评审通过
 
