@@ -50,3 +50,5 @@
 - 最近完成：T030 /api/prompts/generate API 测试已完成
 - 最近完成：T034 prompts API 已实现
 - 最近完成：T035 ModelScope 图像模型已封装
+- 最近完成：T031 prompt+image 集成测试已完成
+- 最近完成：T036 图像生成与任务状态 API 已实现

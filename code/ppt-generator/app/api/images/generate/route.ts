@@ -1,9 +1,87 @@
-const NOT_IMPLEMENTED_BODY = JSON.stringify({ error: "Not implemented" });
-const NOT_IMPLEMENTED_HEADERS = { "content-type": "application/json" };
+import { FileJobStore } from "../../../../lib/jobstore/fs";
+import type { Prompt } from "../../../../lib/schema";
+import { generateImages, submitImageJob } from "../../../../lib/modelscope/image";
 
-export async function POST() {
-  return new Response(NOT_IMPLEMENTED_BODY, {
-    status: 501,
-    headers: NOT_IMPLEMENTED_HEADERS,
-  });
+const JSON_HEADERS = { "content-type": "application/json" };
+
+type ImageGenerateRequest = {
+  prompts?: Prompt[];
+};
+
+async function runImageJob(
+  jobId: string,
+  prompts: Prompt[],
+  store: FileJobStore,
+) {
+  try {
+    const images = await generateImages(prompts);
+    await store.update(jobId, {
+      status: "done",
+      images,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Image generation failed";
+    await store.update(jobId, {
+      status: "failed",
+      error: message,
+    });
+  }
+}
+
+export async function POST(request: Request) {
+  let payload: ImageGenerateRequest;
+
+  try {
+    payload = (await request.json()) as ImageGenerateRequest;
+  } catch {
+    return new Response(JSON.stringify({ error: "Invalid JSON" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (!payload.prompts || !Array.isArray(payload.prompts)) {
+    return new Response(JSON.stringify({ error: "Prompts are required" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (payload.prompts.length === 0) {
+    return new Response(JSON.stringify({ error: "Prompts are required" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  try {
+    const { job_id } = await submitImageJob(payload.prompts);
+    const store = new FileJobStore();
+    const now = new Date().toISOString();
+
+    await store.create({
+      id: job_id,
+      status: "generating_images",
+      prompts: payload.prompts,
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    if (process.env.NODE_ENV !== "test") {
+      void runImageJob(job_id, payload.prompts, store);
+    }
+
+    return new Response(JSON.stringify({ job_id }), {
+      status: 200,
+      headers: JSON_HEADERS,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Image generation failed";
+    return new Response(JSON.stringify({ error: message }), {
+      status: 500,
+      headers: JSON_HEADERS,
+    });
+  }
 }

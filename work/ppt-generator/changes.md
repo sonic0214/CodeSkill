@@ -141,6 +141,11 @@
   变更内容：新增图像生成与轮询逻辑及单元测试
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts
   需要复核的点：ModelScope API 响应字段兼容性
+- 日期：2026-01-15
+  原因：执行 T031/T036 图像生成流程
+  变更内容：实现图片生成 API 与 job 状态查询，并打通 prompt+image 集成测试
+  影响范围：/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/app/api/jobs/[jobId]/route.ts、/code/ppt-generator/tests/integration/prompt-image-flow.test.ts
+  需要复核的点：异步任务在非测试环境的执行与容错
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
