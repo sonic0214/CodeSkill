@@ -91,6 +91,11 @@
   变更内容：新增 Markdown 输入与大纲展示组件，更新首页布局与 E2E 测试
   影响范围：/code/ppt-generator/components/MarkdownInput.tsx、/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/app/layout.tsx、/code/ppt-generator/app/globals.css、/code/ppt-generator/tests/e2e/outline-flow.spec.ts
   需要复核的点：UI 交互与文案一致性
+- 日期：2026-01-15
+  原因：执行 CR03 阶段 3 代码评审
+  变更内容：新增阶段 3 代码评审记录
+  影响范围：work/ppt-generator/reviews/CR03.md
+  需要复核的点：低优先级缺陷待跟进
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
