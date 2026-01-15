@@ -86,6 +86,11 @@
   变更内容：实现 /api/outline/parse 路由并启用相关测试
   影响范围：/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、/code/ppt-generator/tests/integration/outline-validate.test.ts
   需要复核的点：错误码与提示一致性
+- 日期：2026-01-15
+  原因：执行 T016 前端展示
+  变更内容：新增 Markdown 输入与大纲展示组件，更新首页布局与 E2E 测试
+  影响范围：/code/ppt-generator/components/MarkdownInput.tsx、/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/app/layout.tsx、/code/ppt-generator/app/globals.css、/code/ppt-generator/tests/e2e/outline-flow.spec.ts
+  需要复核的点：UI 交互与文案一致性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
