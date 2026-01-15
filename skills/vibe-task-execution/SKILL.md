@@ -7,12 +7,12 @@ description: "执行单个任务，强制遵循 TDD 顺序与任务清单依赖�
 
 - 宣告："使用 vibe-task-execution 实现任务。"
 - 读取 `work/<feature>/spec.md`、`work/<feature>/design.md`、`work/<feature>/review.md` 与 `work/<feature>/tasks.md`。
-- 只能执行 `tasks.md` 中存在的任务编号，并按阶段/依赖顺序推进。
-- 用户故事任务必须先完成对应的测试任务（TDD：红→绿→重构），再执行实现任务。
+- 只能执行 `tasks.md` 中存在的任务编号，并按阶段顺序推进（初始化 → 基础能力 → 用户故事 → 收尾）。\n+- 未完成前置任务时，禁止执行后续任务。\n+- 用户故事任务必须先完成对应测试任务（TDD：红→绿→重构），否则停止并提示先执行测试任务。\n+- 初始化/基础能力阶段不强制 TDD（与 spec-kit 对齐）。
 - 对功能或修复使用 superpowers:test-driven-development。
 - 遇到失败或异常使用 superpowers:systematic-debugging。
 - 仅在任务范围内实现，不额外添加功能。
 - 将范围或设计变更记录到 `work/<feature>/changes.md`。
-- 任务完成后更新 `work/<feature>/status.md`。
+- 任务完成后在 `work/<feature>/tasks.md` 勾选，并更新 `work/<feature>/status.md`。
+- 状态变更或任务完成后执行一次 git 提交（如仓库未初始化，先请求确认再初始化）。
 - 宣称完成前使用 superpowers:verification-before-completion。
 - 发现设计冲突时立即停止并请求确认。
