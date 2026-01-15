@@ -32,7 +32,7 @@ description: "功能实现任务清单"
 - [x] T003 [P] 配置 lint/format 与测试运行器（`/code/ppt-generator/`）
 - [x] T004 [P] 添加环境变量示例（`/code/ppt-generator/.env.example`）
 - [x] T004A [P] 新增代码评审模板与产出路径（`work/_templates/code-review.md`、`work/ppt-generator/reviews/`）
-- [ ] CR01 阶段 1 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR01.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 2）
+- [x] CR01 阶段 1 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR01.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 2）
 
 ---
 
