@@ -2,14 +2,14 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ModelScopeTextClient } from "../../lib/modelscope/text";
 
-const mockCreate = vi.fn();
+const mockCreate = vi.hoisted(() => vi.fn());
 
 vi.mock("openai", () => ({
-  default: vi.fn(() => ({
-    responses: {
+  default: class {
+    responses = {
       create: mockCreate,
-    },
-  })),
+    };
+  },
 }));
 
 describe("ModelScopeTextClient", () => {

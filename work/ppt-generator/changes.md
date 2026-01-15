@@ -166,6 +166,11 @@
   变更内容：新增阶段 5 代码评审记录
   影响范围：work/ppt-generator/reviews/CR05.md
   需要复核的点：无
+- 日期：2026-01-15
+  原因：修复测试与别名解析
+  变更内容：outline adjust API 改为相对路径导入，统一测试 mock 的 hoisted 写法，调整 E2E 文本匹配
+  影响范围：/code/ppt-generator/app/api/outline/adjust/route.ts、/code/ppt-generator/tests/unit/outline-adjust.test.ts、/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/tests/e2e/outline-adjust.spec.ts
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

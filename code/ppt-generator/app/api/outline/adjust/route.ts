@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import type { Outline } from "@/lib/schema";
-import { adjustOutlineWithInstruction } from "@/lib/outline/adjust";
-import { validateOutline } from "@/lib/outline/validate";
+import type { Outline } from "../../../../lib/schema";
+import { adjustOutlineWithInstruction } from "../../../../lib/outline/adjust";
+import { validateOutline } from "../../../../lib/outline/validate";
 
 export async function POST(request: Request) {
   try {

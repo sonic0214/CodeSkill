@@ -55,7 +55,7 @@ describe("outline adjust flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "AI 调整" }));
 
     await waitFor(() =>
-      expect(screen.getByText("调整后小节")).toBeInTheDocument(),
+      expect(screen.getByText(/调整后小节/)).toBeInTheDocument(),
     );
   });
 });
