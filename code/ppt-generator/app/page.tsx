@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { AIAdjustPanel } from "../components/AIAdjustPanel";
 import { MarkdownInput } from "../components/MarkdownInput";
 import { OutlineEditor } from "../components/OutlineEditor";
 import type { Outline } from "../lib/schema";
@@ -42,6 +43,11 @@ export default function Home() {
     }
   };
 
+  const handleOutlineChange = (newOutline: Outline) => {
+    setOutline(newOutline);
+    setWarnings([]);
+  };
+
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#eef2ff,_#f8fafc_35%,_#e2e8f0_100%)] text-slate-900">
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-6 py-12 lg:py-16">
@@ -75,6 +81,13 @@ export default function Home() {
           />
           <OutlineEditor outline={outline} warnings={warnings} />
         </main>
+        {outline && (
+          <AIAdjustPanel
+            outline={outline}
+            onAdjust={handleOutlineChange}
+            disabled={isLoading}
+          />
+        )}
       </div>
     </div>
   );

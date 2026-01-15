@@ -15,8 +15,8 @@ describe("outline adjust flow", () => {
   const mockFetch = vi.fn();
 
   beforeEach(() => {
-    mockFetch.mockReset();
-    vi.stubGlobal("fetch", mockFetch);
+    mockFetch.mockClear();
+    global.fetch = mockFetch;
   });
 
   it("applies AI adjustment to outline", async () => {
