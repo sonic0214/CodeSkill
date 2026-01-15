@@ -146,6 +146,11 @@
   变更内容：实现图片生成 API 与 job 状态查询，并打通 prompt+image 集成测试
   影响范围：/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/app/api/jobs/[jobId]/route.ts、/code/ppt-generator/tests/integration/prompt-image-flow.test.ts
   需要复核的点：异步任务在非测试环境的执行与容错
+- 日期：2026-01-15
+  原因：执行 T037 PPTX 生成器
+  变更内容：新增 PPTX 生成逻辑、依赖与单测
+  影响范围：/code/ppt-generator/lib/pptx/builder.ts、/code/ppt-generator/tests/unit/pptx-builder.test.ts、/code/ppt-generator/package.json、/code/ppt-generator/bun.lock
+  需要复核的点：图片来源与字体样式在不同环境的兼容性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
