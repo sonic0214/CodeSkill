@@ -106,6 +106,11 @@
   变更内容：强化测试失败自动修复与评审问题闭环
   影响范围：skills/verification-before-completion/SKILL.md、skills/vibe-code-review/SKILL.md
   需要复核的点：无
+- 日期：2026-01-15
+  原因：调整任务执行指引
+  变更内容：用户故事阶段默认先执行测试任务并自动修复测试失败
+  影响范围：skills/vibe-task-execution/SKILL.md
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
