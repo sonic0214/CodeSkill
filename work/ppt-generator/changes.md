@@ -111,6 +111,11 @@
   变更内容：用户故事阶段默认先执行测试任务并自动修复测试失败
   影响范围：skills/vibe-task-execution/SKILL.md
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T020 调整 API 测试
+  变更内容：新增 /api/outline/adjust 的单元测试
+  影响范围：/code/ppt-generator/tests/unit/outline-adjust.test.ts
+  需要复核的点：实现 API 后补齐绿测
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
