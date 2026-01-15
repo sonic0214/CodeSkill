@@ -1,0 +1,140 @@
+---
+description: "功能实现任务清单"
+---
+
+# 任务清单：ppt-generator
+
+**输入**：`work/ppt-generator/` 下的设计文档（spec.md, ux.md, design.md, review.md）
+**前置条件**：spec.md（必需）、design.md（必需）、review.md（已签字）
+
+**测试**：强制 TDD。每个用户故事必须包含测试任务，先写测试再实现。
+
+**组织方式**：按用户故事分组，确保每个故事可独立实现与验证。
+
+## 格式：`[ID] [P?] [Story] 说明`
+
+- **[P]**：可并行（不同文件、无依赖）
+- **[Story]**：所属用户故事（US1/US2/US3）
+- 描述必须包含 `/code/ppt-generator/` 下的准确文件路径
+
+## 路径约定
+
+- **Web 应用**：`/code/ppt-generator/app`、`/code/ppt-generator/components`、`/code/ppt-generator/lib`、`/code/ppt-generator/tests`
+
+---
+
+## 阶段 1：初始化（共享基础设施）
+
+**目的**：项目初始化与基础结构
+
+- [x] T001 按设计创建 `/code/ppt-generator/` 结构
+- [ ] T002 初始化 Next.js + Tailwind（`/code/ppt-generator/`）
+- [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/ppt-generator/`）
+- [ ] T004 [P] 添加环境变量示例（`/code/ppt-generator/.env.example`）
+
+---
+
+## 阶段 2：基础能力（阻塞前置）
+
+**目的**：所有用户故事实现前必须完成的基础能力
+
+- [ ] T005 搭建 API 路由骨架（`/code/ppt-generator/app/api/`）
+- [ ] T006 [P] 实现共享 schema/types（`/code/ppt-generator/lib/schema.ts`）
+- [ ] T007 [P] 搭建 JobStore 抽象（`/code/ppt-generator/lib/jobstore/fs.ts`）
+
+**检查点**：基础能力完成后，用户故事可并行推进
+
+---
+
+## 阶段 3：用户故事 1 - 自动生成大纲（优先级：P1）
+
+**目标**：Markdown -> Outline，支持页数上限校验并展示。
+
+**独立验证**：输入 Markdown 可得到 outline JSON，并展示为可读结构。
+
+### 用户故事 1 的测试（强制 TDD，MECE）
+
+- [ ] T010 [P] [US1] API 测试：/api/outline/parse（`/code/ppt-generator/tests/unit/outline-parse.test.ts`）
+- [ ] T011 [P] [US1] 集成测试：parse+validate（`/code/ppt-generator/tests/integration/outline-validate.test.ts`）
+- [ ] T012 [P] [US1] E2E 测试：markdown→outline 展示（`/code/ppt-generator/tests/e2e/outline-flow.spec.ts`）
+
+### 用户故事 1 的实现
+
+- [ ] T013 [US1] 实现 Markdown 解析（`/code/ppt-generator/lib/outline/parse.ts`）
+- [ ] T014 [US1] 实现页数校验（`/code/ppt-generator/lib/outline/validate.ts`）
+- [ ] T015 [US1] 实现解析 API（`/code/ppt-generator/app/api/outline/parse/route.ts`）
+- [ ] T016 [US1] 实现 MarkdownInput 与 OutlineEditor 基础展示（`/code/ppt-generator/components/MarkdownInput.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
+
+**检查点**：用户故事 1 可独立运行与测试
+
+---
+
+## 阶段 4：用户故事 2 - 大纲调整（优先级：P2）
+
+**目标**：支持手动调整与 AI 指令调整大纲结构。
+
+**独立验证**：输入指令可得到结构化调整后的 outline。
+
+### 用户故事 2 的测试（强制 TDD，MECE）
+
+- [ ] T020 [P] [US2] API 测试：/api/outline/adjust（`/code/ppt-generator/tests/unit/outline-adjust.test.ts`）
+- [ ] T021 [P] [US2] 集成测试：adjust+validate（`/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts`）
+- [ ] T022 [P] [US2] E2E 测试：手动编辑/AI 调整（`/code/ppt-generator/tests/e2e/outline-adjust.spec.ts`）
+
+### 用户故事 2 的实现
+
+- [ ] T023 [US2] 封装 ModelScope 文本模型（`/code/ppt-generator/lib/modelscope/text.ts`）
+- [ ] T024 [US2] 实现大纲调整逻辑（`/code/ppt-generator/lib/outline/adjust.ts`）
+- [ ] T025 [US2] 实现调整 API（`/code/ppt-generator/app/api/outline/adjust/route.ts`）
+- [ ] T026 [US2] 实现 AIAdjustPanel 与 OutlineEditor 编辑能力（`/code/ppt-generator/components/AIAdjustPanel.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
+
+**检查点**：用户故事 2 可独立运行与测试
+
+---
+
+## 阶段 5：用户故事 3 - 生成图片与导出 PPTX（优先级：P3）
+
+**目标**：基于 prompt 生成图片并导出 PPTX。
+
+**独立验证**：prompt 可生成图片，PPTX 可下载。
+
+### 用户故事 3 的测试（强制 TDD，MECE）
+
+- [ ] T030 [P] [US3] API 测试：/api/prompts/generate（`/code/ppt-generator/tests/unit/prompt-generate.test.ts`）
+- [ ] T031 [P] [US3] 集成测试：prompt+image job 流程（`/code/ppt-generator/tests/integration/prompt-image-flow.test.ts`）
+- [ ] T032 [P] [US3] E2E 测试：完整生成与下载（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
+
+### 用户故事 3 的实现
+
+- [ ] T033 [US3] 实现 prompt 生成与模板加载（`/code/ppt-generator/lib/prompt/generate.ts`, `/code/ppt-generator/lib/prompt/templates/`）
+- [ ] T034 [US3] 实现 prompts API（`/code/ppt-generator/app/api/prompts/generate/route.ts`）
+- [ ] T035 [US3] 封装 ModelScope 图像模型（`/code/ppt-generator/lib/modelscope/image.ts`）
+- [ ] T036 [US3] 实现图像生成与任务状态 API（`/code/ppt-generator/app/api/images/generate/route.ts`, `/code/ppt-generator/app/api/jobs/[jobId]/route.ts`）
+- [ ] T037 [US3] 实现 PPTX 生成（`/code/ppt-generator/lib/pptx/builder.ts`）
+- [ ] T038 [US3] 实现 PPTX 生成与下载 API（`/code/ppt-generator/app/api/pptx/generate/route.ts`, `/code/ppt-generator/app/api/pptx/[jobId]/route.ts`）
+- [ ] T039 [US3] 实现 PromptEditor、JobProgress、DownloadPanel 与页面流程（`/code/ppt-generator/components/PromptEditor.tsx`, `/code/ppt-generator/components/JobProgress.tsx`, `/code/ppt-generator/components/DownloadPanel.tsx`, `/code/ppt-generator/app/page.tsx`）
+
+**检查点**：用户故事 3 可独立运行与测试
+
+---
+
+## 阶段 N：收尾与横切关注点
+
+**目的**：影响多个用户故事的改进
+
+- [ ] T050 [P] 更新文档（`work/ppt-generator/` 与 `/code/ppt-generator/`）
+- [ ] T051 代码清理与重构
+- [ ] T052 跨故事性能优化
+- [ ] T053 安全加固（输入大小限制、日志脱敏）
+
+---
+
+## 依赖与执行顺序
+
+- 初始化（阶段1）→ 基础能力（阶段2）→ 用户故事（阶段3+）→ 收尾（最终）
+- 每个用户故事内：测试先行 → 实现 → 验证 → 检查点
+
+## 并行机会
+
+- 所有标记 [P] 的任务可并行
+- 基础能力完成后，不同用户故事可并行推进
