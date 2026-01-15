@@ -121,6 +121,11 @@
   变更内容：新增大纲调整与校验的集成测试
   影响范围：/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts
   需要复核的点：实现 API 后补齐绿测
+- 日期：2026-01-15
+  原因：执行 T022 调整 E2E 测试
+  变更内容：新增大纲调整端到端测试用例
+  影响范围：/code/ppt-generator/tests/e2e/outline-adjust.spec.ts
+  需要复核的点：完成前端 AI 调整交互后补齐绿测
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
