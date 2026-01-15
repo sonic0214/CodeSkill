@@ -26,12 +26,12 @@ export type Outline = {
 };
 
 export type Prompt = {
-  slideId: string;
-  promptText: string;
+  slide_id: string;
+  prompt_text: string;
 };
 
 export type ImageAsset = {
-  slideId: string;
+  slide_id: string;
   url: string;
 };
 

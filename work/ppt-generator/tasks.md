@@ -112,7 +112,7 @@ description: "功能实现任务清单"
 
 ### 用户故事 3 的实现
 
-- [ ] T033 [US3] 实现 prompt 生成与模板加载（`/code/ppt-generator/lib/prompt/generate.ts`, `/code/ppt-generator/lib/prompt/templates/`）
+- [x] T033 [US3] 实现 prompt 生成与模板加载（`/code/ppt-generator/lib/prompt/generate.ts`, `/code/ppt-generator/lib/prompt/templates/`）
 - [ ] T034 [US3] 实现 prompts API（`/code/ppt-generator/app/api/prompts/generate/route.ts`）
 - [ ] T035 [US3] 封装 ModelScope 图像模型（`/code/ppt-generator/lib/modelscope/image.ts`）
 - [ ] T036 [US3] 实现图像生成与任务状态 API（`/code/ppt-generator/app/api/images/generate/route.ts`, `/code/ppt-generator/app/api/jobs/[jobId]/route.ts`）

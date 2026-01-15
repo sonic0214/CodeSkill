@@ -126,6 +126,11 @@
   变更内容：新增大纲调整端到端测试用例
   影响范围：/code/ppt-generator/tests/e2e/outline-adjust.spec.ts
   需要复核的点：完成前端 AI 调整交互后补齐绿测
+- 日期：2026-01-15
+  原因：执行 T033 prompt 生成与模板加载
+  变更内容：新增 prompt 模板读取与生成逻辑，补充 prompt 单测并调整 schema 字段为 snake_case
+  影响范围：/code/ppt-generator/lib/prompt/generate.ts、/code/ppt-generator/tests/unit/prompt-template.test.ts、/code/ppt-generator/lib/schema.ts
+  需要复核的点：prompt 输出格式与下游 API/前端一致性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
