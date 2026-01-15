@@ -83,7 +83,7 @@ description: "功能实现任务清单"
 ### 用户故事 2 的测试（强制 TDD，MECE）
 
 - [x] T020 [P] [US2] API 测试：/api/outline/adjust（`/code/ppt-generator/tests/unit/outline-adjust.test.ts`）
-- [ ] T021 [P] [US2] 集成测试：adjust+validate（`/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts`）
+- [x] T021 [P] [US2] 集成测试：adjust+validate（`/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts`）
 - [ ] T022 [P] [US2] E2E 测试：手动编辑/AI 调整（`/code/ppt-generator/tests/e2e/outline-adjust.spec.ts`）
 
 ### 用户故事 2 的实现
