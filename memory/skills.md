@@ -7,6 +7,7 @@
 - vibe-design-review：评审方案并在 `work/<feature>/review.md` 签字。
 - vibe-task-decomposition：拆分 `work/<feature>/tasks/*.md`，小而可测。
 - vibe-task-execution：单任务实现（TDD、变更记录、状态更新）。
+- vibe-code-review：阶段/任务完成后的代码评审流程，产出 `work/<feature>/reviews/CRxx.md`。
 - vibe-acceptance-verification：对照 spec 与测试完成验收。
 - vibe-context-refresh：验收后更新 `memory/*` 与文档。
 - vibe-resume-context：从 `memory/*` 与 `work/<feature>/status.md` 恢复上下文。

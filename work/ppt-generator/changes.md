@@ -51,6 +51,11 @@
   变更内容：新增 FileJobStore 实现与单测
   影响范围：/code/ppt-generator/lib/jobstore/fs.ts、/code/ppt-generator/tests/unit/jobstore-fs.test.ts
   需要复核的点：无
+- 日期：2026-01-15
+  原因：调整代码评审流程指引
+  变更内容：新增 `vibe-code-review` skill，并在任务清单/模板中替换评审流程指引
+  影响范围：AGENTS.md、memory/skills.md、skills/vibe-code-review/SKILL.md、work/_templates/task.md、work/ppt-generator/tasks.md
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

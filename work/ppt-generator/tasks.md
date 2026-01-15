@@ -33,7 +33,7 @@ description: "功能实现任务清单"
 - [x] T004 [P] 添加环境变量示例（`/code/ppt-generator/.env.example`）
 - [x] T004B [P] 修正 package.json 名称（`/code/ppt-generator/package.json`）
 - [x] T004A [P] 新增代码评审模板与产出路径（`work/_templates/code-review.md`、`work/ppt-generator/reviews/`）
-- [x] CR01 阶段 1 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR01.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 2）
+- [x] CR01 阶段 1 代码评审（使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR01.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 2）
 
 ---
 
@@ -44,7 +44,7 @@ description: "功能实现任务清单"
 - [x] T005 搭建 API 路由骨架（`/code/ppt-generator/app/api/`）
 - [x] T006 [P] 实现共享 schema/types（`/code/ppt-generator/lib/schema.ts`）
 - [x] T007 [P] 搭建 JobStore 抽象（`/code/ppt-generator/lib/jobstore/fs.ts`）
-- [x] CR02 阶段 2 代码评审（使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR02.md`，模板：`work/_templates/code-review.md`；通过后进入用户故事阶段）
+- [x] CR02 阶段 2 代码评审（使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR02.md`，模板：`work/_templates/code-review.md`；通过后进入用户故事阶段）
 
 **检查点**：基础能力完成且代码评审通过后，用户故事可并行推进
 
@@ -68,7 +68,7 @@ description: "功能实现任务清单"
 - [ ] T014 [US1] 实现页数校验（`/code/ppt-generator/lib/outline/validate.ts`）
 - [ ] T015 [US1] 实现解析 API（`/code/ppt-generator/app/api/outline/parse/route.ts`）
 - [ ] T016 [US1] 实现 MarkdownInput 与 OutlineEditor 基础展示（`/code/ppt-generator/components/MarkdownInput.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
-- [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR03.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 4）
+- [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR03.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 4）
 
 **检查点**：用户故事 1 可独立运行与测试，且代码评审通过
 
@@ -92,7 +92,7 @@ description: "功能实现任务清单"
 - [ ] T024 [US2] 实现大纲调整逻辑（`/code/ppt-generator/lib/outline/adjust.ts`）
 - [ ] T025 [US2] 实现调整 API（`/code/ppt-generator/app/api/outline/adjust/route.ts`）
 - [ ] T026 [US2] 实现 AIAdjustPanel 与 OutlineEditor 编辑能力（`/code/ppt-generator/components/AIAdjustPanel.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
-- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR04.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 5）
+- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR04.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 5）
 
 **检查点**：用户故事 2 可独立运行与测试，且代码评审通过
 
@@ -119,7 +119,7 @@ description: "功能实现任务清单"
 - [ ] T037 [US3] 实现 PPTX 生成（`/code/ppt-generator/lib/pptx/builder.ts`）
 - [ ] T038 [US3] 实现 PPTX 生成与下载 API（`/code/ppt-generator/app/api/pptx/generate/route.ts`, `/code/ppt-generator/app/api/pptx/[jobId]/route.ts`）
 - [ ] T039 [US3] 实现 PromptEditor、JobProgress、DownloadPanel 与页面流程（`/code/ppt-generator/components/PromptEditor.tsx`, `/code/ppt-generator/components/JobProgress.tsx`, `/code/ppt-generator/components/DownloadPanel.tsx`, `/code/ppt-generator/app/page.tsx`）
-- [ ] CR05 阶段 5 代码评审（覆盖 US3 测试与实现；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR05.md`，模板：`work/_templates/code-review.md`；通过后进入收尾阶段）
+- [ ] CR05 阶段 5 代码评审（覆盖 US3 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR05.md`，模板：`work/_templates/code-review.md`；通过后进入收尾阶段）
 
 **检查点**：用户故事 3 可独立运行与测试，且代码评审通过
 
@@ -133,7 +133,7 @@ description: "功能实现任务清单"
 - [ ] T051 代码清理与重构
 - [ ] T052 跨故事性能优化
 - [ ] T053 安全加固（输入大小限制、日志脱敏）
-- [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `superpowers:requesting-code-review`，反馈处理用 `superpowers:receiving-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
+- [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---
 

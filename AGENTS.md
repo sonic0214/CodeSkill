@@ -34,7 +34,7 @@
 - skill-evolution 边界：仅允许修改 skills/模板/AGENTS/memory，不得修改业务产出（spec/ux/design/review）。
 - 代码变更统一质量门槛：使用 `superpowers:test-driven-development`、`superpowers:verification-before-completion`
 - 失败与异常排查：使用 `superpowers:systematic-debugging`
-- 代码评审流：使用 `superpowers:requesting-code-review` 与 `superpowers:receiving-code-review`
+- 代码评审流：使用 `vibe-code-review`（基于 `requesting-code-review` 与 `receiving-code-review`）
 
 ## 任务执行规则
 - 每个任务必须使用 `work/<feature>/tasks/*.md`。任务必须包含：
