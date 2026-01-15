@@ -106,14 +106,14 @@ description: "功能实现任务清单"
 
 ### 用户故事 3 的测试（强制 TDD，MECE）
 
-- [ ] T030 [P] [US3] API 测试：/api/prompts/generate（`/code/ppt-generator/tests/unit/prompt-generate.test.ts`）
+- [x] T030 [P] [US3] API 测试：/api/prompts/generate（`/code/ppt-generator/tests/unit/prompt-generate.test.ts`）
 - [ ] T031 [P] [US3] 集成测试：prompt+image job 流程（`/code/ppt-generator/tests/integration/prompt-image-flow.test.ts`）
 - [ ] T032 [P] [US3] E2E 测试：完整生成与下载（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 
 ### 用户故事 3 的实现
 
 - [x] T033 [US3] 实现 prompt 生成与模板加载（`/code/ppt-generator/lib/prompt/generate.ts`, `/code/ppt-generator/lib/prompt/templates/`）
-- [ ] T034 [US3] 实现 prompts API（`/code/ppt-generator/app/api/prompts/generate/route.ts`）
+- [x] T034 [US3] 实现 prompts API（`/code/ppt-generator/app/api/prompts/generate/route.ts`）
 - [ ] T035 [US3] 封装 ModelScope 图像模型（`/code/ppt-generator/lib/modelscope/image.ts`）
 - [ ] T036 [US3] 实现图像生成与任务状态 API（`/code/ppt-generator/app/api/images/generate/route.ts`, `/code/ppt-generator/app/api/jobs/[jobId]/route.ts`）
 - [ ] T037 [US3] 实现 PPTX 生成（`/code/ppt-generator/lib/pptx/builder.ts`）

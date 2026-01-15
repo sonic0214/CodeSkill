@@ -1,9 +1,51 @@
-const NOT_IMPLEMENTED_BODY = JSON.stringify({ error: "Not implemented" });
-const NOT_IMPLEMENTED_HEADERS = { "content-type": "application/json" };
+import type { Outline } from "../../../../lib/schema";
+import { generatePrompts } from "../../../../lib/prompt/generate";
 
-export async function POST() {
-  return new Response(NOT_IMPLEMENTED_BODY, {
-    status: 501,
-    headers: NOT_IMPLEMENTED_HEADERS,
-  });
+const JSON_HEADERS = { "content-type": "application/json" };
+
+type PromptRequestBody = {
+  outline?: Outline;
+  theme_id?: string;
+};
+
+export async function POST(request: Request) {
+  let payload: PromptRequestBody;
+
+  try {
+    payload = (await request.json()) as PromptRequestBody;
+  } catch {
+    return new Response(JSON.stringify({ error: "Invalid JSON" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (!payload.outline) {
+    return new Response(JSON.stringify({ error: "Outline is required" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (!payload.theme_id || typeof payload.theme_id !== "string") {
+    return new Response(JSON.stringify({ error: "theme_id is required" }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  try {
+    const prompts = await generatePrompts(payload.outline, payload.theme_id);
+    return new Response(JSON.stringify({ prompts }), {
+      status: 200,
+      headers: JSON_HEADERS,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Prompt generation failed";
+    return new Response(JSON.stringify({ error: message }), {
+      status: 500,
+      headers: JSON_HEADERS,
+    });
+  }
 }

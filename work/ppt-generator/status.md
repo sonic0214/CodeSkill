@@ -47,3 +47,5 @@
 - 最近完成：T025 调整 API 已实现
 - 最近完成：T026 AI 调整面板已实现
 - 最近完成：T033 prompt 生成与模板加载已实现
+- 最近完成：T030 /api/prompts/generate API 测试已完成
+- 最近完成：T034 prompts API 已实现

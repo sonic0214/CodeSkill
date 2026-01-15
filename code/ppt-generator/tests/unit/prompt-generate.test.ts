@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { POST } from "../../app/api/prompts/generate/route";
 
-const generatePrompts = vi.fn();
+const generatePrompts = vi.hoisted(() => vi.fn());
 
 vi.mock("../../lib/prompt/generate", () => ({
   generatePrompts,

@@ -131,6 +131,11 @@
   变更内容：新增 prompt 模板读取与生成逻辑，补充 prompt 单测并调整 schema 字段为 snake_case
   影响范围：/code/ppt-generator/lib/prompt/generate.ts、/code/ppt-generator/tests/unit/prompt-template.test.ts、/code/ppt-generator/lib/schema.ts
   需要复核的点：prompt 输出格式与下游 API/前端一致性
+- 日期：2026-01-15
+  原因：执行 T030/T034 prompts API
+  变更内容：实现 /api/prompts/generate 并修复 prompt 相关 mock 的 hoist 初始化
+  影响范围：/code/ppt-generator/app/api/prompts/generate/route.ts、/code/ppt-generator/tests/unit/prompt-generate.test.ts、/code/ppt-generator/tests/integration/prompt-image-flow.test.ts
+  需要复核的点：错误码与前端提示一致性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
