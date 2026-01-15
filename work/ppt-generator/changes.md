@@ -56,6 +56,11 @@
   变更内容：新增 `vibe-code-review` skill，并在任务清单/模板中替换评审流程指引
   影响范围：AGENTS.md、memory/skills.md、skills/vibe-code-review/SKILL.md、work/_templates/task.md、work/ppt-generator/tasks.md
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T010 API 测试骨架
+  变更内容：新增 /api/outline/parse 的测试占位
+  影响范围：/code/ppt-generator/tests/unit/outline-parse.test.ts
+  需要复核的点：待启用测试断言
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

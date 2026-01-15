@@ -29,3 +29,4 @@
 - 最近完成：T006 schema/types 已实现
 - 最近完成：T007 JobStore 抽象已完成
 - 最近完成：CR02 阶段 2 代码评审已完成
+- 最近完成：T010 /api/outline/parse 测试骨架已新增
