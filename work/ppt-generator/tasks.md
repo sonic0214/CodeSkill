@@ -66,7 +66,7 @@ description: "功能实现任务清单"
 
 - [x] T013 [US1] 实现 Markdown 解析（`/code/ppt-generator/lib/outline/parse.ts`）
 - [x] T014 [US1] 实现页数校验（`/code/ppt-generator/lib/outline/validate.ts`）
-- [ ] T015 [US1] 实现解析 API（`/code/ppt-generator/app/api/outline/parse/route.ts`）
+- [x] T015 [US1] 实现解析 API（`/code/ppt-generator/app/api/outline/parse/route.ts`）
 - [ ] T016 [US1] 实现 MarkdownInput 与 OutlineEditor 基础展示（`/code/ppt-generator/components/MarkdownInput.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
 - [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR03.md`，模板：`work/_templates/code-review.md`；通过后进入阶段 4）
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { POST } from "../../app/api/outline/parse/route";
 import { parseMarkdownToOutline } from "../../lib/outline/parse";
 
 describe("parseMarkdownToOutline", () => {
@@ -32,5 +33,19 @@ describe("parseMarkdownToOutline", () => {
 });
 
 describe("/api/outline/parse", () => {
-  it.todo("returns outline JSON for valid markdown");
+  it("returns outline JSON for valid markdown", async () => {
+    const markdown = ["# 标题", "## 小节", "- 要点"].join("\n");
+    const response = await POST(
+      new Request("http://localhost/api/outline/parse", {
+        method: "POST",
+        body: JSON.stringify({ markdown }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    const data = await response.json();
+    expect(data.outline.title).toBe("标题");
+    expect(data.outline.slides).toHaveLength(1);
+    expect(data.warnings).toEqual([]);
+  });
 });
