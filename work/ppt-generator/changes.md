@@ -41,6 +41,11 @@
   变更内容：新增 API 路由占位与路由存在性测试
   影响范围：/code/ppt-generator/app/api、/code/ppt-generator/tests/unit/api-skeleton.test.ts
   需要复核的点：无
+- 日期：2026-01-15
+  原因：执行 T006 实现共享 schema/types
+  变更内容：新增 `lib/schema.ts` 与 schema 单测
+  影响范围：/code/ppt-generator/lib/schema.ts、/code/ppt-generator/tests/unit/schema.test.ts
+  需要复核的点：无
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
