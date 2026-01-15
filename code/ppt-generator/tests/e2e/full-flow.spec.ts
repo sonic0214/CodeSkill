@@ -27,7 +27,10 @@ describe("full flow: markdown to pptx download", () => {
       ],
     };
 
-    const prompts = [{ slide_id: "s1", prompt_text: "图片提示" }];
+    const prompts = [
+      { slide_id: "cover", prompt_text: "封面提示" },
+      { slide_id: "s1", prompt_text: "图片提示" },
+    ];
 
     mockFetch.mockImplementation((input: RequestInfo) => {
       const url = typeof input === "string" ? input : input.url;
@@ -44,7 +47,10 @@ describe("full flow: markdown to pptx download", () => {
         return createResponse({
           status: "done",
           progress: 100,
-          images: [{ slide_id: "s1", url: "http://example.com/img.png" }],
+          images: [
+            { slide_id: "cover", url: "http://example.com/cover.png" },
+            { slide_id: "s1", url: "http://example.com/img.png" },
+          ],
         });
       }
       if (url.includes("/api/pptx/generate")) {
@@ -64,11 +70,24 @@ describe("full flow: markdown to pptx download", () => {
       expect(screen.getByText(/第一页/)).toBeInTheDocument(),
     );
 
-    expect(mockFetch).toHaveBeenCalledWith(
-      expect.stringContaining("/api/outline/parse"),
-      expect.objectContaining({
-        method: "POST",
-      }),
+    fireEvent.click(
+      screen.getByRole("button", { name: "生成提示词" }),
+    );
+
+    await waitFor(() =>
+      expect(
+        screen.getByLabelText("提示词-封面"),
+      ).toBeInTheDocument(),
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "生成图片" }),
+    );
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole("link", { name: "下载 PPTX" }),
+      ).toBeInTheDocument(),
     );
   });
 });

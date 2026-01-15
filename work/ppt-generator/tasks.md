@@ -108,7 +108,7 @@ description: "功能实现任务清单"
 
 - [x] T030 [P] [US3] API 测试：/api/prompts/generate（`/code/ppt-generator/tests/unit/prompt-generate.test.ts`）
 - [x] T031 [P] [US3] 集成测试：prompt+image job 流程（`/code/ppt-generator/tests/integration/prompt-image-flow.test.ts`）
-- [ ] T032 [P] [US3] E2E 测试：完整生成与下载（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
+- [x] T032 [P] [US3] E2E 测试：完整生成与下载（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 
 ### 用户故事 3 的实现
 
@@ -118,7 +118,7 @@ description: "功能实现任务清单"
 - [x] T036 [US3] 实现图像生成与任务状态 API（`/code/ppt-generator/app/api/images/generate/route.ts`, `/code/ppt-generator/app/api/jobs/[jobId]/route.ts`）
 - [x] T037 [US3] 实现 PPTX 生成（`/code/ppt-generator/lib/pptx/builder.ts`）
 - [x] T038 [US3] 实现 PPTX 生成与下载 API（`/code/ppt-generator/app/api/pptx/generate/route.ts`, `/code/ppt-generator/app/api/pptx/[jobId]/route.ts`）
-- [ ] T039 [US3] 实现 PromptEditor、JobProgress、DownloadPanel 与页面流程（`/code/ppt-generator/components/PromptEditor.tsx`, `/code/ppt-generator/components/JobProgress.tsx`, `/code/ppt-generator/components/DownloadPanel.tsx`, `/code/ppt-generator/app/page.tsx`）
+- [x] T039 [US3] 实现 PromptEditor、JobProgress、DownloadPanel 与页面流程（`/code/ppt-generator/components/PromptEditor.tsx`, `/code/ppt-generator/components/JobProgress.tsx`, `/code/ppt-generator/components/DownloadPanel.tsx`, `/code/ppt-generator/app/page.tsx`）
 - [ ] CR05 阶段 5 代码评审（覆盖 US3 测试与实现；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR05.md`，模板：`work/_templates/code-review.md`；通过后进入收尾阶段）
 
 **检查点**：用户故事 3 可独立运行与测试，且代码评审通过

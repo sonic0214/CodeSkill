@@ -156,6 +156,11 @@
   变更内容：实现 PPTX 生成与下载 API，并补充单元测试覆盖
   影响范围：/code/ppt-generator/app/api/pptx/generate/route.ts、/code/ppt-generator/app/api/pptx/[jobId]/route.ts、/code/ppt-generator/tests/unit/pptx-api.test.ts
   需要复核的点：下载响应头与错误码对前端提示的影响
+- 日期：2026-01-15
+  原因：执行 T032/T039 前端生成流程
+  变更内容：补充提示词生成、图片生成与下载流程 UI，并更新端到端测试
+  影响范围：/code/ppt-generator/components/PromptEditor.tsx、/code/ppt-generator/components/JobProgress.tsx、/code/ppt-generator/components/DownloadPanel.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/tests/e2e/full-flow.spec.ts
+  需要复核的点：前端状态机与 API 错误提示一致性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：
