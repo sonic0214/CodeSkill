@@ -136,6 +136,11 @@
   变更内容：实现 /api/prompts/generate 并修复 prompt 相关 mock 的 hoist 初始化
   影响范围：/code/ppt-generator/app/api/prompts/generate/route.ts、/code/ppt-generator/tests/unit/prompt-generate.test.ts、/code/ppt-generator/tests/integration/prompt-image-flow.test.ts
   需要复核的点：错误码与前端提示一致性
+- 日期：2026-01-15
+  原因：执行 T035 ModelScope 图像模型封装
+  变更内容：新增图像生成与轮询逻辑及单元测试
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts
+  需要复核的点：ModelScope API 响应字段兼容性
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

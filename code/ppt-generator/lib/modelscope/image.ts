@@ -1,0 +1,155 @@
+import { randomUUID } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
+
+import type { ImageAsset, Prompt } from "../schema";
+
+const BASE_URL = "https://api-inference.modelscope.cn/v1";
+const DEFAULT_MODEL = "Tongyi-MAI/Z-Image-Turbo";
+const DEFAULT_POLL_INTERVAL_MS = 5000;
+const DEFAULT_MAX_ATTEMPTS = 24;
+
+type ImageGenerationOptions = {
+  model?: string;
+  size?: string;
+  pollIntervalMs?: number;
+  maxAttempts?: number;
+};
+
+type ImageTaskResponse = {
+  task_id?: string;
+  output?: {
+    task_id?: string;
+    images?: Array<{ url?: string }>;
+    image_url?: string;
+    url?: string;
+  };
+  status?: string;
+  message?: string;
+};
+
+function getToken(): string {
+  const token = process.env.MODELSCOPE_TOKEN;
+  if (!token) {
+    throw new Error("MODELSCOPE_TOKEN environment variable is required");
+  }
+  return token;
+}
+
+async function createImageTask(
+  prompt: string,
+  options: ImageGenerationOptions,
+): Promise<string> {
+  const token = getToken();
+  const response = await fetch(`${BASE_URL}/images/generations`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      Authorization: `Bearer ${token}`,
+      "X-ModelScope-Async-Mode": "true",
+    },
+    body: JSON.stringify({
+      model: options.model ?? DEFAULT_MODEL,
+      prompt,
+      size: options.size,
+    }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text().catch(() => "");
+    throw new Error(`Image generation failed: ${response.status} ${text}`);
+  }
+
+  const data = (await response.json()) as ImageTaskResponse;
+  const taskId = data.task_id ?? data.output?.task_id;
+  if (!taskId) {
+    throw new Error("Image generation failed: missing task_id");
+  }
+
+  return taskId;
+}
+
+function extractImageUrl(data: ImageTaskResponse): string | null {
+  return (
+    data.output?.images?.[0]?.url ??
+    data.output?.image_url ??
+    data.output?.url ??
+    null
+  );
+}
+
+async function fetchTaskStatus(taskId: string): Promise<ImageTaskResponse> {
+  const token = getToken();
+  const response = await fetch(`${BASE_URL}/tasks/${taskId}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "X-ModelScope-Task-Type": "image_generation",
+    },
+  });
+
+  if (!response.ok) {
+    const text = await response.text().catch(() => "");
+    throw new Error(`Image task fetch failed: ${response.status} ${text}`);
+  }
+
+  return (await response.json()) as ImageTaskResponse;
+}
+
+async function waitForTask(
+  taskId: string,
+  options: ImageGenerationOptions,
+): Promise<string> {
+  const pollIntervalMs = options.pollIntervalMs ?? DEFAULT_POLL_INTERVAL_MS;
+  const maxAttempts = options.maxAttempts ?? DEFAULT_MAX_ATTEMPTS;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const data = await fetchTaskStatus(taskId);
+    const status = data.status?.toUpperCase();
+
+    if (status === "SUCCEEDED") {
+      const imageUrl = extractImageUrl(data);
+      if (!imageUrl) {
+        throw new Error("Image task succeeded but missing url");
+      }
+      return imageUrl;
+    }
+
+    if (status === "FAILED") {
+      throw new Error(data.message ?? "Image task failed");
+    }
+
+    if (attempt < maxAttempts - 1 && pollIntervalMs > 0) {
+      await delay(pollIntervalMs);
+    }
+  }
+
+  throw new Error("Image task polling timed out");
+}
+
+export async function generateImages(
+  prompts: Prompt[],
+  options: ImageGenerationOptions = {},
+): Promise<ImageAsset[]> {
+  if (!Array.isArray(prompts) || prompts.length === 0) {
+    throw new Error("Prompts are required");
+  }
+
+  const images: ImageAsset[] = [];
+
+  for (const prompt of prompts) {
+    const taskId = await createImageTask(prompt.prompt_text, options);
+    const url = await waitForTask(taskId, options);
+    images.push({ slide_id: prompt.slide_id, url });
+  }
+
+  return images;
+}
+
+export async function submitImageJob(
+  prompts: Prompt[],
+): Promise<{ job_id: string }> {
+  if (!Array.isArray(prompts) || prompts.length === 0) {
+    throw new Error("Prompts are required");
+  }
+
+  return { job_id: randomUUID() };
+}
