@@ -71,6 +71,11 @@
   变更内容：新增 markdown→outline 流程测试占位
   影响范围：/code/ppt-generator/tests/e2e/outline-flow.spec.ts
   需要复核的点：待启用测试断言
+- 日期：2026-01-15
+  原因：执行 T013 Markdown 解析
+  变更内容：新增 Markdown 到 Outline 的解析逻辑与单元测试
+  影响范围：/code/ppt-generator/lib/outline/parse.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts
+  需要复核的点：解析规则需与设计保持一致
 
 ## 结构校准 (每 2-3 个任务一次)
 - 本次检查日期：

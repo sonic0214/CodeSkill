@@ -1,4 +1,35 @@
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
+
+import { parseMarkdownToOutline } from "../../lib/outline/parse";
+
+describe("parseMarkdownToOutline", () => {
+  it("builds outline from headings and bullets", () => {
+    const markdown = [
+      "# 测试标题",
+      "## 第一部分",
+      "- 要点一",
+      "- 要点二",
+      "### 第二部分",
+      "1. 要点三",
+    ].join("\n");
+
+    const outline = parseMarkdownToOutline(markdown);
+
+    expect(outline.title).toBe("测试标题");
+    expect(outline.slides).toHaveLength(2);
+    expect(outline.slides[0].title).toBe("第一部分");
+    expect(outline.slides[0].bullets).toEqual(["要点一", "要点二"]);
+    expect(outline.slides[1].title).toBe("第二部分");
+    expect(outline.slides[1].bullets).toEqual(["要点三"]);
+  });
+
+  it("falls back to default title when missing H1", () => {
+    const markdown = ["## 无标题", "- 要点"].join("\n");
+    const outline = parseMarkdownToOutline(markdown);
+    expect(outline.title).toBe("未命名标题");
+    expect(outline.slides).toHaveLength(1);
+  });
+});
 
 describe("/api/outline/parse", () => {
   it.todo("returns outline JSON for valid markdown");

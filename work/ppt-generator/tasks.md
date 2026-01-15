@@ -64,7 +64,7 @@ description: "功能实现任务清单"
 
 ### 用户故事 1 的实现
 
-- [ ] T013 [US1] 实现 Markdown 解析（`/code/ppt-generator/lib/outline/parse.ts`）
+- [x] T013 [US1] 实现 Markdown 解析（`/code/ppt-generator/lib/outline/parse.ts`）
 - [ ] T014 [US1] 实现页数校验（`/code/ppt-generator/lib/outline/validate.ts`）
 - [ ] T015 [US1] 实现解析 API（`/code/ppt-generator/app/api/outline/parse/route.ts`）
 - [ ] T016 [US1] 实现 MarkdownInput 与 OutlineEditor 基础展示（`/code/ppt-generator/components/MarkdownInput.tsx`, `/code/ppt-generator/components/OutlineEditor.tsx`）
