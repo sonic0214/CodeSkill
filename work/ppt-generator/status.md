@@ -13,8 +13,8 @@
 
 ## 3. 测试与验收
 - 最近通过的测试：bun run test（21 files，51 tests）
-- 冒烟用例：bun run test -- tests/unit/smoke.test.ts
-- 最近冒烟结果：通过（3 tests）
+- 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
+- 最近冒烟结果：通过（4 tests）
 - 未通过的验收项：无
 
 ## 4. 重要结论
@@ -67,3 +67,4 @@
 - 最近完成：CR06 收尾阶段代码评审已完成
 - 最近完成：验收通过
 - 最近完成：T055 冒烟用例覆盖多业务流程已完成
+- 最近完成：T056 冒烟用例纳入端到端全流程测试已完成
