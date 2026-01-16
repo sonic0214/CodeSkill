@@ -7,13 +7,13 @@ describe("outline parse + validate", () => {
   it("rejects outlines over the slide limit", () => {
     const markdown = [
       "# 标题",
-      ...Array.from({ length: 11 }, (_, index) => `## 第${index + 1}页`),
+      ...Array.from({ length: 15 }, (_, index) => `## 第${index + 1}页`),
     ].join("\n");
 
     const outline = parseMarkdownToOutline(markdown);
     const result = validateOutline(outline);
 
     expect(result.valid).toBe(false);
-    expect(result.warnings[0]).toContain("10");
+    expect(result.warnings[0]).toContain("14");
   });
 });

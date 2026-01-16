@@ -35,7 +35,7 @@ describe("smoke: business flows", () => {
 
     render(React.createElement(Home));
 
-    fireEvent.change(screen.getByLabelText("Markdown"), {
+    fireEvent.change(screen.getByLabelText("文章内容"), {
       target: { value: "# 标题\n## 小节\n- 要点" },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));
@@ -68,7 +68,7 @@ describe("smoke: business flows", () => {
 
     render(React.createElement(Home));
 
-    fireEvent.change(screen.getByLabelText("Markdown"), {
+    fireEvent.change(screen.getByLabelText("文章内容"), {
       target: { value: "# 标题\n## 小节\n- 要点一" },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));
@@ -130,7 +130,7 @@ describe("smoke: business flows", () => {
 
     render(React.createElement(Home));
 
-    fireEvent.change(screen.getByLabelText("Markdown"), {
+    fireEvent.change(screen.getByLabelText("文章内容"), {
       target: { value: "# 测试标题\n## 第一页\n- 要点1" },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));

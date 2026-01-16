@@ -26,7 +26,7 @@ export function MarkdownInput({
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Markdown 输入
+            文章输入
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-slate-900">
             粘贴文章，生成结构化大纲
@@ -40,17 +40,17 @@ export function MarkdownInput({
         htmlFor="markdown-input"
         className="mt-6 block text-sm font-semibold text-slate-700"
       >
-        Markdown
+        文章内容
       </label>
       <textarea
         id="markdown-input"
         className="mt-2 h-48 w-full resize-none rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm leading-6 text-slate-900 shadow-inner outline-none transition focus:border-slate-400"
-        placeholder="# 标题\n\n## 章节\n- 要点一\n- 要点二"
+        placeholder="示例：# 标题\n\n## 章节\n- 要点一\n- 要点二"
         value={value}
         onChange={handleChange}
       />
       <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-        <span>仅支持标题与列表</span>
+        <span>支持 Markdown/纯文本</span>
         <span>{value.length} 字符</span>
       </div>
       <div className="mt-6 flex items-center gap-4">

@@ -14,14 +14,14 @@ const makeOutline = (count: number): Outline => ({
 
 describe("validateOutline", () => {
   it("accepts outlines within limit", () => {
-    const result = validateOutline(makeOutline(10));
+    const result = validateOutline(makeOutline(14));
     expect(result.valid).toBe(true);
     expect(result.warnings).toEqual([]);
   });
 
   it("flags outlines over the limit", () => {
-    const result = validateOutline(makeOutline(11));
+    const result = validateOutline(makeOutline(15));
     expect(result.valid).toBe(false);
-    expect(result.warnings[0]).toContain("10");
+    expect(result.warnings[0]).toContain("14");
   });
 });

@@ -1,9 +1,11 @@
-import { parseMarkdownToOutline } from "../../../../lib/outline/parse";
+import { generateOutlineFromArticle } from "../../../../lib/outline/generate";
 import { validateOutline } from "../../../../lib/outline/validate";
 import {
   PayloadTooLargeError,
   parseJsonWithLimit,
 } from "../../../../lib/http/json";
+import { redactSecrets } from "../../../../lib/logging/redact";
+import type { Outline } from "../../../../lib/schema";
 
 const JSON_HEADERS = { "content-type": "application/json" };
 
@@ -30,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   if (!payload.markdown || typeof payload.markdown !== "string") {
-    return new Response(JSON.stringify({ error: "Markdown is required" }), {
+    return new Response(JSON.stringify({ error: "文章内容不能为空" }), {
       status: 400,
       headers: JSON_HEADERS,
     });
@@ -39,13 +41,30 @@ export async function POST(request: Request) {
   const markdown = payload.markdown.trim();
 
   if (!markdown) {
-    return new Response(JSON.stringify({ error: "Markdown is required" }), {
+    return new Response(JSON.stringify({ error: "文章内容不能为空" }), {
       status: 400,
       headers: JSON_HEADERS,
     });
   }
 
-  const outline = parseMarkdownToOutline(markdown);
+  let outline: Outline;
+
+  try {
+    outline = await generateOutlineFromArticle(markdown);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "大纲生成失败";
+    const secrets = process.env.MODELSCOPE_TOKEN
+      ? [process.env.MODELSCOPE_TOKEN]
+      : [];
+    const safeMessage = redactSecrets(message, secrets);
+    console.error("Outline generation error:", safeMessage);
+    return new Response(JSON.stringify({ error: safeMessage }), {
+      status: 500,
+      headers: JSON_HEADERS,
+    });
+  }
+
   const validation = validateOutline(outline);
   const responseBody = JSON.stringify({
     outline,

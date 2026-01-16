@@ -1,12 +1,13 @@
 import type { Outline } from "../schema";
 import { ModelScopeTextClient } from "../modelscope/text";
+import { DEFAULT_MAX_SLIDES } from "./validate";
 
 const ADJUST_SYSTEM_PROMPT = `你是PPT大纲调整专家。根据用户指令调整现有大纲结构。
 
 规则：
 - 仅依据用户指令调整，不新增原文未提及的内容
 - 保持每页3-5个要点，单条<=20字
-- 调整后总页数不超过10页
+- 调整后总页数不超过${DEFAULT_MAX_SLIDES}页
 - 保持 slide id 唯一性
 - 输出严格JSON格式，不包含其他文字
 

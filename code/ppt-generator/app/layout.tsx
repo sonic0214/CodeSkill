@@ -14,7 +14,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: "PPT Generator",
-  description: "从 Markdown 生成可视化大纲与演示稿",
+  description: "从文章内容生成可视化大纲与演示稿",
 };
 
 export default function RootLayout({

@@ -42,7 +42,7 @@ describe("outline adjust flow", () => {
 
     render(React.createElement(Home));
 
-    fireEvent.change(screen.getByLabelText("Markdown"), {
+    fireEvent.change(screen.getByLabelText("文章内容"), {
       target: { value: "# 标题\n## 小节\n- 要点一" },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));

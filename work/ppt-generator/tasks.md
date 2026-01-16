@@ -52,9 +52,9 @@ description: "功能实现任务清单"
 
 ## 阶段 3：用户故事 1 - 自动生成大纲（优先级：P1）
 
-**目标**：Markdown -> Outline，支持页数上限校验并展示。
+**目标**：文章内容 -> Outline（LLM），支持页数上限校验并展示。
 
-**独立验证**：输入 Markdown 可得到 outline JSON，并展示为可读结构。
+**独立验证**：输入文章内容可得到 outline JSON，并展示为可读结构。
 
 ### 用户故事 1 的测试（强制 TDD，MECE）
 
@@ -145,6 +145,14 @@ description: "功能实现任务清单"
 - [x] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---
+
+## 变更：LLM 大纲生成替换（优先级：P1）
+
+**目标**：使用 ModelScope 文本模型生成大纲，并同步页数上限与相关文案。
+
+**最小联通性测试**：`/code/ppt-generator/tests/integration/modelscope-live.test.ts`（日志：`/code/ppt-generator/data/logs/modelscope-live-*.json`）
+
+- [x] T064 [US1] 替换大纲生成逻辑为 LLM 并同步页数上限与文案（`/code/ppt-generator/lib/outline/generate.ts`、`/code/ppt-generator/lib/outline/validate.ts`、`/code/ppt-generator/lib/outline/adjust.ts`、`/code/ppt-generator/app/api/outline/parse/route.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`/code/ppt-generator/tests/unit/outline-validate.test.ts`、`/code/ppt-generator/tests/integration/outline-validate.test.ts`、`/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts`、`/code/ppt-generator/app/page.tsx`、`work/ppt-generator/spec.md`、`work/ppt-generator/design.md`、`work/ppt-generator/ux.md`、`work/ppt-generator/review.md`、`work/ppt-generator/changes.md`、`work/ppt-generator/status.md`、`memory/facts.md`）
 
 ## 依赖与执行顺序
 

@@ -1,6 +1,6 @@
 import type { Outline } from "../schema";
 
-const DEFAULT_MAX_SLIDES = 10;
+export const DEFAULT_MAX_SLIDES = 14;
 
 export type OutlineValidationResult = {
   valid: boolean;

@@ -1,9 +1,9 @@
 # PPT Generator
 
-A Next.js service that converts Markdown into a PPTX deck. It parses outline structure, generates image prompts, runs image jobs, and assembles a downloadable presentation.
+A Next.js service that converts article content into a PPTX deck. It generates an outline with LLMs, builds image prompts, runs image jobs, and assembles a downloadable presentation.
 
 ## Features
-- Markdown to outline (H1/H2/H3 + bullet lists only)
+- Article to outline via ModelScope text model (DeepSeek-V3.2)
 - Outline adjustment via ModelScope text model (DeepSeek-V3.2)
 - Prompt generation from style templates
 - Async image generation with job polling

@@ -93,7 +93,7 @@ describe("full flow: markdown to pptx download", () => {
   it("completes full generation flow", async () => {
     render(React.createElement(Home));
 
-    fireEvent.change(screen.getByLabelText("Markdown"), {
+    fireEvent.change(screen.getByLabelText("文章内容"), {
       target: { value: "# 测试标题\n## 第一页\n- 要点1" },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));

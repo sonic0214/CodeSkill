@@ -24,7 +24,7 @@ describe("outline adjust + validate", () => {
   });
 
   it("blocks adjusted outline when slide limit exceeded", async () => {
-    adjustOutlineWithInstruction.mockResolvedValue(makeOutline(11));
+    adjustOutlineWithInstruction.mockResolvedValue(makeOutline(15));
 
     const response = await POST(
       new Request("http://localhost/api/outline/adjust", {
@@ -38,6 +38,6 @@ describe("outline adjust + validate", () => {
 
     expect(response.status).toBe(422);
     const data = await response.json();
-    expect(data.warnings?.[0]).toContain("10");
+    expect(data.warnings?.[0]).toContain("14");
   });
 });

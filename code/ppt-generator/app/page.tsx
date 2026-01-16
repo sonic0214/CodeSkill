@@ -70,7 +70,7 @@ export default function Home() {
       }
 
       if (!response.ok) {
-        setError(data.error ?? "解析失败，请检查 Markdown 格式。");
+        setError(data.error ?? "解析失败，请检查内容后重试。");
       }
     } catch {
       setError("网络异常，请稍后再试。");
@@ -254,17 +254,17 @@ export default function Home() {
               PPT Generator
             </p>
             <h1 className="mt-3 text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
-              把 Markdown 文章变成可演示的故事线
+              把文章内容变成可演示的故事线
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-              先生成结构化大纲，再逐页补充。V1 只需要标题和列表，就能得到清晰的演示骨架。
+              先生成结构化大纲，再逐页补充。V1 只需要文章内容，就能得到清晰的演示骨架。
             </p>
           </div>
           <div className="rounded-3xl border border-white/60 bg-white/80 px-6 py-4 text-sm text-slate-600 shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               页面上限
             </p>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">10 页</p>
+            <p className="mt-2 text-2xl font-semibold text-slate-900">14 页</p>
             <p className="mt-1 text-xs">超出请先合并内容</p>
           </div>
         </header>

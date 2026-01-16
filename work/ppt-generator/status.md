@@ -12,7 +12,7 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：MODELSCOPE_LIVE_TEST=1 bun run test -- tests/integration/modelscope-live.test.ts（1 test）
+- 最近通过的测试：bun run test -- tests/unit/outline-parse.test.ts tests/unit/outline-validate.test.ts tests/integration/outline-validate.test.ts tests/integration/outline-adjust-flow.test.ts（9 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
 - 真实验收案例：通过（PPTX: data/acceptance/acceptance-1768539309943.pptx，size: 2395306 bytes）
@@ -76,3 +76,4 @@
 - 最近完成：T060 图像轮询参数可配置已完成
 - 最近完成：T062 ModelScope 图像任务响应字段兼容已完成
 - 最近完成：T063 ModelScope 文本接口 chat.completions 已完成
+- 最近完成：T064 LLM 大纲生成替换与页数上限调整已完成

@@ -57,7 +57,7 @@ export function OutlineEditor({ outline, warnings }: OutlineEditorProps) {
         </div>
       ) : (
         <div className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-400">
-          <p>还没有大纲。输入 Markdown 并点击「生成大纲」。</p>
+          <p>还没有大纲。输入文章内容并点击「生成大纲」。</p>
         </div>
       )}
     </section>

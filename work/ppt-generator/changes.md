@@ -261,3 +261,8 @@
   变更内容：执行验收脚本产出 PPTX 并更新任务状态记录
   影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/059-real-acceptance-case.md
   需要复核的点：外部依赖波动导致验收复现性
+- 日期：2026-01-16
+  原因：替换大纲生成为 LLM 并调整页数上限
+  变更内容：新增 LLM 大纲生成逻辑，更新页数校验与文案，并同步相关测试与文档
+  影响范围：/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/lib/outline/validate.ts、/code/ppt-generator/lib/outline/adjust.ts、/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/tests、/code/ppt-generator/app/page.tsx、work/ppt-generator/spec.md、work/ppt-generator/design.md、work/ppt-generator/ux.md、work/ppt-generator/review.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/064-llm-outline-generation.md、memory/facts.md
+  需要复核的点：LLM JSON 输出稳定性与页数上限合理性
