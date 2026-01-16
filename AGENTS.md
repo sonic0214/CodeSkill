@@ -30,11 +30,11 @@
 - 验收与交付：`vibe-acceptance-verification` → 验收通过后进入 `accept`
 - 验收后沉淀：`vibe-context-refresh` → 更新 `memory/*`
 - 中断后恢复：`vibe-resume-context` → 汇总状态并继续
-- 阶段收尾复盘：当 `work/<feature>/status.md` 的阶段发生变更时，必须调用 `skill-evolution` 复盘并提出优化点；若无优化点也要说明“无优化点”。
-- skill-evolution 边界：仅允许修改 skills/模板/AGENTS/memory，不得修改业务产出（spec/ux/design/review）。
-- 代码变更统一质量门槛：使用 `superpowers:test-driven-development`、`superpowers:verification-before-completion`
-- 失败与异常排查：使用 `superpowers:systematic-debugging`
-- 代码评审流：使用 `vibe-code-review`（基于 `requesting-code-review` 与 `receiving-code-review`）
+- 阶段收尾复盘：当 `work/<feature>/status.md` 的阶段发生变更时，必须进行阶段复盘并提出优化点；若无优化点也要说明“无优化点”。
+- 阶段复盘边界：仅允许修改 skills/模板/AGENTS/memory，不得修改业务产出（spec/ux/design/review）。
+- 代码变更统一质量门槛：遵循 `vibe-task-execution` 内嵌的 TDD 与完成前验证规则。
+- 失败与异常排查：遵循 `vibe-task-execution` 内嵌的系统化排障规则。
+- 代码评审流：使用 `vibe-code-review`（规则已内嵌，无需外部 skill）。
 
 ## 任务执行规则
 - 每个任务必须使用 `work/<feature>/tasks/*.md`。任务必须包含：

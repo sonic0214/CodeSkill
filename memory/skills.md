@@ -12,19 +12,8 @@
 - vibe-acceptance-verification：对照 spec 与测试完成验收（含真实验收案例与产物/日志记录）。
 - vibe-context-refresh：验收后更新 `memory/*` 与文档。
 - vibe-resume-context：从 `memory/*` 与 `work/<feature>/status.md` 恢复上下文。
-- skill-evolution：阶段结束复盘并提出 skill/模板/路由优化，确认后执行。
 
-## Superpowers Skills（可复用）
-- superpowers:test-driven-development（任何代码变更的 TDD）
-- superpowers:systematic-debugging（故障排查先追根因）
-- superpowers:verification-before-completion（无证据不宣称完成）
-- superpowers:requesting-code-review（任务后质量审查）
-- superpowers:receiving-code-review（评估并处理反馈）
-- superpowers:writing-plans（必要时输出详细执行计划）
-- superpowers:executing-plans（分批执行并检查）
-- superpowers:finishing-a-development-branch（合并/PR/清理）
-
-## Skill-creator 原则（用于 skill-evolution）
+## Skill-creator 原则（用于阶段复盘优化）
 - 简洁：只保留必要指令，避免冗余说明
 - 自由度：规则松紧与任务风险匹配
 - 结构：必要时拆分 scripts/references/assets，避免重复内容
