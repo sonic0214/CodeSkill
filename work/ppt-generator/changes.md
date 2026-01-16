@@ -196,3 +196,8 @@
   变更内容：新增 JSON 体积限制解析、补充 payload 过大响应，并对错误日志进行脱敏
   影响范围：/code/ppt-generator/lib/http/json.ts、/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/app/api/outline/adjust/route.ts、/code/ppt-generator/app/api/prompts/generate/route.ts、/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/app/api/pptx/generate/route.ts、/code/ppt-generator/lib/logging/redact.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、/code/ppt-generator/tests/unit/logging-redact.test.ts
   需要复核的点：默认 body 限制是否满足业务输入规模
+- 日期：2026-01-16
+  原因：执行 CR06 收尾阶段代码评审
+  变更内容：新增收尾阶段代码评审记录
+  影响范围：work/ppt-generator/reviews/CR06.md
+  需要复核的点：无
