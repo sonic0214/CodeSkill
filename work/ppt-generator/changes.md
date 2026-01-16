@@ -181,3 +181,8 @@
   变更内容：更新 /code/ppt-generator/README.md 的项目说明、运行与测试指引
   影响范围：/code/ppt-generator/README.md
   需要复核的点：README 与实际脚本保持一致
+- 日期：2026-01-16
+  原因：执行 T051 代码清理与重构
+  变更内容：抽取路由参数解析工具、更新相关 API 引用、对齐文本模型版本为 DeepSeek-V3.2，并忽略本地 data 目录
+  影响范围：/code/ppt-generator/lib/http/route-params.ts、/code/ppt-generator/app/api/jobs/[jobId]/route.ts、/code/ppt-generator/app/api/pptx/[jobId]/route.ts、/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/route-params.test.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/.gitignore
+  需要复核的点：路由参数解析与模型版本保持与设计一致

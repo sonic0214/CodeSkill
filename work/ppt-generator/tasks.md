@@ -130,7 +130,7 @@ description: "功能实现任务清单"
 **目的**：影响多个用户故事的改进
 
 - [x] T050 [P] 更新文档（`work/ppt-generator/` 与 `/code/ppt-generator/`）
-- [ ] T051 代码清理与重构
+- [x] T051 代码清理与重构
 - [ ] T052 跨故事性能优化
 - [ ] T053 安全加固（输入大小限制、日志脱敏）
 - [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）

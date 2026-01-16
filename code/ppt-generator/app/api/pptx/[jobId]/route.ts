@@ -1,21 +1,12 @@
 import { readFile } from "node:fs/promises";
 
+import { getLastPathSegment } from "../../../../lib/http/route-params";
 import { FileJobStore } from "../../../../lib/jobstore/fs";
 
 const JSON_HEADERS = { "content-type": "application/json" };
 
-function getJobId(request: Request): string | null {
-  try {
-    const url = new URL(request.url);
-    const parts = url.pathname.split("/").filter(Boolean);
-    return parts[parts.length - 1] ?? null;
-  } catch {
-    return null;
-  }
-}
-
 export async function GET(request: Request) {
-  const jobId = getJobId(request);
+  const jobId = getLastPathSegment(request);
   if (!jobId) {
     return new Response(JSON.stringify({ error: "Job ID is required" }), {
       status: 400,

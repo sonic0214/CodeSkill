@@ -35,7 +35,7 @@ export class ModelScopeTextClient {
   ): Promise<TextGenerationResult> {
     try {
       const response = await this.client.responses.create({
-        model: "deepseek-ai/DeepSeek-V3",
+        model: "deepseek-ai/DeepSeek-V3.2",
         input: options.prompt,
         parameters: {
           max_tokens: options.maxTokens ?? 2048,

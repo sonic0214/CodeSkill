@@ -48,7 +48,7 @@ describe("ModelScopeTextClient", () => {
     expect(result.content).toBe("Generated response");
     expect(result.usage?.totalTokens).toBe(50);
     expect(mockCreate).toHaveBeenCalledWith({
-      model: "deepseek-ai/DeepSeek-V3",
+      model: "deepseek-ai/DeepSeek-V3.2",
       input: "Test prompt",
       parameters: {
         max_tokens: 2048,
