@@ -186,3 +186,8 @@
   变更内容：抽取路由参数解析工具、更新相关 API 引用、对齐文本模型版本为 DeepSeek-V3.2，并忽略本地 data 目录
   影响范围：/code/ppt-generator/lib/http/route-params.ts、/code/ppt-generator/app/api/jobs/[jobId]/route.ts、/code/ppt-generator/app/api/pptx/[jobId]/route.ts、/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/route-params.test.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/.gitignore
   需要复核的点：路由参数解析与模型版本保持与设计一致
+- 日期：2026-01-16
+  原因：执行 T052 跨故事性能优化
+  变更内容：为提示词模板加载增加缓存，并抽取模板读取函数
+  影响范围：/code/ppt-generator/lib/prompt/generate.ts、/code/ppt-generator/lib/prompt/template-loader.ts、/code/ppt-generator/tests/unit/prompt-template.test.ts
+  需要复核的点：模板变更后缓存刷新策略

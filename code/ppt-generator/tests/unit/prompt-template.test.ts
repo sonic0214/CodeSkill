@@ -1,4 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+const readTemplateFileMock = vi.hoisted(() => vi.fn());
+
+vi.mock(
+  "../../lib/prompt/template-loader",
+  async (importOriginal) => {
+    const actual = await importOriginal<
+      typeof import("../../lib/prompt/template-loader")
+    >();
+    readTemplateFileMock.mockImplementation(actual.readTemplateFile);
+    return {
+      ...actual,
+      readTemplateFile: readTemplateFileMock,
+    };
+  },
+);
 
 import type { Outline } from "../../lib/schema";
 import { generatePrompts } from "../../lib/prompt/generate";
@@ -39,5 +55,20 @@ describe("generatePrompts", () => {
     await expect(generatePrompts(outline, "unknown")).rejects.toThrow(
       "Unknown theme_id",
     );
+  });
+});
+
+describe("loadPromptTemplate", () => {
+  it("caches template content by theme id", async () => {
+    readTemplateFileMock.mockClear();
+    vi.resetModules();
+    const { loadPromptTemplate } = await import(
+      "../../lib/prompt/generate"
+    );
+
+    await loadPromptTemplate("vector");
+    await loadPromptTemplate("vector");
+
+    expect(readTemplateFileMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { Outline, Prompt } from "../schema";
+import { readTemplateFile } from "./template-loader";
 
 const TEMPLATE_MAP: Record<string, string> = {
   vector: "vector-illustration.md",
@@ -10,6 +10,7 @@ const TEMPLATE_MAP: Record<string, string> = {
 
 const BASE_SECTION_HEADER = "## 基础提示词模板";
 const PAGE_SECTION_HEADER = "## 页面类型模板";
+const templateCache = new Map<string, string>();
 
 function extractBaseTemplate(content: string): string {
   const baseIndex = content.indexOf(BASE_SECTION_HEADER);
@@ -54,6 +55,11 @@ function buildContentPrompt(baseTemplate: string, slide: Outline["slides"][0]) {
 }
 
 export async function loadPromptTemplate(themeId: string): Promise<string> {
+  const cached = templateCache.get(themeId);
+  if (cached) {
+    return cached;
+  }
+
   const templateFile = TEMPLATE_MAP[themeId];
   if (!templateFile) {
     throw new Error(`Unknown theme_id: ${themeId}`);
@@ -67,8 +73,10 @@ export async function loadPromptTemplate(themeId: string): Promise<string> {
     templateFile,
   );
 
-  const content = await readFile(templatePath, "utf8");
-  return extractBaseTemplate(content);
+  const content = await readTemplateFile(templatePath);
+  const baseTemplate = extractBaseTemplate(content);
+  templateCache.set(themeId, baseTemplate);
+  return baseTemplate;
 }
 
 export async function generatePrompts(
