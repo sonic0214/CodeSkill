@@ -74,6 +74,7 @@ describe("generateOutlineFromArticle", () => {
     expect(prompt).toContain("对主题有基础认知的职场人");
     expect(prompt).toContain("在10分钟内讲清核心观点并促成理解/行动");
     expect(prompt).toContain(String(DEFAULT_MAX_SLIDES));
+    expect(prompt).toContain("不要使用 Markdown 代码块");
     expect(prompt).not.toContain("{ARTICLE}");
   });
 });

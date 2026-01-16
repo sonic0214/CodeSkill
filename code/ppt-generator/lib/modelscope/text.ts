@@ -18,6 +18,27 @@ export interface TextGenerationResult {
 const DEFAULT_MODEL = "deepseek-ai/DeepSeek-V3.2";
 const ENABLE_THINKING = true;
 
+const buildJsonCandidates = (content: string): string[] => {
+  const trimmed = content.trim();
+  if (!trimmed) {
+    return [""];
+  }
+
+  const candidates = new Set<string>([trimmed]);
+  const fencedMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fencedMatch?.[1]) {
+    candidates.add(fencedMatch[1].trim());
+  }
+
+  const firstBrace = trimmed.indexOf("{");
+  const lastBrace = trimmed.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    candidates.add(trimmed.slice(firstBrace, lastBrace + 1));
+  }
+
+  return Array.from(candidates);
+};
+
 export class ModelScopeTextClient {
   private client: OpenAI;
 
@@ -72,13 +93,18 @@ export class ModelScopeTextClient {
       temperature: 0.3,
     });
 
-    try {
-      const parsed = JSON.parse(result.content);
-      return parsed as T;
-    } catch {
-      throw new Error(
-        `Failed to parse JSON response: ${result.content}`,
-      );
+    const candidates = buildJsonCandidates(result.content);
+    for (const candidate of candidates) {
+      try {
+        const parsed = JSON.parse(candidate);
+        return parsed as T;
+      } catch {
+        continue;
+      }
     }
+
+    throw new Error(
+      `Failed to parse JSON response: ${result.content}`,
+    );
   }
 }

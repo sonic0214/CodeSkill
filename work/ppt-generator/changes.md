@@ -202,6 +202,11 @@
   影响范围：work/ppt-generator/reviews/CR06.md
   需要复核的点：无
 - 日期：2026-01-16
+  原因：兼容 LLM JSON 代码块输出并强化格式约束
+  变更内容：为 JSON 解析增加代码块/前后缀兼容逻辑，更新大纲 prompt 禁止 Markdown 代码块，并补充单测覆盖
+  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/tasks/066-llm-json-compat.md
+  需要复核的点：多段 JSON 输出时的提取策略是否满足预期
+- 日期：2026-01-16
   原因：验收通过并更新项目沉淀
   变更内容：状态更新为 accept，补充 memory/facts 与 decisions 记录
   影响范围：work/ppt-generator/status.md、memory/facts.md、memory/decisions.md

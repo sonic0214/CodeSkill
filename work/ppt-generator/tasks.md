@@ -154,6 +154,7 @@ description: "功能实现任务清单"
 
 - [x] T064 [US1] 替换大纲生成逻辑为 LLM 并同步页数上限与文案（`/code/ppt-generator/lib/outline/generate.ts`、`/code/ppt-generator/lib/outline/validate.ts`、`/code/ppt-generator/lib/outline/adjust.ts`、`/code/ppt-generator/app/api/outline/parse/route.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`/code/ppt-generator/tests/unit/outline-validate.test.ts`、`/code/ppt-generator/tests/integration/outline-validate.test.ts`、`/code/ppt-generator/tests/integration/outline-adjust-flow.test.ts`、`/code/ppt-generator/app/page.tsx`、`work/ppt-generator/spec.md`、`work/ppt-generator/design.md`、`work/ppt-generator/ux.md`、`work/ppt-generator/review.md`、`work/ppt-generator/changes.md`、`work/ppt-generator/status.md`、`memory/facts.md`）
 - [x] T065 [US1] 抽取大纲 prompt 模板（`/code/ppt-generator/lib/outline/templates/outline.md`、`/code/ppt-generator/lib/outline/template-loader.ts`、`/code/ppt-generator/lib/outline/generate.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`work/ppt-generator/design.md`、`work/ppt-generator/status.md`、`work/ppt-generator/changes.md`、`work/ppt-generator/tasks/065-outline-prompt-template.md`）
+- [x] T066 [US1] 兼容 LLM JSON 代码块并强化输出格式约束（`/code/ppt-generator/lib/modelscope/text.ts`、`/code/ppt-generator/lib/outline/templates/outline.md`、`/code/ppt-generator/tests/unit/modelscope-text.test.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`work/ppt-generator/tasks/066-llm-json-compat.md`）
 
 ## 依赖与执行顺序
 

@@ -12,7 +12,8 @@
 4) 不要编造文章不存在的数据；如果缺数据，用“需要补充的数据字段”占位。
 5) 中文输出，除非文章为英文。
 6) 最终只输出严格 JSON，字段为 title/slides/title/bullets。
-7) slides 数量不超过 {MAX_SLIDES}。
+7) 不要使用 Markdown 代码块（```）或任何额外说明。
+8) slides 数量不超过 {MAX_SLIDES}。
 
 输出 JSON 示例：
 {"title":"...","slides":[{"title":"...","bullets":["...","..."]}]}

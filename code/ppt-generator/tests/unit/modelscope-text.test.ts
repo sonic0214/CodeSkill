@@ -79,6 +79,27 @@ describe("ModelScopeTextClient", () => {
     expect(result).toEqual(mockData);
   });
 
+  it("parses JSON wrapped in markdown fences", async () => {
+    const mockData = { title: "Test", items: ["a", "b"] };
+    const fenced = [
+      "以下是结果：",
+      "```json",
+      JSON.stringify(mockData, null, 2),
+      "```",
+    ].join("\n");
+    mockCreate.mockResolvedValue({
+      choices: [{ message: { content: fenced } }],
+      usage: { total_tokens: 30 },
+    });
+
+    const client = new ModelScopeTextClient();
+    const result = await client.generateJson<{ title: string; items: string[] }>({
+      prompt: "Generate JSON",
+    });
+
+    expect(result).toEqual(mockData);
+  });
+
   it("throws error on JSON parse failure", async () => {
     mockCreate.mockResolvedValue({
       choices: [{ message: { content: "Not valid JSON" } }],
