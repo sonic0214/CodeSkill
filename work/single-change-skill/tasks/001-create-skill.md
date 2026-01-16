@@ -19,7 +19,7 @@
 4. 更新 `work/single-change-skill/status.md` 与 `work/single-change-skill/changes.md`。
 
 ## 5. 验收标准 (至少 1 条可自动化)
-- [ ] 运行 `rg -n \"name: vibe-single-change\" skills/vibe-single-change/SKILL.md` 返回命中。
+- [x] 运行 `rg -n \"name: vibe-single-change\" skills/vibe-single-change/SKILL.md` 返回命中。
 
 ## 6. 外部依赖联通性测试与日志
 - 不涉及。
@@ -29,9 +29,9 @@
 - 待确认：变更文件夹默认路径是否为 `work/<feature>/changes/<date>-<slug>/`。
 
 ## 8. 完成定义 (DoD)
-- [ ] 通过至少 1 条自动化检查
-- [ ] 与 spec/design 对齐
-- [ ] 变更已记录到 changes.md
+- [x] 通过至少 1 条自动化检查
+- [x] 与 spec/design 对齐
+- [x] 变更已记录到 changes.md
 
 ## 9. 二次审查 (完成后填写)
 - 审查人：

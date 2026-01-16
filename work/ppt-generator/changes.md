@@ -276,3 +276,8 @@
   变更内容：新增大纲 prompt 模板与加载器，生成逻辑改为读取模板并替换变量，补齐单测与文档记录
   影响范围：/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/lib/outline/template-loader.ts、/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/design.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/065-outline-prompt-template.md
   需要复核的点：模板路径与占位符替换是否稳定
+- 日期：2026-01-16
+  原因：更新图片风格模板内容
+  变更内容：替换矢量插画风格模板为古代卷轴插画描述
+  影响范围：/code/ppt-generator/lib/prompt/templates/vector-illustration.md
+  需要复核的点：默认主题仍为 `vector`，确认是否符合预期风格
