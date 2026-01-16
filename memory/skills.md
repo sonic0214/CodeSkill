@@ -5,7 +5,7 @@
 - vibe-ux-flow-design：定义 UX 流程 `work/<feature>/ux.md` 并对齐用户故事。
 - vibe-technical-design：产出技术方案 `work/<feature>/design.md`（架构、数据、API、测试）。
 - vibe-design-review：评审方案并在 `work/<feature>/review.md` 签字。
-- vibe-task-decomposition：拆分 `work/<feature>/tasks/*.md`，小而可测。
+- vibe-task-decomposition：拆分 `work/<feature>/tasks/*.md`，方法实现级别、小而可测，单任务≤1小时。
 - vibe-task-execution：单任务实现（TDD、变更记录、状态更新；外部依赖需最小联通性测试与日志）。
 - vibe-code-review：阶段/任务完成后的代码评审流程，产出 `work/<feature>/reviews/CRxx.md`。
 - vibe-acceptance-verification：对照 spec 与测试完成验收（含真实验收案例与产物/日志记录）。

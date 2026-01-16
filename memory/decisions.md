@@ -39,3 +39,11 @@
 - 影响范围：vibe-acceptance-verification、vibe-task-execution、work/_templates/status.md、work/_templates/task.md、AGENTS.md。
 - 决策人：待补充
 - 日期：2026-01-16
+
+## ADR-006
+- 背景：任务拆解机械套用模板导致阶段名含糊（如“阶段 N”），任务粒度过大且缺少独立测试。
+- 方案选型：vibe-task-decomposition 强制方法实现级别拆解、单任务≤1小时、阶段名必须具体或移除。
+- 取舍：增加拆解成本，换取可执行性与可验证性。
+- 影响范围：vibe-task-decomposition、memory/skills.md。
+- 决策人：待补充
+- 日期：2026-01-16
