@@ -2,7 +2,7 @@
 
 ## 1. 当前阶段
 - 阶段：accept
-- 阻塞点：ModelScope 文本接口 404；图像任务轮询超时
+- 阻塞点：ModelScope 文本接口 404；图像任务轮询超时（已兼容 task_status/output_images，待复测）
 
 ## 2. 任务清单
 - [x] 定义 UX 流程
@@ -12,12 +12,12 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：bun run test（21 files，51 tests）
+- 最近通过的测试：bun run test -- tests/unit/modelscope-image.test.ts（4 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
-- 真实验收案例：失败（Image task polling timed out）
-- ModelScope 真实接口单测：失败（text 404 + image 超时，log: data/logs/modelscope-live-2026-01-16T04-19-37-517Z.json）
-- 未通过的验收项：真实验收案例未通过（ModelScope 图片任务超时）
+- 真实验收案例：未复测（上次失败：Image task polling timed out）
+- ModelScope 真实接口单测：未复测（上次失败：text 404 + image 超时，log: data/logs/modelscope-live-2026-01-16T04-19-37-517Z.json）
+- 未通过的验收项：真实验收案例未通过（ModelScope 图片任务超时，待复测）
 
 ## 4. 重要结论
 - 设计结论：评审通过
@@ -73,3 +73,4 @@
 - 最近完成：T057 冒烟用例改用真实 API 路由已完成
 - 最近完成：T058 验收示例说明已补充
 - 最近完成：T060 图像轮询参数可配置已完成
+- 最近完成：T062 ModelScope 图像任务响应字段兼容已完成

@@ -48,6 +48,8 @@ type ImageGenerationOptions = {
 
 type ImageTaskResponse = {
   task_id?: string;
+  task_status?: string;
+  output_images?: string[];
   output?: {
     task_id?: string;
     images?: Array<{ url?: string }>;
@@ -101,6 +103,7 @@ async function createImageTask(
 
 function extractImageUrl(data: ImageTaskResponse): string | null {
   return (
+    data.output_images?.[0] ??
     data.output?.images?.[0]?.url ??
     data.output?.image_url ??
     data.output?.url ??
@@ -135,9 +138,9 @@ async function waitForTask(
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const data = await fetchTaskStatus(taskId);
-    const status = data.status?.toUpperCase();
+    const status = (data.task_status ?? data.status)?.toUpperCase();
 
-    if (status === "SUCCEEDED") {
+    if (status === "SUCCEED" || status === "SUCCEEDED") {
       const imageUrl = extractImageUrl(data);
       if (!imageUrl) {
         throw new Error("Image task succeeded but missing url");

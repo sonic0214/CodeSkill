@@ -246,3 +246,8 @@
   变更内容：新增真实接口验证测试与日志记录，并补充环境变量说明与任务记录
   影响范围：/code/ppt-generator/tests/integration/modelscope-live.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/061-modelscope-live-test.md
   需要复核的点：外部接口稳定性与测试耗时
+- 日期：2026-01-16
+  原因：兼容 ModelScope 图像任务响应字段
+  变更内容：支持 task_status/output_images 解析，新增单测覆盖并补齐任务记录
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/062-modelscope-image-response.md
+  需要复核的点：ModelScope 返回字段变动的兼容性

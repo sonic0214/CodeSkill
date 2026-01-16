@@ -140,6 +140,7 @@ description: "功能实现任务清单"
 - [ ] T059 [P] 跑通真实验收案例（`/code/ppt-generator/scripts/acceptance-real-case.ts`）
 - [x] T060 [P] 图像轮询参数可配置（`/code/ppt-generator/lib/modelscope/image.ts`）
 - [ ] T061 [P] ModelScope 真实接口单测（`/code/ppt-generator/tests/integration/modelscope-live.test.ts`）
+- [x] T062 [P] 兼容 ModelScope 图像任务响应字段（`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/tests/unit/modelscope-image.test.ts`）
 - [x] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---

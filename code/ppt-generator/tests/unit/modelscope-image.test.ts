@@ -82,6 +82,34 @@ describe("ModelScope image client", () => {
     ]);
   });
 
+  it("supports task_status and output_images responses", async () => {
+    fetchMock.mockImplementation((input: RequestInfo) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.endsWith("/images/generations")) {
+        return createResponse({ task_id: "task-1" });
+      }
+      if (url.includes("/tasks/")) {
+        return createResponse({
+          task_status: "SUCCEED",
+          output_images: ["http://example.com/task-1.png"],
+        });
+      }
+      return Promise.reject(new Error("Unexpected request"));
+    });
+
+    const images = await generateImages(
+      [{ slide_id: "s1", prompt_text: "图1" }],
+      {
+        pollIntervalMs: 0,
+        maxAttempts: 1,
+      },
+    );
+
+    expect(images).toEqual([
+      { slide_id: "s1", url: "http://example.com/task-1.png" },
+    ]);
+  });
+
   it("uses env defaults when options are omitted", async () => {
     const originalMaxAttempts = process.env.MODELSCOPE_IMAGE_MAX_ATTEMPTS;
     const originalPollInterval = process.env.MODELSCOPE_IMAGE_POLL_INTERVAL_MS;
