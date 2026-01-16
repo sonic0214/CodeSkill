@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
+import {
+  InvalidJsonError,
+  PayloadTooLargeError,
+  parseJsonWithLimit,
+} from "../../../../lib/http/json";
+import { redactSecrets } from "../../../../lib/logging/redact";
 import type { Outline } from "../../../../lib/schema";
 import { adjustOutlineWithInstruction } from "../../../../lib/outline/adjust";
 import { validateOutline } from "../../../../lib/outline/validate";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { outline, instruction } = body as {
+    const payload = await parseJsonWithLimit<{
       outline?: Outline;
       instruction?: string;
-    };
+    }>(request);
+    const { outline, instruction } = payload;
 
     if (!outline) {
       return NextResponse.json(
@@ -51,9 +57,25 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ outline: adjustedOutline });
   } catch (error) {
-    console.error("Outline adjustment error:", error);
+    if (error instanceof PayloadTooLargeError) {
+      return NextResponse.json(
+        { error: "Payload too large" },
+        { status: 413 },
+      );
+    }
+    if (error instanceof InvalidJsonError) {
+      return NextResponse.json(
+        { error: "Invalid JSON" },
+        { status: 400 },
+      );
+    }
     const message =
       error instanceof Error ? error.message : "大纲调整失败";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const secrets = process.env.MODELSCOPE_TOKEN
+      ? [process.env.MODELSCOPE_TOKEN]
+      : [];
+    const safeMessage = redactSecrets(message, secrets);
+    console.error("Outline adjustment error:", safeMessage);
+    return NextResponse.json({ error: safeMessage }, { status: 500 });
   }
 }

@@ -61,4 +61,18 @@ describe("/api/outline/parse", () => {
     const data = await response.json();
     expect(data.error).toBe("Markdown is required");
   });
+
+  it("rejects payloads that exceed size limit", async () => {
+    const markdown = "a".repeat(100_001);
+    const response = await POST(
+      new Request("http://localhost/api/outline/parse", {
+        method: "POST",
+        body: JSON.stringify({ markdown }),
+      }),
+    );
+
+    expect(response.status).toBe(413);
+    const data = await response.json();
+    expect(data.error).toBe("Payload too large");
+  });
 });

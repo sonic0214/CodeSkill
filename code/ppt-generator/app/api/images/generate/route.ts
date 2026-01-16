@@ -1,3 +1,7 @@
+import {
+  PayloadTooLargeError,
+  parseJsonWithLimit,
+} from "../../../../lib/http/json";
 import { FileJobStore } from "../../../../lib/jobstore/fs";
 import type { Prompt } from "../../../../lib/schema";
 import { generateImages, submitImageJob } from "../../../../lib/modelscope/image";
@@ -33,12 +37,18 @@ export async function POST(request: Request) {
   let payload: ImageGenerateRequest;
 
   try {
-    payload = (await request.json()) as ImageGenerateRequest;
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid JSON" }), {
-      status: 400,
-      headers: JSON_HEADERS,
-    });
+    payload = await parseJsonWithLimit<ImageGenerateRequest>(request);
+  } catch (error) {
+    const isTooLarge = error instanceof PayloadTooLargeError;
+    return new Response(
+      JSON.stringify({
+        error: isTooLarge ? "Payload too large" : "Invalid JSON",
+      }),
+      {
+        status: isTooLarge ? 413 : 400,
+        headers: JSON_HEADERS,
+      },
+    );
   }
 
   if (!payload.prompts || !Array.isArray(payload.prompts)) {

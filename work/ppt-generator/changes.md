@@ -191,3 +191,8 @@
   变更内容：为提示词模板加载增加缓存，并抽取模板读取函数
   影响范围：/code/ppt-generator/lib/prompt/generate.ts、/code/ppt-generator/lib/prompt/template-loader.ts、/code/ppt-generator/tests/unit/prompt-template.test.ts
   需要复核的点：模板变更后缓存刷新策略
+- 日期：2026-01-16
+  原因：执行 T053 安全加固
+  变更内容：新增 JSON 体积限制解析、补充 payload 过大响应，并对错误日志进行脱敏
+  影响范围：/code/ppt-generator/lib/http/json.ts、/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/app/api/outline/adjust/route.ts、/code/ppt-generator/app/api/prompts/generate/route.ts、/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/app/api/pptx/generate/route.ts、/code/ppt-generator/lib/logging/redact.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、/code/ppt-generator/tests/unit/logging-redact.test.ts
+  需要复核的点：默认 body 限制是否满足业务输入规模

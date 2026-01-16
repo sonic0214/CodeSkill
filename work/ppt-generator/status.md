@@ -12,7 +12,7 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：tests/unit/prompt-template.test.ts（3 tests）
+- 最近通过的测试：tests/unit/logging-redact.test.ts（2 tests）、tests/unit/outline-parse.test.ts（5 tests）
 - 未通过的验收项：E2E测试环境配置问题待修复
 
 ## 4. 重要结论
@@ -61,3 +61,4 @@
 - 最近完成：T050 更新文档已完成
 - 最近完成：T051 代码清理与重构已完成
 - 最近完成：T052 跨故事性能优化已完成
+- 最近完成：T053 安全加固已完成
