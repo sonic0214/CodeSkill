@@ -129,7 +129,7 @@ description: "功能实现任务清单"
 
 **目的**：影响多个用户故事的改进
 
-- [ ] T050 [P] 更新文档（`work/ppt-generator/` 与 `/code/ppt-generator/`）
+- [x] T050 [P] 更新文档（`work/ppt-generator/` 与 `/code/ppt-generator/`）
 - [ ] T051 代码清理与重构
 - [ ] T052 跨故事性能优化
 - [ ] T053 安全加固（输入大小限制、日志脱敏）

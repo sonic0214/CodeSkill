@@ -176,3 +176,8 @@
 - 本次检查日期：
 - 发现的问题：
 - 调整措施：
+- 日期：2026-01-16
+  原因：执行 T050 更新文档
+  变更内容：更新 /code/ppt-generator/README.md 的项目说明、运行与测试指引
+  影响范围：/code/ppt-generator/README.md
+  需要复核的点：README 与实际脚本保持一致
