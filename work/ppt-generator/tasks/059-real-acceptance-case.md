@@ -19,15 +19,15 @@
 4. 更新任务清单、状态与变更记录。
 
 ## 5. 验收标准 (至少 1 条可自动化)
-- [ ] 运行 `bun run scripts/acceptance-real-case.ts` 成功。
+- [x] 运行 `bun run scripts/acceptance-real-case.ts` 成功（产出：data/acceptance/acceptance-1768539309943.pptx）。
 
 ## 6. 风险与待确认
 - 风险：外部模型调用不稳定导致验收失败。
 - 待确认：是否需要固定图片数量或并发策略。
 
 ## 7. 完成定义 (DoD)
-- [ ] 至少 1 条自动化检查通过
-- [ ] 变更已记录到 changes.md
+- [x] 至少 1 条自动化检查通过
+- [x] 变更已记录到 changes.md
 
 ## 8. 二次审查 (完成后填写)
 - 审查人：

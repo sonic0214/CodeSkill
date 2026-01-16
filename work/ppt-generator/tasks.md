@@ -137,7 +137,7 @@ description: "功能实现任务清单"
 - [x] T056 [P] 冒烟用例纳入端到端全流程测试（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 - [x] T057 [P] 冒烟用例改用真实 API 路由（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 - [x] T058 [P] 补充验收示例说明（`work/ppt-generator/spec.md`）
-- [ ] T059 [P] 跑通真实验收案例（`/code/ppt-generator/scripts/acceptance-real-case.ts`）
+- [x] T059 [P] 跑通真实验收案例（`/code/ppt-generator/scripts/acceptance-real-case.ts`）
 - [x] T060 [P] 图像轮询参数可配置（`/code/ppt-generator/lib/modelscope/image.ts`）
 - [x] T061 [P] ModelScope 真实接口单测（`/code/ppt-generator/tests/integration/modelscope-live.test.ts`）
 - [x] T062 [P] 兼容 ModelScope 图像任务响应字段（`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/tests/unit/modelscope-image.test.ts`）

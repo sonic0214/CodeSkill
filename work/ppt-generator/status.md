@@ -2,7 +2,7 @@
 
 ## 1. 当前阶段
 - 阶段：accept
-- 阻塞点：真实验收案例未复测
+- 阻塞点：无
 
 ## 2. 任务清单
 - [x] 定义 UX 流程
@@ -15,9 +15,9 @@
 - 最近通过的测试：MODELSCOPE_LIVE_TEST=1 bun run test -- tests/integration/modelscope-live.test.ts（1 test）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
-- 真实验收案例：未复测（上次失败：Image task polling timed out）
+- 真实验收案例：通过（PPTX: data/acceptance/acceptance-1768539309943.pptx，size: 2395306 bytes）
 - ModelScope 真实接口单测：通过（log: data/logs/modelscope-live-2026-01-16T04-47-21-970Z.json）
-- 未通过的验收项：真实验收案例未复测
+- 未通过的验收项：无
 
 ## 4. 重要结论
 - 设计结论：评审通过
@@ -72,6 +72,7 @@
 - 最近完成：T056 冒烟用例纳入端到端全流程测试已完成
 - 最近完成：T057 冒烟用例改用真实 API 路由已完成
 - 最近完成：T058 验收示例说明已补充
+- 最近完成：T059 真实验收案例已完成
 - 最近完成：T060 图像轮询参数可配置已完成
 - 最近完成：T062 ModelScope 图像任务响应字段兼容已完成
 - 最近完成：T063 ModelScope 文本接口 chat.completions 已完成

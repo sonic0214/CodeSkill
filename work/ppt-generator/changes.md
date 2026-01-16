@@ -256,3 +256,8 @@
   变更内容：调整文本客户端调用与响应解析，更新单测与任务记录
   影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/063-modelscope-text-chat.md
   需要复核的点：chat.completions 返回字段与 JSON 输出稳定性
+- 日期：2026-01-16
+  原因：跑通真实验收案例
+  变更内容：执行验收脚本产出 PPTX 并更新任务状态记录
+  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/059-real-acceptance-case.md
+  需要复核的点：外部依赖波动导致验收复现性
