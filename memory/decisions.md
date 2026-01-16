@@ -31,3 +31,11 @@
 - 影响范围：API 路由 JSON 解析与错误处理。
 - 决策人：待补充
 - 日期：2026-01-16
+
+## ADR-005
+- 背景：验收阶段与外部依赖验证反复确认，缺少统一的真实验收与日志记录要求。
+- 方案选型：在验收与任务执行 skill 中加入真实验收案例与最小联通性测试/日志记录要求，并更新模板字段。
+- 取舍：增加流程约束换取可复现性与排障效率。
+- 影响范围：vibe-acceptance-verification、vibe-task-execution、work/_templates/status.md、work/_templates/task.md。
+- 决策人：待补充
+- 日期：2026-01-16
