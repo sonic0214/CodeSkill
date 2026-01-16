@@ -41,7 +41,7 @@ describe("smoke: business flows", () => {
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));
 
     await waitFor(() =>
-      expect(screen.getByText(/小节/)).toBeInTheDocument(),
+      expect(screen.getByText("1. 小节")).toBeInTheDocument(),
     );
   });
 
@@ -74,10 +74,11 @@ describe("smoke: business flows", () => {
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));
 
     await waitFor(() =>
-      expect(screen.getByText(/小节/)).toBeInTheDocument(),
+      expect(screen.getByText("1. 小节")).toBeInTheDocument(),
     );
 
-    fireEvent.change(screen.getByLabelText("调整指令"), {
+    const instructionInput = await screen.findByLabelText("调整指令");
+    fireEvent.change(instructionInput, {
       target: { value: "补充要点" },
     });
     fireEvent.click(screen.getByRole("button", { name: "AI 调整" }));
@@ -135,7 +136,7 @@ describe("smoke: business flows", () => {
     fireEvent.click(screen.getByRole("button", { name: "生成大纲" }));
 
     await waitFor(() =>
-      expect(screen.getByText(/第一页/)).toBeInTheDocument(),
+      expect(screen.getByText("1. 第一页")).toBeInTheDocument(),
     );
 
     fireEvent.click(

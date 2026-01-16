@@ -1,64 +1,96 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Home from "../../app/page";
+import { POST as parseOutline } from "../../app/api/outline/parse/route";
+import { POST as generatePromptsApi } from "../../app/api/prompts/generate/route";
+import { POST as generateImagesApi } from "../../app/api/images/generate/route";
+import { GET as getJobStatusApi } from "../../app/api/jobs/[jobId]/route";
+import { POST as generatePptxApi } from "../../app/api/pptx/generate/route";
 
-const createResponse = (payload: unknown) =>
-  Promise.resolve({
-    ok: true,
-    status: 200,
-    json: async () => payload,
-  });
+const mockGenerateImages = vi.hoisted(() => vi.fn());
+const mockSubmitImageJob = vi.hoisted(() => vi.fn());
+
+vi.mock("../../lib/modelscope/image", () => ({
+  generateImages: mockGenerateImages,
+  submitImageJob: mockSubmitImageJob,
+}));
+
+type ApiHandler = (request: Request) => Promise<Response> | Response;
+
+const API_BASE_URL = "http://localhost";
+const SMOKE_IMAGE_DATA =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=";
+
+const resolveApiHandler = (request: Request): ApiHandler | null => {
+  const url = new URL(request.url);
+  const method = request.method.toUpperCase();
+
+  if (method === "POST" && url.pathname === "/api/outline/parse") {
+    return parseOutline;
+  }
+  if (method === "POST" && url.pathname === "/api/prompts/generate") {
+    return generatePromptsApi;
+  }
+  if (method === "POST" && url.pathname === "/api/images/generate") {
+    return generateImagesApi;
+  }
+  if (method === "GET" && url.pathname.startsWith("/api/jobs/")) {
+    return getJobStatusApi;
+  }
+  if (method === "POST" && url.pathname === "/api/pptx/generate") {
+    return generatePptxApi;
+  }
+
+  return null;
+};
+
+const createApiFetch = () => async (
+  input: RequestInfo,
+  init?: RequestInit,
+) => {
+  const request =
+    input instanceof Request
+      ? input
+      : new Request(
+          input.startsWith("http")
+            ? input
+            : `${API_BASE_URL}${input}`,
+          init,
+        );
+
+  const handler = resolveApiHandler(request);
+  if (!handler) {
+    throw new Error(
+      `Unhandled request: ${request.method} ${request.url}`,
+    );
+  }
+
+  return handler(request);
+};
 
 describe("full flow: markdown to pptx download", () => {
-  const mockFetch = vi.fn();
+  const originalFetch = global.fetch;
+  const originalNodeEnv = process.env.NODE_ENV;
 
   beforeEach(() => {
-    mockFetch.mockClear();
-    global.fetch = mockFetch;
+    process.env.NODE_ENV = "production";
+    mockGenerateImages.mockResolvedValue([
+      { slide_id: "cover", url: SMOKE_IMAGE_DATA },
+      { slide_id: "s1", url: SMOKE_IMAGE_DATA },
+    ]);
+    mockSubmitImageJob.mockResolvedValue({ job_id: "job123" });
+    global.fetch = createApiFetch();
+  });
+
+  afterEach(() => {
+    process.env.NODE_ENV = originalNodeEnv;
+    global.fetch = originalFetch;
+    vi.clearAllMocks();
   });
 
   it("completes full generation flow", async () => {
-    const outline = {
-      title: "测试标题",
-      slides: [
-        { id: "s1", title: "第一页", bullets: ["要点1"] },
-      ],
-    };
-
-    const prompts = [
-      { slide_id: "cover", prompt_text: "封面提示" },
-      { slide_id: "s1", prompt_text: "图片提示" },
-    ];
-
-    mockFetch.mockImplementation((input: RequestInfo) => {
-      const url = typeof input === "string" ? input : input.url;
-      if (url.includes("/api/outline/parse")) {
-        return createResponse({ outline, warnings: [] });
-      }
-      if (url.includes("/api/prompts/generate")) {
-        return createResponse({ prompts });
-      }
-      if (url.includes("/api/images/generate")) {
-        return createResponse({ job_id: "job123" });
-      }
-      if (url.includes("/api/jobs/job123")) {
-        return createResponse({
-          status: "done",
-          progress: 100,
-          images: [
-            { slide_id: "cover", url: "http://example.com/cover.png" },
-            { slide_id: "s1", url: "http://example.com/img.png" },
-          ],
-        });
-      }
-      if (url.includes("/api/pptx/generate")) {
-        return createResponse({ job_id: "pptx123" });
-      }
-      return Promise.reject(new Error("Unexpected request"));
-    });
-
     render(React.createElement(Home));
 
     fireEvent.change(screen.getByLabelText("Markdown"), {
@@ -84,10 +116,12 @@ describe("full flow: markdown to pptx download", () => {
       screen.getByRole("button", { name: "生成图片" }),
     );
 
-    await waitFor(() =>
-      expect(
-        screen.getByRole("link", { name: "下载 PPTX" }),
-      ).toBeInTheDocument(),
+    await waitFor(
+      () =>
+        expect(
+          screen.getByRole("link", { name: "下载 PPTX" }),
+        ).toBeInTheDocument(),
+      { timeout: 10000 },
     );
-  });
+  }, 20000);
 });

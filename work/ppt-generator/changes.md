@@ -221,3 +221,8 @@
   变更内容：更新冒烟用例命令包含 E2E 全流程测试，并补齐任务记录
   影响范围：work/ppt-generator/status.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/056-smoke-e2e.md
   需要复核的点：冒烟命令与端到端测试路径一致
+- 日期：2026-01-16
+  原因：端到端冒烟改用真实 API 路由
+  变更内容：E2E 冒烟测试改为调用真实 API 路由，并收紧 smoke 用例断言与补齐任务记录
+  影响范围：/code/ppt-generator/tests/e2e/full-flow.spec.ts、/code/ppt-generator/tests/unit/smoke.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/057-smoke-real-api.md
+  需要复核的点：真实 API 冒烟链路稳定性
