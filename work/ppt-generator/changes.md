@@ -201,3 +201,8 @@
   变更内容：新增收尾阶段代码评审记录
   影响范围：work/ppt-generator/reviews/CR06.md
   需要复核的点：无
+- 日期：2026-01-16
+  原因：验收通过并更新项目沉淀
+  变更内容：状态更新为 accept，补充 memory/facts 与 decisions 记录
+  影响范围：work/ppt-generator/status.md、memory/facts.md、memory/decisions.md
+  需要复核的点：验收结论与记载一致

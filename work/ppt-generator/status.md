@@ -1,7 +1,7 @@
 # Status: ppt-generator
 
 ## 1. 当前阶段
-- 阶段：tasks
+- 阶段：accept
 - 阻塞点：无
 
 ## 2. 任务清单
@@ -12,8 +12,8 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：tests/unit/logging-redact.test.ts（2 tests）、tests/unit/outline-parse.test.ts（5 tests）
-- 未通过的验收项：E2E测试环境配置问题待修复
+- 最近通过的测试：bun run test（21 files，51 tests）
+- 未通过的验收项：无
 
 ## 4. 重要结论
 - 设计结论：评审通过
@@ -63,3 +63,4 @@
 - 最近完成：T052 跨故事性能优化已完成
 - 最近完成：T053 安全加固已完成
 - 最近完成：CR06 收尾阶段代码评审已完成
+- 最近完成：验收通过
