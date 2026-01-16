@@ -76,6 +76,7 @@
 ## 5. 提示词与模板（LLM/图像）
 - 文章 -> 大纲（DeepSeek-V3.2）prompt 模板：
   - 目标：基于文章内容生成结构化 PPT 大纲，默认上限 14 页。
+  - 模板位置：`/code/ppt-generator/lib/outline/templates/outline.md`
   - 输入变量：{AUDIENCE}（默认：对主题有基础认知的职场人）、{GOAL}（默认：在10分钟内讲清核心观点并促成理解/行动）、{ARTICLE}。
   - 输出格式（严格 JSON，仅保留业务所需字段）：
     {"title":"...","slides":[{"title":"...","bullets":["..."]}]}

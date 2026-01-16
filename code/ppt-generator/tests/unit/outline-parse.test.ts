@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "../../app/api/outline/parse/route";
 import { generateOutlineFromArticle } from "../../lib/outline/generate";
+import { DEFAULT_MAX_SLIDES } from "../../lib/outline/validate";
 
 const generateJson = vi.hoisted(() => vi.fn());
 const ModelScopeTextClient = vi.hoisted(() =>
@@ -53,6 +54,27 @@ describe("generateOutlineFromArticle", () => {
 
     expect(outline.title).toBe("未命名标题");
     expect(outline.slides[0].title).toBe("第1页");
+  });
+
+  it("injects template variables", async () => {
+    generateJson.mockResolvedValue({
+      title: "标题",
+      slides: [
+        {
+          title: "小节",
+          bullets: [],
+        },
+      ],
+    });
+
+    await generateOutlineFromArticle("测试文章内容");
+
+    const prompt = generateJson.mock.calls[0]?.[0]?.prompt ?? "";
+    expect(prompt).toContain("测试文章内容");
+    expect(prompt).toContain("对主题有基础认知的职场人");
+    expect(prompt).toContain("在10分钟内讲清核心观点并促成理解/行动");
+    expect(prompt).toContain(String(DEFAULT_MAX_SLIDES));
+    expect(prompt).not.toContain("{ARTICLE}");
   });
 });
 

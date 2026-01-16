@@ -1,5 +1,6 @@
 import type { Outline } from "../schema";
 import { ModelScopeTextClient } from "../modelscope/text";
+import { loadOutlineTemplate } from "./template-loader";
 import { DEFAULT_MAX_SLIDES } from "./validate";
 
 const DEFAULT_TITLE = "未命名标题";
@@ -15,25 +16,6 @@ type OutlineDraft = {
   title?: string;
   slides?: OutlineDraftSlide[];
 };
-
-const OUTLINE_PROMPT = `你是资深咨询顾问 + PPT架构师。请把我提供的文章内容，拆解为一份可直接制作的PPT大纲。
-目标受众：{AUDIENCE}。目标：{GOAL}。风格：信息密度高、结构清晰、金字塔表达。
-
-【输入文章】
-{ARTICLE}
-
-【输出要求】
-1) 内部先形成“整套PPT的主线叙事（Storyline）”，但不要输出中间过程。
-2) 内部先判断页数建议，但不要输出中间过程。
-3) 每页只讲一个核心信息点，页与页之间必须有清晰递进。
-4) 不要编造文章不存在的数据；如果缺数据，用“需要补充的数据字段”占位。
-5) 中文输出，除非文章为英文。
-6) 最终只输出严格 JSON，字段为 title/slides/title/bullets。
-7) slides 数量不超过 {MAX_SLIDES}。
-
-输出 JSON 示例：
-{"title":"...","slides":[{"title":"...","bullets":["...","..."]}]}
-`;
 
 const cleanText = (value: string | undefined, fallback: string) => {
   if (!value) {
@@ -73,8 +55,13 @@ const normalizeOutline = (draft: OutlineDraft): Outline => {
   };
 };
 
-const buildPrompt = (article: string, audience: string, goal: string) => {
-  return OUTLINE_PROMPT
+const buildPrompt = async (
+  article: string,
+  audience: string,
+  goal: string,
+) => {
+  const template = await loadOutlineTemplate();
+  return template
     .replaceAll("{AUDIENCE}", audience)
     .replaceAll("{GOAL}", goal)
     .replaceAll("{ARTICLE}", article)
@@ -92,7 +79,7 @@ export async function generateOutlineFromArticle(
     throw new Error("文章内容不能为空");
   }
 
-  const prompt = buildPrompt(
+  const prompt = await buildPrompt(
     article.trim(),
     cleanText(options?.audience, DEFAULT_AUDIENCE),
     cleanText(options?.goal, DEFAULT_GOAL),
