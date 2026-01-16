@@ -6,8 +6,10 @@ const mockCreate = vi.hoisted(() => vi.fn());
 
 vi.mock("openai", () => ({
   default: class {
-    responses = {
-      create: mockCreate,
+    chat = {
+      completions: {
+        create: mockCreate,
+      },
     };
   },
 }));
@@ -38,8 +40,12 @@ describe("ModelScopeTextClient", () => {
 
   it("generates text successfully", async () => {
     mockCreate.mockResolvedValue({
-      output: [{ content: [{ text: "Generated response" }] }],
-      usage: { total_tokens: 50 },
+      choices: [{ message: { content: "Generated response" } }],
+      usage: {
+        prompt_tokens: 40,
+        completion_tokens: 10,
+        total_tokens: 50,
+      },
     });
 
     const client = new ModelScopeTextClient();
@@ -49,15 +55,11 @@ describe("ModelScopeTextClient", () => {
     expect(result.usage?.totalTokens).toBe(50);
     expect(mockCreate).toHaveBeenCalledWith({
       model: "deepseek-ai/DeepSeek-V3.2",
-      input: "Test prompt",
-      parameters: {
-        max_tokens: 2048,
-        temperature: 0.7,
-        result: {
-          format: {
-            type: "text",
-          },
-        },
+      messages: [{ role: "user", content: "Test prompt" }],
+      max_tokens: 2048,
+      temperature: 0.7,
+      extra_body: {
+        enable_thinking: true,
       },
     });
   });
@@ -65,7 +67,7 @@ describe("ModelScopeTextClient", () => {
   it("generates JSON successfully", async () => {
     const mockData = { title: "Test", items: ["a", "b"] };
     mockCreate.mockResolvedValue({
-      output: [{ content: [{ text: JSON.stringify(mockData) }] }],
+      choices: [{ message: { content: JSON.stringify(mockData) } }],
       usage: { total_tokens: 30 },
     });
 
@@ -79,7 +81,7 @@ describe("ModelScopeTextClient", () => {
 
   it("throws error on JSON parse failure", async () => {
     mockCreate.mockResolvedValue({
-      output: [{ content: [{ text: "Not valid JSON" }] }],
+      choices: [{ message: { content: "Not valid JSON" } }],
     });
 
     const client = new ModelScopeTextClient();
@@ -101,7 +103,7 @@ describe("ModelScopeTextClient", () => {
 
   it("uses default parameters when options not provided", async () => {
     mockCreate.mockResolvedValue({
-      output: [{ content: [{ text: "Response" }] }],
+      choices: [{ message: { content: "Response" } }],
     });
 
     const client = new ModelScopeTextClient();
@@ -109,17 +111,15 @@ describe("ModelScopeTextClient", () => {
 
     expect(mockCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        parameters: expect.objectContaining({
-          max_tokens: 2048,
-          temperature: 0.7,
-        }),
+        max_tokens: 2048,
+        temperature: 0.7,
       }),
     );
   });
 
   it("overrides default parameters when provided", async () => {
     mockCreate.mockResolvedValue({
-      output: [{ content: [{ text: "Response" }] }],
+      choices: [{ message: { content: "Response" } }],
     });
 
     const client = new ModelScopeTextClient();
@@ -131,10 +131,8 @@ describe("ModelScopeTextClient", () => {
 
     expect(mockCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        parameters: expect.objectContaining({
-          max_tokens: 1000,
-          temperature: 0.5,
-        }),
+        max_tokens: 1000,
+        temperature: 0.5,
       }),
     );
   });

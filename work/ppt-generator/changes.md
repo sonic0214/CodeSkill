@@ -251,3 +251,8 @@
   变更内容：支持 task_status/output_images 解析，新增单测覆盖并补齐任务记录
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/062-modelscope-image-response.md
   需要复核的点：ModelScope 返回字段变动的兼容性
+- 日期：2026-01-16
+  原因：切换 ModelScope 文本接口为 chat.completions
+  变更内容：调整文本客户端调用与响应解析，更新单测与任务记录
+  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/063-modelscope-text-chat.md
+  需要复核的点：chat.completions 返回字段与 JSON 输出稳定性

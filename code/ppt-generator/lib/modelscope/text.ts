@@ -15,6 +15,9 @@ export interface TextGenerationResult {
   };
 }
 
+const DEFAULT_MODEL = "deepseek-ai/DeepSeek-V3.2";
+const ENABLE_THINKING = true;
+
 export class ModelScopeTextClient {
   private client: OpenAI;
 
@@ -34,28 +37,24 @@ export class ModelScopeTextClient {
     options: TextGenerationOptions,
   ): Promise<TextGenerationResult> {
     try {
-      const response = await this.client.responses.create({
-        model: "deepseek-ai/DeepSeek-V3.2",
-        input: options.prompt,
-        parameters: {
-          max_tokens: options.maxTokens ?? 2048,
-          temperature: options.temperature ?? 0.7,
-          result: {
-            format: {
-              type: "text",
-            },
-          },
+      const response = await this.client.chat.completions.create({
+        model: DEFAULT_MODEL,
+        messages: [{ role: "user", content: options.prompt }],
+        max_tokens: options.maxTokens ?? 2048,
+        temperature: options.temperature ?? 0.7,
+        extra_body: {
+          enable_thinking: ENABLE_THINKING,
         },
       });
 
       const content =
-        response.output?.[0]?.content?.[0]?.text ?? "";
+        response.choices?.[0]?.message?.content ?? "";
 
       return {
         content,
         usage: {
-          promptTokens: response.usage?.total_tokens ?? 0,
-          completionTokens: 0,
+          promptTokens: response.usage?.prompt_tokens ?? 0,
+          completionTokens: response.usage?.completion_tokens ?? 0,
           totalTokens: response.usage?.total_tokens ?? 0,
         },
       };

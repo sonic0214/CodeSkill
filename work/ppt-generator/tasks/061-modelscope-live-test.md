@@ -19,15 +19,15 @@
 4. 更新任务清单、状态与变更记录。
 
 ## 5. 验收标准 (至少 1 条可自动化)
-- [ ] 运行 `MODELSCOPE_LIVE_TEST=1 bun run test -- tests/integration/modelscope-live.test.ts` 通过。
+- [x] 运行 `MODELSCOPE_LIVE_TEST=1 bun run test -- tests/integration/modelscope-live.test.ts` 通过。
 
 ## 6. 风险与待确认
 - 风险：外部 API 波动导致测试失败或耗时较长。
 - 待确认：是否需要拆分文本与图像为独立测试开关。
 
 ## 7. 完成定义 (DoD)
-- [ ] 至少 1 条自动化检查通过
-- [ ] 变更已记录到 changes.md
+- [x] 至少 1 条自动化检查通过
+- [x] 变更已记录到 changes.md
 
 ## 8. 二次审查 (完成后填写)
 - 审查人：
