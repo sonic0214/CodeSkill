@@ -14,7 +14,7 @@
 ## 3. 测试与验收
 - 最近通过的测试：bun run test（21 files，51 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts
-- 最近冒烟结果：未记录
+- 最近冒烟结果：通过（1 test）
 - 未通过的验收项：无
 
 ## 4. 重要结论
