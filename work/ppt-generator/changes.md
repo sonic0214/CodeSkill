@@ -231,3 +231,13 @@
   变更内容：在 spec 中增加端到端验收示例，并补齐任务记录
   影响范围：work/ppt-generator/spec.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/058-acceptance-example.md
   需要复核的点：示例与验收流程一致性
+- 日期：2026-01-16
+  原因：补充真实验收案例脚本
+  变更内容：新增真实验收脚本，支持自定义最大等待时间，并补齐任务记录
+  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/059-real-acceptance-case.md
+  需要复核的点：外部依赖调用稳定性
+- 日期：2026-01-16
+  原因：图像轮询参数支持配置
+  变更内容：支持 env 覆盖图像轮询间隔与最大尝试次数，并补充单测与示例配置
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/060-image-poll-config.md
+  需要复核的点：轮询参数对生产等待时长的影响

@@ -81,4 +81,42 @@ describe("ModelScope image client", () => {
       },
     ]);
   });
+
+  it("uses env defaults when options are omitted", async () => {
+    const originalMaxAttempts = process.env.MODELSCOPE_IMAGE_MAX_ATTEMPTS;
+    const originalPollInterval = process.env.MODELSCOPE_IMAGE_POLL_INTERVAL_MS;
+
+    process.env.MODELSCOPE_IMAGE_MAX_ATTEMPTS = "1";
+    process.env.MODELSCOPE_IMAGE_POLL_INTERVAL_MS = "0";
+
+    fetchMock.mockImplementation((input: RequestInfo) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.endsWith("/images/generations")) {
+        return createResponse({ task_id: "task-1" });
+      }
+      if (url.includes("/tasks/")) {
+        return createResponse({ status: "RUNNING" });
+      }
+      return Promise.reject(new Error("Unexpected request"));
+    });
+
+    try {
+      await expect(
+        generateImages([{ slide_id: "s1", prompt_text: "图1" }]),
+      ).rejects.toThrow("Image task polling timed out");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      if (originalMaxAttempts) {
+        process.env.MODELSCOPE_IMAGE_MAX_ATTEMPTS = originalMaxAttempts;
+      } else {
+        delete process.env.MODELSCOPE_IMAGE_MAX_ATTEMPTS;
+      }
+      if (originalPollInterval) {
+        process.env.MODELSCOPE_IMAGE_POLL_INTERVAL_MS =
+          originalPollInterval;
+      } else {
+        delete process.env.MODELSCOPE_IMAGE_POLL_INTERVAL_MS;
+      }
+    }
+  });
 });

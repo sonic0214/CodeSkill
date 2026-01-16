@@ -137,6 +137,8 @@ description: "功能实现任务清单"
 - [x] T056 [P] 冒烟用例纳入端到端全流程测试（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 - [x] T057 [P] 冒烟用例改用真实 API 路由（`/code/ppt-generator/tests/e2e/full-flow.spec.ts`）
 - [x] T058 [P] 补充验收示例说明（`work/ppt-generator/spec.md`）
+- [ ] T059 [P] 跑通真实验收案例（`/code/ppt-generator/scripts/acceptance-real-case.ts`）
+- [x] T060 [P] 图像轮询参数可配置（`/code/ppt-generator/lib/modelscope/image.ts`）
 - [x] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---

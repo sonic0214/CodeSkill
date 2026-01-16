@@ -2,7 +2,7 @@
 
 ## 1. 当前阶段
 - 阶段：accept
-- 阻塞点：无
+- 阻塞点：真实验收案例图片生成超时（ModelScope）
 
 ## 2. 任务清单
 - [x] 定义 UX 流程
@@ -15,7 +15,8 @@
 - 最近通过的测试：bun run test（21 files，51 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
-- 未通过的验收项：无
+- 真实验收案例：失败（Image task polling timed out）
+- 未通过的验收项：真实验收案例未通过（ModelScope 图片任务超时）
 
 ## 4. 重要结论
 - 设计结论：评审通过
@@ -70,3 +71,4 @@
 - 最近完成：T056 冒烟用例纳入端到端全流程测试已完成
 - 最近完成：T057 冒烟用例改用真实 API 路由已完成
 - 最近完成：T058 验收示例说明已补充
+- 最近完成：T060 图像轮询参数可配置已完成

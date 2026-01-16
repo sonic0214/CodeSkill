@@ -8,6 +8,37 @@ const DEFAULT_MODEL = "Tongyi-MAI/Z-Image-Turbo";
 const DEFAULT_POLL_INTERVAL_MS = 5000;
 const DEFAULT_MAX_ATTEMPTS = 24;
 
+function readEnvNumber(
+  name: string,
+  fallback: number,
+  allowZero = false,
+): number {
+  const raw = process.env[name];
+  if (!raw) {
+    return fallback;
+  }
+  const value = Number(raw);
+  if (!Number.isFinite(value)) {
+    return fallback;
+  }
+  if (value === 0 && allowZero) {
+    return 0;
+  }
+  return value > 0 ? value : fallback;
+}
+
+const getDefaultPollIntervalMs = () =>
+  readEnvNumber(
+    "MODELSCOPE_IMAGE_POLL_INTERVAL_MS",
+    DEFAULT_POLL_INTERVAL_MS,
+    true,
+  );
+const getDefaultMaxAttempts = () =>
+  readEnvNumber(
+    "MODELSCOPE_IMAGE_MAX_ATTEMPTS",
+    DEFAULT_MAX_ATTEMPTS,
+  );
+
 type ImageGenerationOptions = {
   model?: string;
   size?: string;
@@ -98,8 +129,9 @@ async function waitForTask(
   taskId: string,
   options: ImageGenerationOptions,
 ): Promise<string> {
-  const pollIntervalMs = options.pollIntervalMs ?? DEFAULT_POLL_INTERVAL_MS;
-  const maxAttempts = options.maxAttempts ?? DEFAULT_MAX_ATTEMPTS;
+  const pollIntervalMs =
+    options.pollIntervalMs ?? getDefaultPollIntervalMs();
+  const maxAttempts = options.maxAttempts ?? getDefaultMaxAttempts();
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const data = await fetchTaskStatus(taskId);
