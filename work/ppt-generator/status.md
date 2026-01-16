@@ -12,7 +12,7 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：bun run test -- tests/unit/modelscope-text.test.ts tests/unit/outline-parse.test.ts（14 tests）
+- 最近通过的测试：bun run test -- tests/unit/modelscope-image.test.ts（5 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
 - 真实验收案例：通过（PPTX: data/acceptance/acceptance-1768539309943.pptx，size: 2395306 bytes）
@@ -80,3 +80,4 @@
 - 最近完成：T065 大纲 prompt 模板化已完成
 - 最近完成：T066 LLM JSON 代码块兼容与格式约束已完成
 - 最近完成：图片风格模板更新为古代卷轴插画已完成
+- 最近完成：T067 图片生成默认尺寸已显式配置

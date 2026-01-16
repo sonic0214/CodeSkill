@@ -7,6 +7,7 @@ const BASE_URL = "https://api-inference.modelscope.cn/v1";
 const DEFAULT_MODEL = "Tongyi-MAI/Z-Image-Turbo";
 const DEFAULT_POLL_INTERVAL_MS = 5000;
 const DEFAULT_MAX_ATTEMPTS = 24;
+const DEFAULT_IMAGE_SIZE = "2752x1536";
 
 function readEnvNumber(
   name: string,
@@ -27,6 +28,15 @@ function readEnvNumber(
   return value > 0 ? value : fallback;
 }
 
+function readEnvString(name: string): string | undefined {
+  const raw = process.env[name];
+  if (!raw) {
+    return undefined;
+  }
+  const value = raw.trim();
+  return value.length > 0 ? value : undefined;
+}
+
 const getDefaultPollIntervalMs = () =>
   readEnvNumber(
     "MODELSCOPE_IMAGE_POLL_INTERVAL_MS",
@@ -38,6 +48,8 @@ const getDefaultMaxAttempts = () =>
     "MODELSCOPE_IMAGE_MAX_ATTEMPTS",
     DEFAULT_MAX_ATTEMPTS,
   );
+const getDefaultImageSize = () =>
+  readEnvString("MODELSCOPE_IMAGE_SIZE") ?? DEFAULT_IMAGE_SIZE;
 
 type ImageGenerationOptions = {
   model?: string;
@@ -72,6 +84,8 @@ async function createImageTask(
   prompt: string,
   options: ImageGenerationOptions,
 ): Promise<string> {
+  const resolvedSize =
+    options.size?.trim() || getDefaultImageSize();
   const token = getToken();
   const response = await fetch(`${BASE_URL}/images/generations`, {
     method: "POST",
@@ -83,7 +97,7 @@ async function createImageTask(
     body: JSON.stringify({
       model: options.model ?? DEFAULT_MODEL,
       prompt,
-      size: options.size,
+      size: resolvedSize,
     }),
   });
 

@@ -281,3 +281,8 @@
   变更内容：替换矢量插画风格模板为古代卷轴插画描述
   影响范围：/code/ppt-generator/lib/prompt/templates/vector-illustration.md
   需要复核的点：默认主题仍为 `vector`，确认是否符合预期风格
+- 日期：2026-01-16
+  原因：图片生成默认尺寸显式配置
+  变更内容：为图片生成请求默认传入 16:9 size，并支持环境变量覆盖，补充单测与示例配置
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/067-image-size-default.md
+  需要复核的点：默认分辨率是否需要调整（2K 或 1024x576）

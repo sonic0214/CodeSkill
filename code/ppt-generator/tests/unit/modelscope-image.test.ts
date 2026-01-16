@@ -82,6 +82,50 @@ describe("ModelScope image client", () => {
     ]);
   });
 
+  it("includes default image size in generation request", async () => {
+    const originalImageSize = process.env.MODELSCOPE_IMAGE_SIZE;
+    process.env.MODELSCOPE_IMAGE_SIZE = "1024x576";
+
+    fetchMock.mockImplementation((input: RequestInfo) => {
+      const url = typeof input === "string" ? input : input.url;
+      if (url.endsWith("/images/generations")) {
+        return createResponse({ task_id: "task-1" });
+      }
+      if (url.includes("/tasks/")) {
+        return createResponse({
+          status: "SUCCEEDED",
+          output: {
+            images: [{ url: "http://example.com/task-1.png" }],
+          },
+        });
+      }
+      return Promise.reject(new Error("Unexpected request"));
+    });
+
+    try {
+      await generateImages([{ slide_id: "s1", prompt_text: "图1" }], {
+        pollIntervalMs: 0,
+        maxAttempts: 1,
+      });
+      const createCall = fetchMock.mock.calls.find(
+        ([input]) =>
+          (typeof input === "string" ? input : input.url).endsWith(
+            "/images/generations",
+          ),
+      );
+      expect(createCall).toBeTruthy();
+      const init = createCall?.[1] as RequestInit;
+      const payload = JSON.parse(String(init?.body ?? "{}"));
+      expect(payload.size).toBe("1024x576");
+    } finally {
+      if (originalImageSize) {
+        process.env.MODELSCOPE_IMAGE_SIZE = originalImageSize;
+      } else {
+        delete process.env.MODELSCOPE_IMAGE_SIZE;
+      }
+    }
+  });
+
   it("supports task_status and output_images responses", async () => {
     fetchMock.mockImplementation((input: RequestInfo) => {
       const url = typeof input === "string" ? input : input.url;

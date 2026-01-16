@@ -156,6 +156,12 @@ description: "功能实现任务清单"
 - [x] T065 [US1] 抽取大纲 prompt 模板（`/code/ppt-generator/lib/outline/templates/outline.md`、`/code/ppt-generator/lib/outline/template-loader.ts`、`/code/ppt-generator/lib/outline/generate.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`work/ppt-generator/design.md`、`work/ppt-generator/status.md`、`work/ppt-generator/changes.md`、`work/ppt-generator/tasks/065-outline-prompt-template.md`）
 - [x] T066 [US1] 兼容 LLM JSON 代码块并强化输出格式约束（`/code/ppt-generator/lib/modelscope/text.ts`、`/code/ppt-generator/lib/outline/templates/outline.md`、`/code/ppt-generator/tests/unit/modelscope-text.test.ts`、`/code/ppt-generator/tests/unit/outline-parse.test.ts`、`work/ppt-generator/tasks/066-llm-json-compat.md`）
 
+## 变更：图片生成尺寸显式配置（优先级：P2）
+
+**目标**：图片生成阶段默认 16:9 尺寸，避免导出 PPTX 时拉伸。
+
+- [x] T067 [US3] 默认传入图片生成尺寸并支持 env 覆盖（`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/tests/unit/modelscope-image.test.ts`、`/code/ppt-generator/.env.example`、`work/ppt-generator/tasks/067-image-size-default.md`）
+
 ## 依赖与执行顺序
 
 - 初始化（阶段1）→ 代码评审 → 基础能力（阶段2）→ 代码评审 → 用户故事（阶段3+，每阶段结束代码评审）→ 收尾（最终）
