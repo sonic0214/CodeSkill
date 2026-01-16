@@ -211,3 +211,8 @@
   变更内容：在 spec/status 与验收 skill 中明确冒烟用例与验收阶段说明，并更新模板字段
   影响范围：work/ppt-generator/spec.md、work/ppt-generator/status.md、skills/vibe-acceptance-verification/SKILL.md、work/_templates/task.md、work/_templates/status.md
   需要复核的点：冒烟用例命令与验收说明一致性
+- 日期：2026-01-16
+  原因：补齐冒烟用例覆盖多业务流程
+  变更内容：更新 smoke 测试覆盖大纲生成、AI 调整与完整生成流程，并补齐任务记录
+  影响范围：/code/ppt-generator/tests/unit/smoke.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/055-smoke-suite.md
+  需要复核的点：冒烟用例与验收阶段要求一致

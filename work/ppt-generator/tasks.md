@@ -133,6 +133,7 @@ description: "功能实现任务清单"
 - [x] T051 代码清理与重构
 - [x] T052 跨故事性能优化
 - [x] T053 安全加固（输入大小限制、日志脱敏）
+- [x] T055 [P] 补齐冒烟用例覆盖多业务流程（`/code/ppt-generator/tests/unit/smoke.test.ts`）
 - [x] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/ppt-generator/reviews/CR06.md`，模板：`work/_templates/code-review.md`；通过后进入验收）
 
 ---
