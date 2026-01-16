@@ -2,7 +2,7 @@
 
 ## 1. 当前阶段
 - 阶段：accept
-- 阻塞点：真实验收案例图片生成超时（ModelScope）
+- 阻塞点：真实验收案例图片生成超时（ModelScope）；ModelScope 文本接口 404（真实接口单测）
 
 ## 2. 任务清单
 - [x] 定义 UX 流程
@@ -16,6 +16,7 @@
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
 - 真实验收案例：失败（Image task polling timed out）
+- ModelScope 真实接口单测：失败（text 404，log: data/logs/modelscope-live-*.json）
 - 未通过的验收项：真实验收案例未通过（ModelScope 图片任务超时）
 
 ## 4. 重要结论

@@ -241,3 +241,8 @@
   变更内容：支持 env 覆盖图像轮询间隔与最大尝试次数，并补充单测与示例配置
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/060-image-poll-config.md
   需要复核的点：轮询参数对生产等待时长的影响
+- 日期：2026-01-16
+  原因：补充 ModelScope 真实接口单测
+  变更内容：新增真实接口验证测试与日志记录，并补充环境变量说明与任务记录
+  影响范围：/code/ppt-generator/tests/integration/modelscope-live.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/061-modelscope-live-test.md
+  需要复核的点：外部接口稳定性与测试耗时
