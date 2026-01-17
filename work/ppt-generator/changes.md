@@ -291,3 +291,8 @@
   变更内容：默认图片尺寸调整为 2048x1152，并同步示例配置
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/.env.example
   需要复核的点：生成时长与清晰度是否满足预期
+- 日期：2026-01-17
+  原因：补齐大纲手动编辑能力
+  变更内容：大纲预览支持编辑/删除/保存，并在前端更新大纲用于后续提示词与生成流程
+  影响范围：/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/tests/unit/outline-editor.test.ts
+  需要复核的点：大纲为空或删除到空页的处理是否符合预期

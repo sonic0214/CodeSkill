@@ -276,7 +276,11 @@ export default function Home() {
             isLoading={isLoading}
             error={error}
           />
-          <OutlineEditor outline={outline} warnings={warnings} />
+          <OutlineEditor
+            outline={outline}
+            warnings={warnings}
+            onSave={handleOutlineChange}
+          />
         </main>
         {outline && (
           <AIAdjustPanel
