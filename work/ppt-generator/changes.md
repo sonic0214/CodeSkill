@@ -286,3 +286,8 @@
   变更内容：为图片生成请求默认传入 16:9 size，并支持环境变量覆盖，补充单测与示例配置
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/067-image-size-default.md
   需要复核的点：默认分辨率是否需要调整（2K 或 1024x576）
+- 日期：2026-01-17
+  原因：修复 ModelScope 图片尺寸超限报错
+  变更内容：默认图片尺寸调整为 2048x1152，并同步示例配置
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/.env.example
+  需要复核的点：生成时长与清晰度是否满足预期

@@ -7,7 +7,7 @@ const BASE_URL = "https://api-inference.modelscope.cn/v1";
 const DEFAULT_MODEL = "Tongyi-MAI/Z-Image-Turbo";
 const DEFAULT_POLL_INTERVAL_MS = 5000;
 const DEFAULT_MAX_ATTEMPTS = 24;
-const DEFAULT_IMAGE_SIZE = "2752x1536";
+const DEFAULT_IMAGE_SIZE = "2048x1152";
 
 function readEnvNumber(
   name: string,
