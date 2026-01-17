@@ -35,12 +35,20 @@ export type ImageAsset = {
   url: string;
 };
 
+export type ImageTaskTrace = {
+  slide_id: string;
+  task_id?: string;
+  last_response?: unknown;
+  error?: string;
+};
+
 export type Job = {
   id: string;
   status: JobStatus;
   outline?: Outline;
   prompts?: Prompt[];
   images?: ImageAsset[];
+  image_tasks?: ImageTaskTrace[];
   pptxPath?: string;
   error?: string;
   createdAt: string;

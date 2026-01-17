@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 
-import type { ImageAsset, Prompt } from "../schema";
+import type { ImageAsset, ImageTaskTrace, Prompt } from "../schema";
 
 const BASE_URL = "https://api-inference.modelscope.cn/v1";
 const DEFAULT_MODEL = "Tongyi-MAI/Z-Image-Turbo";
@@ -56,6 +56,7 @@ type ImageGenerationOptions = {
   size?: string;
   pollIntervalMs?: number;
   maxAttempts?: number;
+  onTaskUpdate?: (trace: ImageTaskTrace) => void;
 };
 
 type ImageTaskResponse = {
@@ -71,6 +72,22 @@ type ImageTaskResponse = {
   status?: string;
   message?: string;
 };
+
+class ImageTaskError extends Error {
+  taskId?: string;
+  lastResponse?: ImageTaskResponse;
+
+  constructor(
+    message: string,
+    taskId?: string,
+    lastResponse?: ImageTaskResponse,
+  ) {
+    super(message);
+    this.name = "ImageTaskError";
+    this.taskId = taskId;
+    this.lastResponse = lastResponse;
+  }
+}
 
 function getToken(): string {
   const token = process.env.MODELSCOPE_TOKEN;
@@ -145,25 +162,42 @@ async function fetchTaskStatus(taskId: string): Promise<ImageTaskResponse> {
 async function waitForTask(
   taskId: string,
   options: ImageGenerationOptions,
-): Promise<string> {
+): Promise<{ url: string; lastResponse?: ImageTaskResponse }> {
   const pollIntervalMs =
     options.pollIntervalMs ?? getDefaultPollIntervalMs();
   const maxAttempts = options.maxAttempts ?? getDefaultMaxAttempts();
+  let lastResponse: ImageTaskResponse | undefined;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const data = await fetchTaskStatus(taskId);
+    let data: ImageTaskResponse;
+    try {
+      data = await fetchTaskStatus(taskId);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Image task fetch failed";
+      throw new ImageTaskError(message, taskId, lastResponse);
+    }
     const status = (data.task_status ?? data.status)?.toUpperCase();
+    lastResponse = data;
 
     if (status === "SUCCEED" || status === "SUCCEEDED") {
       const imageUrl = extractImageUrl(data);
       if (!imageUrl) {
-        throw new Error("Image task succeeded but missing url");
+        throw new ImageTaskError(
+          "Image task succeeded but missing url",
+          taskId,
+          lastResponse,
+        );
       }
-      return imageUrl;
+      return { url: imageUrl, lastResponse };
     }
 
     if (status === "FAILED") {
-      throw new Error(data.message ?? "Image task failed");
+      throw new ImageTaskError(
+        data.message ?? "Image task failed",
+        taskId,
+        lastResponse,
+      );
     }
 
     if (attempt < maxAttempts - 1 && pollIntervalMs > 0) {
@@ -171,7 +205,11 @@ async function waitForTask(
     }
   }
 
-  throw new Error("Image task polling timed out");
+  throw new ImageTaskError(
+    "Image task polling timed out",
+    taskId,
+    lastResponse,
+  );
 }
 
 export async function generateImages(
@@ -183,11 +221,32 @@ export async function generateImages(
   }
 
   const images: ImageAsset[] = [];
+  const onTaskUpdate = options.onTaskUpdate;
 
   for (const prompt of prompts) {
-    const taskId = await createImageTask(prompt.prompt_text, options);
-    const url = await waitForTask(taskId, options);
-    images.push({ slide_id: prompt.slide_id, url });
+    let taskId: string | undefined;
+    try {
+      taskId = await createImageTask(prompt.prompt_text, options);
+      const { url, lastResponse } = await waitForTask(taskId, options);
+      onTaskUpdate?.({
+        slide_id: prompt.slide_id,
+        task_id: taskId,
+        last_response: lastResponse,
+      });
+      images.push({ slide_id: prompt.slide_id, url });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Image task failed";
+      const lastResponse =
+        error instanceof ImageTaskError ? error.lastResponse : undefined;
+      onTaskUpdate?.({
+        slide_id: prompt.slide_id,
+        task_id: taskId,
+        last_response: lastResponse,
+        error: message,
+      });
+      throw error;
+    }
   }
 
   return images;

@@ -2,9 +2,12 @@ import {
   PayloadTooLargeError,
   parseJsonWithLimit,
 } from "../../../../lib/http/json";
-import { FileJobStore } from "../../../../lib/jobstore/fs";
-import type { Prompt } from "../../../../lib/schema";
-import { generateImages, submitImageJob } from "../../../../lib/modelscope/image";
+import { FileJobStore, type JobStore } from "../../../../lib/jobstore/fs";
+import type { ImageTaskTrace, Prompt } from "../../../../lib/schema";
+import {
+  generateImages,
+  submitImageJob,
+} from "../../../../lib/modelscope/image";
 
 const JSON_HEADERS = { "content-type": "application/json" };
 
@@ -12,16 +15,24 @@ type ImageGenerateRequest = {
   prompts?: Prompt[];
 };
 
-async function runImageJob(
+export async function runImageJob(
   jobId: string,
   prompts: Prompt[],
-  store: FileJobStore,
+  store: JobStore,
 ) {
+  const taskTraces: ImageTaskTrace[] = [];
+  const recordTrace = (trace: ImageTaskTrace) => {
+    taskTraces.push(trace);
+  };
+
   try {
-    const images = await generateImages(prompts);
+    const images = await generateImages(prompts, {
+      onTaskUpdate: recordTrace,
+    });
     await store.update(jobId, {
       status: "done",
       images,
+      image_tasks: taskTraces,
     });
   } catch (error) {
     const message =
@@ -29,6 +40,7 @@ async function runImageJob(
     await store.update(jobId, {
       status: "failed",
       error: message,
+      image_tasks: taskTraces,
     });
   }
 }

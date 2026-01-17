@@ -296,3 +296,8 @@
   变更内容：大纲预览支持编辑/删除/保存，并在前端更新大纲用于后续提示词与生成流程
   影响范围：/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/app/page.tsx、/code/ppt-generator/tests/unit/outline-editor.test.ts
   需要复核的点：大纲为空或删除到空页的处理是否符合预期
+- 日期：2026-01-17
+  原因：补充图片任务失败排查信息
+  变更内容：保存图片任务 task_id 与最后一次 /tasks 响应到 jobstore
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/lib/schema.ts、/code/ppt-generator/tests/unit/image-job.test.ts
+  需要复核的点：job 文件体积增长与日志敏感信息

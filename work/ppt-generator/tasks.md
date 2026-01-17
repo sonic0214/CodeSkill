@@ -168,6 +168,12 @@ description: "功能实现任务清单"
 
 - [x] T068 [US2] 大纲编辑/删除/保存（`/code/ppt-generator/components/OutlineEditor.tsx`、`/code/ppt-generator/app/page.tsx`、`/code/ppt-generator/tests/unit/outline-editor.test.ts`、`work/ppt-generator/tasks/068-outline-manual-edit.md`）
 
+## 变更：图片任务日志记录（优先级：P2）
+
+**目标**：保存 task_id 与最后一次 /tasks 响应，便于排查图片生成失败原因。
+
+- [x] T069 [US3] 图片任务日志（`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/app/api/images/generate/route.ts`、`/code/ppt-generator/lib/schema.ts`、`/code/ppt-generator/tests/unit/image-job.test.ts`、`work/ppt-generator/tasks/069-image-task-log.md`）
+
 ## 依赖与执行顺序
 
 - 初始化（阶段1）→ 代码评审 → 基础能力（阶段2）→ 代码评审 → 用户故事（阶段3+，每阶段结束代码评审）→ 收尾（最终）
