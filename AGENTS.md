@@ -13,7 +13,7 @@
 - `work/<feature>/design.md`
 - `work/<feature>/review.md`
 
-如有缺失文档，先提出并创建（模板在 `work/_templates/`）。
+如有缺失文档，先提出并创建（模板在 `skills/_templates/`）。
 
 ## 门槛（实施前必须通过）
 - spec 与 design 存在且与需求一致。

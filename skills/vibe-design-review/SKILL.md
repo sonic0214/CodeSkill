@@ -7,7 +7,7 @@ description: "审查技术方案是否完整且合理（包含接口、模型、
 
 - 宣告："使用 vibe-design-review 审查方案。"
 - 要求存在 `work/<feature>/spec.md` 与 `work/<feature>/design.md`。
-- 基于 `work/_templates/review.md` 创建或更新 `work/<feature>/review.md`。
+- 基于 `skills/_templates/review.md` 创建或更新 `work/<feature>/review.md`。
 - 验证 design 是否包含：接口设计、数据模型、领域模型、业务架构、代码架构、代码目录结构、数据流、测试用例（接口/集成/E2E）。
 - 如涉及 LLM/图像模型，验证提示词模板、变量占位符与存放路径是否完整。
 - 执行清单并记录差距与需整改项。

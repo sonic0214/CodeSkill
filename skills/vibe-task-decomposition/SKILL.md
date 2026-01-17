@@ -7,7 +7,7 @@ description: "将已通过评审的方案拆分为小而可执行的任务清单
 
 - 宣告："使用 vibe-task-decomposition 生成任务。"
 - 要求存在 `work/<feature>/spec.md`、`work/<feature>/design.md`，且 `work/<feature>/review.md` 已签字。
-- 在 `work/<feature>/tasks.md` 输出清单，按 `work/_templates/task.md` 的格式生成（参考 spec-kit tasks-template）。
+- 在 `work/<feature>/tasks.md` 输出清单，按 `skills/_templates/task.md` 的格式生成（参考 spec-kit tasks-template）。
 - 任务按用户故事组织（US1/US2/...），每个故事可独立实现与验证。
 - 任务拆解粒度必须到“方法实现级别”，单任务执行时间不超过 1 小时。
 - 每个任务聚焦单一模块或单一变更点，描述中包含**准确文件路径**，上下文自洽即可执行。
