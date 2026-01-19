@@ -13,7 +13,7 @@ description: "初始化项目上下文与结构：空项目创建基础模板；
 - **空项目**（满足多数即可）：
   - `context/facts.md` / `context/architecture.md` / `context/decisions.md` 不存在
   - `requirements/` 下没有任何 `<feature>` 子目录
-  - 代码目录缺失或仅为空目录（如 `/code/` 不存在）
+  - 代码目录缺失或仅为空目录（如 `workspace/` 不存在）
 - **已有项目**：存在可读的代码/文档结构（README、包管理文件、配置、源码目录等）。
 - 若判断不确定，先用 1 个问题与用户确认，不要猜。
 

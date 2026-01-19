@@ -15,20 +15,20 @@ description: "功能实现任务清单模板"
 
 - **[P]**：可并行（不同文件、无依赖）
 - **[Story]**：所属用户故事（如 US1, US2, US3）
-- 描述必须包含 `/code/<project>/` 下的准确文件路径
+- 描述必须包含 `workspace/` 下的准确文件路径
 
 ## 路径约定
 
 - 以 `requirements/<feature>/design.md` 的目录结构为准
-- 统一放在 `/code/<project>/` 下
+- 统一放在 `workspace/` 下
 
 ## 阶段 1：初始化（共享基础设施）
 
 **目的**：项目初始化与基础结构
 
-- [ ] T001 按设计创建 `/code/<project>/` 结构
-- [ ] T002 初始化项目基础（框架/构建/依赖）（`/code/<project>/`）
-- [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/<project>/`）
+- [ ] T001 按设计创建 `workspace/` 结构
+- [ ] T002 初始化项目基础（框架/构建/依赖）（`workspace/`）
+- [ ] T003 [P] 配置 lint/format 与测试运行器（`workspace/`）
 - [ ] CR01 阶段 1 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR01.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 2）
 
 ---
@@ -40,7 +40,7 @@ description: "功能实现任务清单模板"
 - [ ] T004 搭建核心入口/接口骨架（按设计路径）
 - [ ] T005 [P] 实现共享类型/DTO/Schema（按设计路径）
 - [ ] T006 [P] 实现核心存储/适配层（如有）（按设计路径）
-- [ ] T007 配置环境变量示例/配置模板（`/code/<project>/`）
+- [ ] T007 配置环境变量示例/配置模板（`workspace/`）
 - [ ] CR02 阶段 2 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR02.md`，模板：`skills/_templates/code-review.md`；通过后进入用户故事阶段）
 
 **检查点**：基础能力完成且代码评审通过后，用户故事可并行推进
@@ -97,7 +97,7 @@ description: "功能实现任务清单模板"
 
 **目的**：影响多个用户故事的改进
 
-- [ ] TXXX [P] 更新文档（`requirements/<feature>/` 与 `/code/<project>/`）
+- [ ] TXXX [P] 更新文档（`requirements/<feature>/` 与 `workspace/`）
 - [ ] TXXX 代码清理与重构
 - [ ] TXXX 跨故事性能优化
 - [ ] TXXX 安全加固

@@ -28,3 +28,13 @@
 3. 确认执行之后，需要在工作空间里增加一个变更文件夹，包含需求描述文件和技术方案文件。
 4. 用户签字之后，开始开发。依照TDD开发，先完成单测，确认单测测试通过后，基于验收标准验收通过后再宣告结束任务。
 5. 沉淀变更内容到系统上下文。
+
+
+Refer
+# vibe coding 实践
+https://github.com/OthmanAdi/planning-with-files
+https://github.com/mkhrdev/cc-spec-driven?tab=readme-ov-file
+https://github.com/obra/superpowers
+https://github.com/EnzeD/vibe-coding
+https://github.com/Fission-AI/OpenSpec
+https://github.com/KhazP/vibe-coding-prompt-template
