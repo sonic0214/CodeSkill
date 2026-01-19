@@ -11,4 +11,4 @@ description: "功能实现任务清单"
 
 - [x] T001 迁出目录（`requirements/ppt-generator-extract/tasks/001-move-directory.md`）
 - [x] T002 清理引用（`requirements/ppt-generator-extract/tasks/002-remove-references.md`）
-- [ ] T003 校验与记录（`requirements/ppt-generator-extract/tasks/003-validate-and-record.md`）
+- [x] T003 校验与记录（`requirements/ppt-generator-extract/tasks/003-validate-and-record.md`）

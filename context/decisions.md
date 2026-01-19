@@ -55,3 +55,11 @@
 - 影响范围：AGENTS.md、CLAUDE.md、skills/、requirements/、context/。
 - 决策人：待补充
 - 日期：2026-01-19
+
+## ADR-008
+- 背景：`ppt-generator` 与当前仓库耦合，难以作为独立项目维护与复用。
+- 方案选型：将 `ppt-generator` 迁出到 `/Users/admin/Project/ppt-generator`，当前仓库移除原目录并清理引用。
+- 取舍：不保留 git 历史以换取迁移速度与清晰边界。
+- 影响范围：仓库目录结构、requirements/ 文档、context/ 架构与决策记录。
+- 决策人：待补充
+- 日期：2026-01-19

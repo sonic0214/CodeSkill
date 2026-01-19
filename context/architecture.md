@@ -10,5 +10,5 @@
 - 落库/输出：Job 状态与产物文件（V1 本地）。
 
 ## 3. 代码结构说明
-- 目录约定：代码位于 `ppt-generator`；提示词模板位于 `lib/prompt/templates/`。
+- 目录约定：代码位于外部项目 `/Users/admin/Project/ppt-generator`；提示词模板位于该项目的 `lib/prompt/templates/`。
 - 模块依赖：前端仅调用后端 API；后端封装 ModelScope 调用。
