@@ -33,7 +33,7 @@
   - JobStore：保存 job 状态、outline、prompts、images 与 pptx 路径（V1 本地）。
 - 禁止跨界依赖：前端不得直接调用 ModelScope；后端不得写前端状态。
 
-## 4. 代码目录结构（/code/ppt-generator）
+## 4. 代码目录结构（ppt-generator）
 - app/
   - api/
     - outline/parse/route.ts
@@ -76,7 +76,7 @@
 ## 5. 提示词与模板（LLM/图像）
 - 文章 -> 大纲（DeepSeek-V3.2）prompt 模板：
   - 目标：基于文章内容生成结构化 PPT 大纲，默认上限 14 页。
-  - 模板位置：`/code/ppt-generator/lib/outline/templates/outline.md`
+  - 模板位置：`ppt-generator/lib/outline/templates/outline.md`
   - 输入变量：{AUDIENCE}（默认：对主题有基础认知的职场人）、{GOAL}（默认：在10分钟内讲清核心观点并促成理解/行动）、{ARTICLE}。
   - 输出格式（严格 JSON，仅保留业务所需字段）：
     {"title":"...","slides":[{"title":"...","bullets":["..."]}]}
@@ -92,7 +92,7 @@
     - 中文输出，除非文章为英文。
     - 最终仅输出严格 JSON，字段为 title/slides/title/bullets；slides 数量不超过 14。
 - 大纲 -> 图片 prompt：
-  - 基础风格模板位置：`/code/ppt-generator/lib/prompt/templates/vector-illustration.md`（参考：/Users/admin/Project/NanoBanana-PPT-Skills/styles/vector-illustration.md）
+  - 基础风格模板位置：`ppt-generator/lib/prompt/templates/vector-illustration.md`（参考：/Users/admin/Project/NanoBanana-PPT-Skills/styles/vector-illustration.md）
   - 组合规则：基础模板 + 页面类型（封面/内容） + slide 标题与要点 + 视觉关键词。
   - 约束：图片中不生成可读文字，预留标题区域，16:9；图片尺寸由模板参数定义。
   - Prompt 示例：

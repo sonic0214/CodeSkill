@@ -5,7 +5,7 @@
 - 任务目标：将文本接口改为 chat.completions 以匹配 ModelScope 示例并修复 404。
 
 ## 2. 输入与输出
-- 输入：`/code/ppt-generator/lib/modelscope/text.ts` 与现有单测。
+- 输入：`ppt-generator/lib/modelscope/text.ts` 与现有单测。
 - 输出：更新文本客户端调用方式与单元测试覆盖。
 
 ## 3. 实施范围

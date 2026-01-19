@@ -6,7 +6,7 @@
 
 ## 2. 输入与输出
 - 输入：Job 数据模型。
-- 输出：`/code/ppt-generator/lib/jobstore/fs.ts` 与单测。
+- 输出：`ppt-generator/lib/jobstore/fs.ts` 与单测。
 
 ## 3. 实施范围
 - 做：JobStore 接口、文件存储实现、单元测试。

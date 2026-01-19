@@ -9,7 +9,7 @@
 - 输出：默认 size 16:9（可用环境变量覆盖）。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/tests/unit/modelscope-image.test.ts`、`/code/ppt-generator/.env.example`。
+- 做：`ppt-generator/lib/modelscope/image.ts`、`ppt-generator/tests/unit/modelscope-image.test.ts`、`ppt-generator/.env.example`。
 - 不做：PPTX 裁切/缩放策略调整。
 
 ## 4. 实施步骤 (可让初级工程师执行)

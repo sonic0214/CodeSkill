@@ -1,7 +1,7 @@
 # Design: ppt-generator-extract
 
 ## 1. 方案概览
-- 设计目标：将 `code/ppt-generator` 迁移到仓库外 `/Users/admin/Project/ppt-generator`，并清理仓库内对该路径的引用。
+- 设计目标：将 `ppt-generator` 迁移到仓库外 `/Users/admin/Project/ppt-generator`，并清理仓库内对该路径的引用。
 - 关键权衡：不保留 git 历史以换取迁移速度；通过全仓搜索降低引用遗漏风险。
 - 设计模式/原则：最小变更、可验证、可回滚（基于 git）。
 
@@ -13,10 +13,10 @@
 ## 3. 代码架构与模块边界
 - 模块 A：文档与规范（AGENTS/CLAUDE/requirements/context）。
 - 模块 B：外部项目（/Users/admin/Project/ppt-generator）。
-- 禁止跨界依赖：当前仓库不再引用 `code/ppt-generator` 路径。
+- 禁止跨界依赖：当前仓库不再引用 `ppt-generator` 路径。
 
 ## 4. 代码目录结构（/workspace/<project>）
-- 根目录：当前仓库移除 `code/ppt-generator`。
+- 根目录：当前仓库移除 `ppt-generator`。
 - app/：不适用。
 - components/：不适用。
 - lib/：不适用。
@@ -53,7 +53,7 @@
 
 ## 12. 测试用例
 - 接口层级（API）：不适用。
-- 模块层级（集成）：全仓搜索无 `code/ppt-generator` 引用。
+- 模块层级（集成）：全仓搜索无 `ppt-generator` 引用。
 - 端到端（User Story）：外部目录存在且本仓库不再包含该目录。
 
 ## 13. 非目标与范围守护

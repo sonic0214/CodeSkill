@@ -6,7 +6,7 @@
 
 ## 2. 输入与输出
 - 输入：现有前端流程与 API mock 能力。
-- 输出：`/code/ppt-generator/tests/unit/smoke.test.ts` 的冒烟用例。
+- 输出：`ppt-generator/tests/unit/smoke.test.ts` 的冒烟用例。
 
 ## 3. 实施范围
 - 做：补齐冒烟测试，覆盖大纲生成、AI 调整、完整生成与下载。

@@ -9,7 +9,7 @@
 - 输出：对应 route 文件与路由存在性测试。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/app/api/**/route.ts` 路由占位、`tests/unit/api-skeleton.test.ts`。
+- 做：`ppt-generator/app/api/**/route.ts` 路由占位、`tests/unit/api-skeleton.test.ts`。
 - 不做：具体解析/调用逻辑。
 
 ## 4. 实施步骤 (可让初级工程师执行)

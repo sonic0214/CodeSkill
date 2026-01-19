@@ -9,7 +9,7 @@
 - 输出：可被解析的 Outline JSON（title + slides + bullets）。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/lib/modelscope/text.ts`、`/code/ppt-generator/lib/outline/templates/outline.md`、相关测试与文档更新。
+- 做：`ppt-generator/lib/modelscope/text.ts`、`ppt-generator/lib/outline/templates/outline.md`、相关测试与文档更新。
 - 不做：调整 Outline 数据结构与 UI 交互。
 
 ## 4. 实施步骤 (可让初级工程师执行)

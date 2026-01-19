@@ -9,7 +9,7 @@
 - 输出：不包含文本框的 PPTX 文件。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/lib/pptx/builder.ts`、`/code/ppt-generator/tests/unit/pptx-builder.test.ts`。
+- 做：`ppt-generator/lib/pptx/builder.ts`、`ppt-generator/tests/unit/pptx-builder.test.ts`。
 - 不做：图片内嵌文字、PPTX 样式优化。
 
 ## 4. 实施步骤 (可让初级工程师执行)

@@ -2,7 +2,7 @@
 
 ## 1. 目标 (对应 spec 条目)
 - spec 引用：目标-导出 .pptx、验收-可下载、基础流程
-- 任务目标：创建 `/code/ppt-generator` 的 Next.js + Tailwind 基础骨架与测试脚手架。
+- 任务目标：创建 `ppt-generator` 的 Next.js + Tailwind 基础骨架与测试脚手架。
 
 ## 2. 输入与输出
 - 输入：设计文档中的目录结构与技术栈。
@@ -13,7 +13,7 @@
 - 不做：业务功能实现、API 逻辑。
 
 ## 4. 实施步骤 (可让初级工程师执行)
-1. 在 `/code/ppt-generator` 初始化 Next.js 项目与 Tailwind。
+1. 在 `ppt-generator` 初始化 Next.js 项目与 Tailwind。
 2. 创建基础页面 `app/page.tsx` 与简单布局。
 3. 添加 `.env.example`（包含 `MODELSCOPE_TOKEN` 占位）。
 4. 配置单元测试工具（Vitest + React Testing Library）。

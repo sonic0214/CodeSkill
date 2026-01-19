@@ -9,7 +9,7 @@
 - 输出：用户手动修改后的大纲（仅当前会话内生效）。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/components/OutlineEditor.tsx`、`/code/ppt-generator/app/page.tsx`、`/code/ppt-generator/tests/unit/outline-editor.test.ts`。
+- 做：`ppt-generator/components/OutlineEditor.tsx`、`ppt-generator/app/page.tsx`、`ppt-generator/tests/unit/outline-editor.test.ts`。
 - 不做：持久化存储、复杂拖拽排序、多人协作。
 
 ## 4. 实施步骤 (可让初级工程师执行)

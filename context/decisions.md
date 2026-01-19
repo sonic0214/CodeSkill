@@ -2,7 +2,7 @@
 
 ## ADR-001
 - 背景：需要明确代码目录与提示词模板存放位置，保证生成流程可复用。
-- 方案选型：代码根目录使用 `/code/ppt-generator`，提示词模板放在 `lib/prompt/templates/`。
+- 方案选型：代码根目录使用 `ppt-generator`，提示词模板放在 `lib/prompt/templates/`。
 - 取舍：V1 便于定位与复用，牺牲部分通用性（后续可抽象为主题库）。
 - 影响范围：Prompt 生成与模板加载逻辑。
 - 决策人：待补充

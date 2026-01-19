@@ -9,7 +9,7 @@
 - 输出：更新后的 README 与相关说明。
 
 ## 3. 实施范围
-- 做：更新 `/code/ppt-generator/README.md`，补充运行/测试/环境变量说明。
+- 做：更新 `ppt-generator/README.md`，补充运行/测试/环境变量说明。
 - 不做：修改 spec/design/review 的业务内容。
 
 ## 4. 实施步骤 (可让初级工程师执行)

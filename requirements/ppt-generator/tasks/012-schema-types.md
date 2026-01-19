@@ -6,7 +6,7 @@
 
 ## 2. 输入与输出
 - 输入：设计文档的数据模型定义。
-- 输出：`/code/ppt-generator/lib/schema.ts` 与对应测试。
+- 输出：`ppt-generator/lib/schema.ts` 与对应测试。
 
 ## 3. 实施范围
 - 做：定义类型与状态常量、增加单测。

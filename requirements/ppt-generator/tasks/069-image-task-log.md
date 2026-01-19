@@ -9,7 +9,7 @@
 - 输出：jobstore 中的 image_tasks 记录（包含 task_id 与最后响应）。
 
 ## 3. 实施范围
-- 做：`/code/ppt-generator/lib/modelscope/image.ts`、`/code/ppt-generator/app/api/images/generate/route.ts`、`/code/ppt-generator/lib/schema.ts`、`/code/ppt-generator/tests/unit/image-job.test.ts`。
+- 做：`ppt-generator/lib/modelscope/image.ts`、`ppt-generator/app/api/images/generate/route.ts`、`ppt-generator/lib/schema.ts`、`ppt-generator/tests/unit/image-job.test.ts`。
 - 不做：对外 API 返回 task 详情、失败自动重试。
 
 ## 4. 实施步骤 (可让初级工程师执行)

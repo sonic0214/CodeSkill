@@ -6,7 +6,7 @@
 
 ## 2. 任务清单
 - [x] T001 迁出目录（requirements/ppt-generator-extract/tasks/001-move-directory.md）
-- [ ] T002 清理引用（requirements/ppt-generator-extract/tasks/002-remove-references.md）
+- [x] T002 清理引用（requirements/ppt-generator-extract/tasks/002-remove-references.md）
 - [ ] T003 校验与记录（requirements/ppt-generator-extract/tasks/003-validate-and-record.md）
 
 ## 3. 测试与验收

@@ -24,7 +24,7 @@
 
 ## 6. 外部依赖联通性测试与日志
 - 最小联通性测试：`MODELSCOPE_LIVE_TEST=1 bun run test -- tests/integration/modelscope-live.test.ts`
-- 请求/响应日志路径：`/code/ppt-generator/data/logs/modelscope-live-*.json`
+- 请求/响应日志路径：`ppt-generator/data/logs/modelscope-live-*.json`
 
 ## 7. 风险与待确认
 - 风险：LLM 输出非严格 JSON 或字段缺失。

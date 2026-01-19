@@ -5,7 +5,7 @@
 - 任务目标：兼容 ModelScope 图像任务返回的 `task_status` 与 `output_images` 字段，避免错误超时。
 
 ## 2. 输入与输出
-- 输入：`/code/ppt-generator/lib/modelscope/image.ts` 与现有单测。
+- 输入：`ppt-generator/lib/modelscope/image.ts` 与现有单测。
 - 输出：兼容新字段的解析逻辑与新增单测覆盖。
 
 ## 3. 实施范围
