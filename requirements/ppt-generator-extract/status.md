@@ -1,7 +1,7 @@
 # Status: ppt-generator-extract
 
 ## 1. 当前阶段
-- 阶段：spec
+- 阶段：design
 - 阻塞点：
 
 ## 2. 任务清单
