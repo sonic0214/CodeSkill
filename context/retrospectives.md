@@ -17,3 +17,6 @@
 
 ## 2026-01-19 | code-to-workspace | spec
 - 结论：无优化点。
+
+## 2026-01-19 | ppt-generator-extract | spec
+- 结论：无优化点。
