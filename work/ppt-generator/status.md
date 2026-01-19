@@ -12,7 +12,7 @@
 - [x] 任务清单：`work/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
-- 最近通过的测试：bun run test -- tests/unit/image-job.test.ts（1 test）
+- 最近通过的测试：bun run test -- tests/unit/pptx-builder.test.ts（2 tests）
 - 冒烟用例：bun run test -- tests/unit/smoke.test.ts tests/e2e/full-flow.spec.ts
 - 最近冒烟结果：通过（4 tests，含真实 API E2E）
 - 真实验收案例：通过（PPTX: data/acceptance/acceptance-1768539309943.pptx，size: 2395306 bytes）
@@ -84,3 +84,4 @@
 - 最近完成：修复图片生成默认尺寸为 2048x1152 以满足 ModelScope 限制
 - 最近完成：T068 大纲编辑/删除/保存已实现
 - 最近完成：T069 图片任务日志已实现
+- 最近完成：T070 PPTX 去除文字叠加已实现

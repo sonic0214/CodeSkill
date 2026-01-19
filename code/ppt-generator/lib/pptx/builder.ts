@@ -76,15 +76,6 @@ export async function buildPptx({
       h: SLIDE_HEIGHT,
     });
   }
-  coverSlide.addText(outline.title, {
-    x: 0.7,
-    y: 0.6,
-    w: SLIDE_WIDTH - 1.4,
-    h: 1,
-    fontSize: 36,
-    bold: true,
-    color: "FFFFFF",
-  });
 
   for (const slide of outline.slides) {
     const pptxSlide = pptx.addSlide();
@@ -98,31 +89,6 @@ export async function buildPptx({
         y: 0,
         w: SLIDE_WIDTH,
         h: SLIDE_HEIGHT,
-      });
-    }
-
-    pptxSlide.addText(slide.title, {
-      x: 0.6,
-      y: 0.4,
-      w: SLIDE_WIDTH - 1.2,
-      h: 0.6,
-      fontSize: 24,
-      bold: true,
-      color: "FFFFFF",
-    });
-
-    if (slide.bullets.length > 0) {
-      const bulletText = slide.bullets
-        .map((bullet) => `• ${bullet}`)
-        .join("\n");
-
-      pptxSlide.addText(bulletText, {
-        x: 0.8,
-        y: 1.2,
-        w: SLIDE_WIDTH - 1.6,
-        h: SLIDE_HEIGHT - 1.6,
-        fontSize: 18,
-        color: "FFFFFF",
       });
     }
   }

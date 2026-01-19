@@ -301,3 +301,8 @@
   变更内容：保存图片任务 task_id 与最后一次 /tasks 响应到 jobstore
   影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/app/api/images/generate/route.ts、/code/ppt-generator/lib/schema.ts、/code/ppt-generator/tests/unit/image-job.test.ts
   需要复核的点：job 文件体积增长与日志敏感信息
+- 日期：2026-01-17
+  原因：PPTX 生成不再叠加文字
+  变更内容：移除 PPTX 中的标题与要点文字，保持纯图片
+  影响范围：/code/ppt-generator/lib/pptx/builder.ts、/code/ppt-generator/tests/unit/pptx-builder.test.ts
+  需要复核的点：可读性是否需要由图片本身承担
