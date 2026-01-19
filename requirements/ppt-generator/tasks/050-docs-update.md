@@ -5,7 +5,7 @@
 - 任务目标：更新项目文档，补齐运行方式、环境变量与使用说明。
 
 ## 2. 输入与输出
-- 输入：现有 README 与 work/ppt-generator 文档。
+- 输入：现有 README 与 requirements/ppt-generator 文档。
 - 输出：更新后的 README 与相关说明。
 
 ## 3. 实施范围

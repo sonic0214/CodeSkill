@@ -6,7 +6,7 @@
 
 ## 2. 任务清单
 - [x] T001 重命名目录（requirements/folder-rename/tasks/001-rename-directories.md）
-- [ ] T002 更新引用与模板路径（requirements/folder-rename/tasks/002-update-references.md）
+- [x] T002 更新引用与模板路径（requirements/folder-rename/tasks/002-update-references.md）
 - [ ] T003 校验与记录（requirements/folder-rename/tasks/003-validate-and-record.md）
 
 ## 3. 测试与验收

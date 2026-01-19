@@ -34,7 +34,7 @@ description: Use when handling a single requirement change or scope adjustment t
 
 ## 变更文件夹规范
 
-默认路径：`work/<feature>/changes/<YYYYMMDD>-<slug>/`
+默认路径：`requirements/<feature>/changes/<YYYYMMDD>-<slug>/`
 
 文件清单：
 - `requirement.md`：需求描述文件
@@ -109,6 +109,6 @@ description: Use when handling a single requirement change or scope adjustment t
 
 ## 上下文沉淀
 
-- 更新 `work/<feature>/changes.md` 与 `work/<feature>/status.md`。
-- 若涉及架构/决策变化，更新 `memory/architecture.md` 与 `memory/decisions.md`。
-- 必要时补充 `memory/facts.md`。
+- 更新 `requirements/<feature>/changes.md` 与 `requirements/<feature>/status.md`。
+- 若涉及架构/决策变化，更新 `context/architecture.md` 与 `context/decisions.md`。
+- 必要时补充 `context/facts.md`。

@@ -9,9 +9,9 @@ description: "阶段/任务完成后的代码评审流程，输出评审记录�
 
 - 宣告："使用 vibe-code-review 进行代码评审。"
 - 适用场景：每阶段完成后、重要任务完成后、合并前。
-- 读取 `work/<feature>/tasks.md` 与 `work/<feature>/status.md`，确认当前评审节点（CRxx）。
+- 读取 `requirements/<feature>/tasks.md` 与 `requirements/<feature>/status.md`，确认当前评审节点（CRxx）。
 - 收集评审输入（见下方清单）。
-- 输出评审结果到 `work/<feature>/reviews/CRxx.md`，模板为 `skills/_templates/code-review.md`。
+- 输出评审结果到 `requirements/<feature>/reviews/CRxx.md`，模板为 `skills/_templates/code-review.md`。
 - 如有反馈项，遵循本文内嵌的反馈处理规则逐条处理；修复后补充测试证据并更新评审结论，默认需要在同一轮内修到“通过”。
 - 完成后勾选 `tasks.md` 中对应 CR 项，更新 `status.md`，并提交一次 git commit。
 

@@ -14,7 +14,7 @@
 - 模块 A：`skills/vibe-task-execution/SKILL.md`
 - 模块 B：`skills/vibe-acceptance-verification/SKILL.md`
 - 模块 C：`skills/vibe-code-review/SKILL.md`
-- 模块 D：`AGENTS.md`、`CLAUDE.md`、`memory/skills.md`
+- 模块 D：`AGENTS.md`、`CLAUDE.md`、`context/skills.md`
 - 禁止跨界依赖：不修改 `/code/*` 业务代码。
 
 ## 4. 代码目录结构（/code/<project>）
@@ -58,5 +58,5 @@
 - 未来可扩展点：如需保留非 vibe 规则，可迁入新的 vibe skill。
 
 ## 14. 变更影响评估
-- 影响模块：skills/、AGENTS.md、CLAUDE.md、memory/skills.md。
+- 影响模块：skills/、AGENTS.md、CLAUDE.md、context/skills.md。
 - 迁移/兼容：仅文档变更，无运行时影响。

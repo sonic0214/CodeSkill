@@ -2,7 +2,7 @@
 
 ## 1. 方案概览
 - 设计目标：模板迁移到 `skills/_templates/` 并更新所有技能引用。
-- 关键权衡：自包含 vs. 兼容性；保留 `work/_templates/` 作为副本避免破坏历史引用。
+- 关键权衡：自包含 vs. 兼容性；保留 `requirements/_templates/` 作为副本避免破坏历史引用。
 - 设计模式/原则：单一来源、路径统一、最小改动。
 
 ## 2. 领域模型与业务架构
@@ -23,7 +23,7 @@
 - 不涉及。
 
 ## 6. 关键数据流
-- 模板来源：`work/_templates/` → `skills/_templates/`（内容一致）。
+- 模板来源：`requirements/_templates/` → `skills/_templates/`（内容一致）。
 - 使用路径：skills 仅引用 `skills/_templates/`。
 
 ## 7. 接口设计
@@ -37,7 +37,7 @@
 
 ## 10. 异常与容错
 - 失败路径：遗漏引用更新导致路径失效。
-- 降级策略：保持 `work/_templates/` 作为副本。
+- 降级策略：保持 `requirements/_templates/` 作为副本。
 
 ## 11. 安全与性能
 - 权限校验：不适用。
@@ -46,12 +46,12 @@
 ## 12. 测试用例
 - 模块层级（集成）：
   - `test -d skills/_templates`
-  - `test -z "$(rg -n 'work/_templates' skills/vibe-*)"`
+  - `test -z "$(rg -n 'requirements/_templates' skills/vibe-*)"`
 
 ## 13. 非目标与范围守护
 - 不做的事：不调整模板内容结构。
 - 未来可扩展点：若需独立发布 templates，可单独打包 `skills/_templates/`。
 
 ## 14. 变更影响评估
-- 影响模块：skills/、AGENTS.md、CLAUDE.md、work/_templates/task.md。
+- 影响模块：skills/、AGENTS.md、CLAUDE.md、requirements/_templates/task.md。
 - 迁移/兼容：保留旧副本，避免历史引用失效。

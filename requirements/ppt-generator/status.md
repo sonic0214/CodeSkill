@@ -9,7 +9,7 @@
 - [x] 技术方案设计
 - [x] 方案评审与签字
 - [x] 任务拆解
-- [x] 任务清单：`work/ppt-generator/tasks.md`
+- [x] 任务清单：`requirements/ppt-generator/tasks.md`
 
 ## 3. 测试与验收
 - 最近通过的测试：bun run test -- tests/unit/pptx-builder.test.ts（2 tests）

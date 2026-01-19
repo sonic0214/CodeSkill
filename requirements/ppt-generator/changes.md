@@ -19,12 +19,12 @@
 - 日期：2026-01-15
   原因：流程加入阶段性代码评审
   变更内容：在任务清单与模板中加入每阶段完成后的代码评审检查点
-  影响范围：work/ppt-generator/tasks.md、work/_templates/task.md
+  影响范围：requirements/ppt-generator/tasks.md、requirements/_templates/task.md
   需要复核的点：无
 - 日期：2026-01-15
   原因：补充代码评审输出格式
   变更内容：新增代码评审模板与评审输出目录，并在任务清单标注产出路径
-  影响范围：work/_templates/code-review.md、work/ppt-generator/reviews/、work/ppt-generator/tasks.md、work/_templates/task.md
+  影响范围：requirements/_templates/code-review.md、requirements/ppt-generator/reviews/、requirements/ppt-generator/tasks.md、requirements/_templates/task.md
   需要复核的点：无
 - 日期：2026-01-15
   原因：执行 T004 添加环境变量示例
@@ -54,7 +54,7 @@
 - 日期：2026-01-15
   原因：调整代码评审流程指引
   变更内容：新增 `vibe-code-review` skill，并在任务清单/模板中替换评审流程指引
-  影响范围：AGENTS.md、memory/skills.md、skills/vibe-code-review/SKILL.md、work/_templates/task.md、work/ppt-generator/tasks.md
+  影响范围：AGENTS.md、context/skills.md、skills/vibe-code-review/SKILL.md、requirements/_templates/task.md、requirements/ppt-generator/tasks.md
   需要复核的点：无
 - 日期：2026-01-15
   原因：执行 T010 API 测试骨架
@@ -94,12 +94,12 @@
 - 日期：2026-01-15
   原因：执行 CR03 阶段 3 代码评审
   变更内容：新增阶段 3 代码评审记录
-  影响范围：work/ppt-generator/reviews/CR03.md
+  影响范围：requirements/ppt-generator/reviews/CR03.md
   需要复核的点：低优先级缺陷待跟进
 - 日期：2026-01-15
   原因：修复 CR03 低优先级问题
   变更内容：大纲 API 增加空白校验，OutlineEditor 列表 key 调整，并更新评审结论
-  影响范围：/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/reviews/CR03.md
+  影响范围：/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/components/OutlineEditor.tsx、/code/ppt-generator/tests/unit/outline-parse.test.ts、requirements/ppt-generator/reviews/CR03.md
   需要复核的点：无
 - 日期：2026-01-15
   原因：调整技能指引
@@ -164,7 +164,7 @@
 - 日期：2026-01-15
   原因：执行 CR05 阶段 5 代码评审
   变更内容：新增阶段 5 代码评审记录
-  影响范围：work/ppt-generator/reviews/CR05.md
+  影响范围：requirements/ppt-generator/reviews/CR05.md
   需要复核的点：无
 - 日期：2026-01-15
   原因：修复测试与别名解析
@@ -199,82 +199,82 @@
 - 日期：2026-01-16
   原因：执行 CR06 收尾阶段代码评审
   变更内容：新增收尾阶段代码评审记录
-  影响范围：work/ppt-generator/reviews/CR06.md
+  影响范围：requirements/ppt-generator/reviews/CR06.md
   需要复核的点：无
 - 日期：2026-01-16
   原因：兼容 LLM JSON 代码块输出并强化格式约束
   变更内容：为 JSON 解析增加代码块/前后缀兼容逻辑，更新大纲 prompt 禁止 Markdown 代码块，并补充单测覆盖
-  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/tasks/066-llm-json-compat.md
+  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/tests/unit/modelscope-text.test.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、requirements/ppt-generator/tasks/066-llm-json-compat.md
   需要复核的点：多段 JSON 输出时的提取策略是否满足预期
 - 日期：2026-01-16
   原因：验收通过并更新项目沉淀
-  变更内容：状态更新为 accept，补充 memory/facts 与 decisions 记录
-  影响范围：work/ppt-generator/status.md、memory/facts.md、memory/decisions.md
+  变更内容：状态更新为 accept，补充 context/facts 与 decisions 记录
+  影响范围：requirements/ppt-generator/status.md、context/facts.md、context/decisions.md
   需要复核的点：验收结论与记载一致
 - 日期：2026-01-16
   原因：补充验收阶段冒烟用例与阶段说明
   变更内容：在 spec/status 与验收 skill 中明确冒烟用例与验收阶段说明，并更新模板字段
-  影响范围：work/ppt-generator/spec.md、work/ppt-generator/status.md、skills/vibe-acceptance-verification/SKILL.md、work/_templates/task.md、work/_templates/status.md
+  影响范围：requirements/ppt-generator/spec.md、requirements/ppt-generator/status.md、skills/vibe-acceptance-verification/SKILL.md、requirements/_templates/task.md、requirements/_templates/status.md
   需要复核的点：冒烟用例命令与验收说明一致性
 - 日期：2026-01-16
   原因：补齐冒烟用例覆盖多业务流程
   变更内容：更新 smoke 测试覆盖大纲生成、AI 调整与完整生成流程，并补齐任务记录
-  影响范围：/code/ppt-generator/tests/unit/smoke.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/055-smoke-suite.md
+  影响范围：/code/ppt-generator/tests/unit/smoke.test.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/055-smoke-suite.md
   需要复核的点：冒烟用例与验收阶段要求一致
 - 日期：2026-01-16
   原因：冒烟用例纳入端到端全流程测试
   变更内容：更新冒烟用例命令包含 E2E 全流程测试，并补齐任务记录
-  影响范围：work/ppt-generator/status.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/056-smoke-e2e.md
+  影响范围：requirements/ppt-generator/status.md、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/056-smoke-e2e.md
   需要复核的点：冒烟命令与端到端测试路径一致
 - 日期：2026-01-16
   原因：端到端冒烟改用真实 API 路由
   变更内容：E2E 冒烟测试改为调用真实 API 路由，并收紧 smoke 用例断言与补齐任务记录
-  影响范围：/code/ppt-generator/tests/e2e/full-flow.spec.ts、/code/ppt-generator/tests/unit/smoke.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/057-smoke-real-api.md
+  影响范围：/code/ppt-generator/tests/e2e/full-flow.spec.ts、/code/ppt-generator/tests/unit/smoke.test.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/057-smoke-real-api.md
   需要复核的点：真实 API 冒烟链路稳定性
 - 日期：2026-01-16
   原因：补充验收示例说明
   变更内容：在 spec 中增加端到端验收示例，并补齐任务记录
-  影响范围：work/ppt-generator/spec.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/058-acceptance-example.md
+  影响范围：requirements/ppt-generator/spec.md、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/058-acceptance-example.md
   需要复核的点：示例与验收流程一致性
 - 日期：2026-01-16
   原因：补充真实验收案例脚本
   变更内容：新增真实验收脚本，支持自定义最大等待时间，并补齐任务记录
-  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/059-real-acceptance-case.md
+  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/059-real-acceptance-case.md
   需要复核的点：外部依赖调用稳定性
 - 日期：2026-01-16
   原因：图像轮询参数支持配置
   变更内容：支持 env 覆盖图像轮询间隔与最大尝试次数，并补充单测与示例配置
-  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/060-image-poll-config.md
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/060-image-poll-config.md
   需要复核的点：轮询参数对生产等待时长的影响
 - 日期：2026-01-16
   原因：补充 ModelScope 真实接口单测
   变更内容：新增真实接口验证测试与日志记录，并补充环境变量说明与任务记录
-  影响范围：/code/ppt-generator/tests/integration/modelscope-live.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/061-modelscope-live-test.md
+  影响范围：/code/ppt-generator/tests/integration/modelscope-live.test.ts、/code/ppt-generator/.env.example、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/061-modelscope-live-test.md
   需要复核的点：外部接口稳定性与测试耗时
 - 日期：2026-01-16
   原因：兼容 ModelScope 图像任务响应字段
   变更内容：支持 task_status/output_images 解析，新增单测覆盖并补齐任务记录
-  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/062-modelscope-image-response.md
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/062-modelscope-image-response.md
   需要复核的点：ModelScope 返回字段变动的兼容性
 - 日期：2026-01-16
   原因：切换 ModelScope 文本接口为 chat.completions
   变更内容：调整文本客户端调用与响应解析，更新单测与任务记录
-  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/063-modelscope-text-chat.md
+  影响范围：/code/ppt-generator/lib/modelscope/text.ts、/code/ppt-generator/tests/unit/modelscope-text.test.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/063-modelscope-text-chat.md
   需要复核的点：chat.completions 返回字段与 JSON 输出稳定性
 - 日期：2026-01-16
   原因：跑通真实验收案例
   变更内容：执行验收脚本产出 PPTX 并更新任务状态记录
-  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、work/ppt-generator/tasks.md、work/ppt-generator/tasks/059-real-acceptance-case.md
+  影响范围：/code/ppt-generator/scripts/acceptance-real-case.ts、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/059-real-acceptance-case.md
   需要复核的点：外部依赖波动导致验收复现性
 - 日期：2026-01-16
   原因：替换大纲生成为 LLM 并调整页数上限
   变更内容：新增 LLM 大纲生成逻辑，更新页数校验与文案，并同步相关测试与文档
-  影响范围：/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/lib/outline/validate.ts、/code/ppt-generator/lib/outline/adjust.ts、/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/tests、/code/ppt-generator/app/page.tsx、work/ppt-generator/spec.md、work/ppt-generator/design.md、work/ppt-generator/ux.md、work/ppt-generator/review.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/064-llm-outline-generation.md、memory/facts.md
+  影响范围：/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/lib/outline/validate.ts、/code/ppt-generator/lib/outline/adjust.ts、/code/ppt-generator/app/api/outline/parse/route.ts、/code/ppt-generator/tests、/code/ppt-generator/app/page.tsx、requirements/ppt-generator/spec.md、requirements/ppt-generator/design.md、requirements/ppt-generator/ux.md、requirements/ppt-generator/review.md、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/064-llm-outline-generation.md、context/facts.md
   需要复核的点：LLM JSON 输出稳定性与页数上限合理性
 - 日期：2026-01-16
   原因：抽取大纲生成 prompt 模板
   变更内容：新增大纲 prompt 模板与加载器，生成逻辑改为读取模板并替换变量，补齐单测与文档记录
-  影响范围：/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/lib/outline/template-loader.ts、/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、work/ppt-generator/design.md、work/ppt-generator/tasks.md、work/ppt-generator/tasks/065-outline-prompt-template.md
+  影响范围：/code/ppt-generator/lib/outline/templates/outline.md、/code/ppt-generator/lib/outline/template-loader.ts、/code/ppt-generator/lib/outline/generate.ts、/code/ppt-generator/tests/unit/outline-parse.test.ts、requirements/ppt-generator/design.md、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/065-outline-prompt-template.md
   需要复核的点：模板路径与占位符替换是否稳定
 - 日期：2026-01-16
   原因：更新图片风格模板内容
@@ -284,7 +284,7 @@
 - 日期：2026-01-16
   原因：图片生成默认尺寸显式配置
   变更内容：为图片生成请求默认传入 16:9 size，并支持环境变量覆盖，补充单测与示例配置
-  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、work/ppt-generator/tasks.md、work/ppt-generator/tasks/067-image-size-default.md
+  影响范围：/code/ppt-generator/lib/modelscope/image.ts、/code/ppt-generator/tests/unit/modelscope-image.test.ts、/code/ppt-generator/.env.example、requirements/ppt-generator/tasks.md、requirements/ppt-generator/tasks/067-image-size-default.md
   需要复核的点：默认分辨率是否需要调整（2K 或 1024x576）
 - 日期：2026-01-17
   原因：修复 ModelScope 图片尺寸超限报错

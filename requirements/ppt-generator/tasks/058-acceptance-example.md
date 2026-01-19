@@ -5,7 +5,7 @@
 - 任务目标：补充验收示例，明确“示例文档 → 全流程 → PPTX 产出”的验收口径。
 
 ## 2. 输入与输出
-- 输入：现有 `work/ppt-generator/spec.md` 验收标准。
+- 输入：现有 `requirements/ppt-generator/spec.md` 验收标准。
 - 输出：验收示例文本写入 `spec.md`。
 
 ## 3. 实施范围
@@ -13,11 +13,11 @@
 - 不做：修改业务逻辑或新增功能。
 
 ## 4. 实施步骤 (可让初级工程师执行)
-1. 在 `work/ppt-generator/spec.md` 的验收标准后补充验收示例。
+1. 在 `requirements/ppt-generator/spec.md` 的验收标准后补充验收示例。
 2. 更新任务清单、状态与变更记录。
 
 ## 5. 验收标准 (至少 1 条可自动化)
-- [ ] 运行 `rg -n "验收示例" work/ppt-generator/spec.md` 有输出。
+- [ ] 运行 `rg -n "验收示例" requirements/ppt-generator/spec.md` 有输出。
 
 ## 6. 风险与待确认
 - 风险：示例内容与实际流程不一致导致误判。

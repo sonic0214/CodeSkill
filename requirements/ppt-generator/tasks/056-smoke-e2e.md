@@ -13,7 +13,7 @@
 - 不做：修改业务逻辑或新增功能。
 
 ## 4. 实施步骤 (可让初级工程师执行)
-1. 更新 `work/ppt-generator/status.md` 的冒烟用例命令，包含 `tests/e2e/full-flow.spec.ts`。
+1. 更新 `requirements/ppt-generator/status.md` 的冒烟用例命令，包含 `tests/e2e/full-flow.spec.ts`。
 2. 运行冒烟用例并记录结果。
 3. 更新任务清单与变更记录。
 

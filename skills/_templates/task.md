@@ -4,7 +4,7 @@ description: "功能实现任务清单模板"
 
 # 任务清单：<FEATURE NAME>
 
-**输入**：`work/<feature>/` 下的设计文档（spec.md, ux.md, design.md, review.md）
+**输入**：`requirements/<feature>/` 下的设计文档（spec.md, ux.md, design.md, review.md）
 **前置条件**：spec.md（必需）、design.md（必需）、review.md（已签字）
 
 **测试**：强制 TDD。每个用户故事必须包含测试任务，先写测试再实现。验收阶段必须包含至少 1 条自动化冒烟用例，并在 status.md 记录运行结果。若涉及外部依赖，任务需包含最小联通性测试与请求/响应日志记录，并标明路径。
@@ -28,7 +28,7 @@ description: "功能实现任务清单模板"
 - [ ] T001 按设计创建 `/code/<project>/` 结构
 - [ ] T002 初始化 Next.js + Tailwind（`/code/<project>/`）
 - [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/<project>/`）
-- [ ] CR01 阶段 1 代码评审（使用 `vibe-code-review`；产出：`work/<feature>/reviews/CR01.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 2）
+- [ ] CR01 阶段 1 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR01.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 2）
 
 ---
 
@@ -40,7 +40,7 @@ description: "功能实现任务清单模板"
 - [ ] T005 [P] 实现共享 schema/types（`/code/<project>/lib/schema.ts`）
 - [ ] T006 [P] 搭建 JobStore 抽象（`/code/<project>/lib/jobstore/`）
 - [ ] T007 配置环境变量示例（`/code/<project>/.env.example`）
-- [ ] CR02 阶段 2 代码评审（使用 `vibe-code-review`；产出：`work/<feature>/reviews/CR02.md`，模板：`skills/_templates/code-review.md`；通过后进入用户故事阶段）
+- [ ] CR02 阶段 2 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR02.md`，模板：`skills/_templates/code-review.md`；通过后进入用户故事阶段）
 
 **检查点**：基础能力完成且代码评审通过后，用户故事可并行推进
 
@@ -63,7 +63,7 @@ description: "功能实现任务清单模板"
 - [ ] T013 [P] [US1] 实现 [module]（`/code/<project>/lib/...`）
 - [ ] T014 [US1] 实现 [API]（`/code/<project>/app/api/...`）
 - [ ] T015 [US1] 实现 [UI]（`/code/<project>/components/...`）
-- [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `vibe-code-review`；产出：`work/<feature>/reviews/CR03.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 4）
+- [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR03.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 4）
 
 **检查点**：用户故事 1 可独立运行与测试，且代码评审通过
 
@@ -86,7 +86,7 @@ description: "功能实现任务清单模板"
 - [ ] T023 [P] [US2] 实现 [module]（`/code/<project>/lib/...`）
 - [ ] T024 [US2] 实现 [API]（`/code/<project>/app/api/...`）
 - [ ] T025 [US2] 实现 [UI]（`/code/<project>/components/...`）
-- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`work/<feature>/reviews/CR04.md`，模板：`skills/_templates/code-review.md`；通过后进入下一阶段）
+- [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR04.md`，模板：`skills/_templates/code-review.md`；通过后进入下一阶段）
 
 **检查点**：用户故事 2 可独立运行与测试，且代码评审通过
 
@@ -96,11 +96,11 @@ description: "功能实现任务清单模板"
 
 **目的**：影响多个用户故事的改进
 
-- [ ] TXXX [P] 更新文档（`work/<feature>/` 与 `/code/<project>/`）
+- [ ] TXXX [P] 更新文档（`requirements/<feature>/` 与 `/code/<project>/`）
 - [ ] TXXX 代码清理与重构
 - [ ] TXXX 跨故事性能优化
 - [ ] TXXX 安全加固
-- [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`work/<feature>/reviews/CR06.md`，模板：`skills/_templates/code-review.md`；通过后进入验收）
+- [ ] CR06 收尾阶段代码评审（覆盖变更与验收；使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR06.md`，模板：`skills/_templates/code-review.md`；通过后进入验收）
 
 ---
 

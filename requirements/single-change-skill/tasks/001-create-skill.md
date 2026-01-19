@@ -5,18 +5,18 @@
 - 任务目标：实现 `vibe-single-change` Skill 并更新技能索引。
 
 ## 2. 输入与输出
-- 输入：`work/single-change-skill/spec.md`、`work/single-change-skill/design.md`。
-- 输出：`skills/vibe-single-change/SKILL.md`、`memory/skills.md` 更新。
+- 输入：`requirements/single-change-skill/spec.md`、`requirements/single-change-skill/design.md`。
+- 输出：`skills/vibe-single-change/SKILL.md`、`context/skills.md` 更新。
 
 ## 3. 实施范围
-- 做：新增 Skill 文件与模板内容，更新 `memory/skills.md`。
+- 做：新增 Skill 文件与模板内容，更新 `context/skills.md`。
 - 不做：任何业务代码与运行时逻辑修改。
 
 ## 4. 实施步骤 (可让初级工程师执行)
 1. 先补测试：为 Skill 创建最小自动化检查，确认文件存在且包含必要的 frontmatter。
 2. 新增 `skills/vibe-single-change/SKILL.md`，包含流程与模板。
-3. 更新 `memory/skills.md`，记录新 Skill。
-4. 更新 `work/single-change-skill/status.md` 与 `work/single-change-skill/changes.md`。
+3. 更新 `context/skills.md`，记录新 Skill。
+4. 更新 `requirements/single-change-skill/status.md` 与 `requirements/single-change-skill/changes.md`。
 
 ## 5. 验收标准 (至少 1 条可自动化)
 - [x] 运行 `rg -n \"name: vibe-single-change\" skills/vibe-single-change/SKILL.md` 返回命中。
@@ -26,7 +26,7 @@
 
 ## 7. 风险与待确认
 - 风险：Skill 过长导致执行负担增加。
-- 待确认：变更文件夹默认路径是否为 `work/<feature>/changes/<date>-<slug>/`。
+- 待确认：变更文件夹默认路径是否为 `requirements/<feature>/changes/<date>-<slug>/`。
 
 ## 8. 完成定义 (DoD)
 - [x] 通过至少 1 条自动化检查

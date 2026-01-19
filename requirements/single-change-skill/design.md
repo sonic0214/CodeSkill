@@ -12,7 +12,7 @@
 
 ## 3. 代码架构与模块边界
 - 模块 A：`skills/vibe-single-change/SKILL.md`
-- 模块 B：`memory/skills.md`（技能索引更新）
+- 模块 B：`context/skills.md`（技能索引更新）
 - 禁止跨界依赖：不触碰业务功能与运行时代码。
 
 ## 4. 代码目录结构（/code/<project>）
@@ -56,5 +56,5 @@
 - 不引入自动化脚本或外部服务。
 
 ## 14. 变更影响评估
-- 影响模块：skills、memory。
+- 影响模块：skills、context。
 - 迁移/兼容：新增 Skill，不影响现有流程。

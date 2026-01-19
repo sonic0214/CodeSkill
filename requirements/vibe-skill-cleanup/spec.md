@@ -10,7 +10,7 @@
   - 将 superpower 规则同步进当前引用它们的 vibe skill。
   - 清理 skills 目录，仅保留 vibe skill。
   - 移除 vibe skill 对非 vibe skill 的依赖，保持指令自包含。
-  - 同步更新相关说明文档（AGENTS/CLAUDE/memory/skills）。
+  - 同步更新相关说明文档（AGENTS/CLAUDE/context/skills）。
 - 非目标：
   - 不改动业务功能与运行时代码。
   - 不新增与本次清理无关的流程能力。
@@ -23,7 +23,7 @@
 - [ ] vibe-acceptance-verification 含完成前验证规则，且不再引用 superpower。
 - [ ] vibe-code-review 自包含评审输入与反馈处理规则，不再引用非 vibe skill。
 - [ ] skills 目录中仅保留 `vibe-*` 目录。
-- [ ] AGENTS.md、CLAUDE.md、memory/skills.md 与技能现状一致。
+- [ ] AGENTS.md、CLAUDE.md、context/skills.md 与技能现状一致。
 
 ## 5. 约束与依赖
 - 合规/安全：不涉及外部数据。

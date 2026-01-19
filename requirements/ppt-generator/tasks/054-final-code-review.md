@@ -6,7 +6,7 @@
 
 ## 2. 输入与输出
 - 输入：收尾阶段变更记录、测试结果与 git diff。
-- 输出：`work/ppt-generator/reviews/CR06.md` 评审记录。
+- 输出：`requirements/ppt-generator/reviews/CR06.md` 评审记录。
 
 ## 3. 实施范围
 - 做：依据代码评审模板完成 CR06。

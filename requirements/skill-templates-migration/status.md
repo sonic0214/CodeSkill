@@ -8,7 +8,7 @@
 - [x] 001-migrate-skill-templates
 
 ## 3. 测试与验收
-- 最近通过的测试：`test -d skills/_templates`；`test -z "$(rg -n 'work/_templates' skills/vibe-*)"`
+- 最近通过的测试：`test -d skills/_templates`；`test -z "$(rg -n 'requirements/_templates' skills/vibe-*)"`
 - 冒烟用例：`test -d skills/_templates`
 - 最近冒烟结果：通过（2026-01-16）
 - 真实验收案例：

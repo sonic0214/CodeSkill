@@ -17,7 +17,7 @@
 2. 新增 LLM 大纲生成模块，使用给定 prompt 并输出符合 Outline 的 JSON。
 3. 替换 `/api/outline/parse` 调用为 LLM 生成逻辑，补齐错误处理与日志脱敏。
 4. 同步页数上限与文案（校验、调整 prompt、页面提示）。
-5. 更新 spec/design/ux/review/memory/status/changes 等文档记录。
+5. 更新 spec/design/ux/review/context/status/changes 等文档记录。
 
 ## 5. 验收标准 (至少 1 条可自动化)
 - [x] 运行 `bun run test -- tests/unit/outline-parse.test.ts tests/unit/outline-validate.test.ts tests/integration/outline-validate.test.ts tests/integration/outline-adjust-flow.test.ts` 通过。

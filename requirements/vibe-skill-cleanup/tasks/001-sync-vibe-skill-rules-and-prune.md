@@ -10,8 +10,8 @@
 2. 在 `skills/vibe-acceptance-verification/SKILL.md` 内嵌完成前验证规则并移除 superpower 引用。
 3. 在 `skills/vibe-code-review/SKILL.md` 内嵌评审输入与反馈处理规则并移除非 vibe skill 引用。
 4. 删除 `skills/` 下所有非 `vibe-*` 目录。
-5. 更新 `AGENTS.md`、`CLAUDE.md`、`memory/skills.md`，对齐新的技能结构。
-6. 更新 `work/vibe-skill-cleanup/status.md` 勾选任务并记录检查结果。
+5. 更新 `AGENTS.md`、`CLAUDE.md`、`context/skills.md`，对齐新的技能结构。
+6. 更新 `requirements/vibe-skill-cleanup/status.md` 勾选任务并记录检查结果。
 
 ## 自动化验收检查
 - `test -z "$(ls skills | rg -v '^vibe-')"`

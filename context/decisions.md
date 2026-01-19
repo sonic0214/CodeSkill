@@ -10,7 +10,7 @@
 
 ## ADR-002
 - 背景：skill-evolution 在阶段复盘时需要避免改动业务文档并降低噪音。
-- 方案选型：将优化范围限定为 skills/模板/AGENTS/memory；每次仅输出 1-2 条高收益优化点。
+- 方案选型：将优化范围限定为 skills/模板/AGENTS/context；每次仅输出 1-2 条高收益优化点。
 - 取舍：牺牲部分全面性，换取更清晰的优化决策。
 - 影响范围：skill-evolution 执行流程与 AGENTS 约束。
 - 决策人：待补充
@@ -36,7 +36,7 @@
 - 背景：验收阶段与外部依赖验证反复确认，缺少统一的真实验收与日志记录要求。
 - 方案选型：在验收与任务执行 skill 中加入真实验收案例与最小联通性测试/日志记录要求，并更新模板字段。
 - 取舍：增加流程约束换取可复现性与排障效率。
-- 影响范围：vibe-acceptance-verification、vibe-task-execution、work/_templates/status.md、work/_templates/task.md、AGENTS.md。
+- 影响范围：vibe-acceptance-verification、vibe-task-execution、requirements/_templates/status.md、requirements/_templates/task.md、AGENTS.md。
 - 决策人：待补充
 - 日期：2026-01-16
 
@@ -44,6 +44,6 @@
 - 背景：任务拆解机械套用模板导致阶段名含糊（如“阶段 N”），任务粒度过大且缺少独立测试。
 - 方案选型：vibe-task-decomposition 强制方法实现级别拆解、单任务≤1小时、阶段名必须具体或移除。
 - 取舍：增加拆解成本，换取可执行性与可验证性。
-- 影响范围：vibe-task-decomposition、memory/skills.md。
+- 影响范围：vibe-task-decomposition、context/skills.md。
 - 决策人：待补充
 - 日期：2026-01-16
