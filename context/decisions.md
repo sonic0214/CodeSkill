@@ -47,3 +47,11 @@
 - 影响范围：vibe-task-decomposition、context/skills.md。
 - 决策人：待补充
 - 日期：2026-01-16
+
+## ADR-007
+- 背景：协作文档目录命名不直观，易造成路径误解与协作成本增加。
+- 方案选型：将根目录 `work` 重命名为 `requirements`，将 `memory` 重命名为 `context`，并同步更新全仓引用。
+- 取舍：需要一次性全仓替换与校验，换取更清晰的语义与可维护性。
+- 影响范围：AGENTS.md、CLAUDE.md、skills/、requirements/、context/。
+- 决策人：待补充
+- 日期：2026-01-19
