@@ -1,14 +1,14 @@
 # Spec: folder-rename
 
 ## 1. 背景与问题
-- 现状与痛点：项目使用 `requirements/` 与 `context/` 作为协作与上下文目录，但命名与内容语义不直观，外部协作者理解成本高。
+- 现状与痛点：项目使用 `work` 与 `memory` 作为协作与上下文目录，但命名与内容语义不直观，外部协作者理解成本高。
 - 业务价值：统一更清晰的目录语义，降低入门成本与误用风险。
 - 目标用户：项目协作者与维护者。
 
 ## 2. 目标与非目标 (YAGNI)
 - 目标：
-  - 将根目录 `requirements/` 重命名为 `requirements/`。
-  - 将根目录 `context/` 重命名为 `context/`。
+  - 将根目录 `work` 重命名为 `requirements`。
+  - 将根目录 `memory` 重命名为 `context`。
   - 全量更新仓库内对旧路径的引用，保证说明与模板一致。
 - 非目标：
   - 不修改业务功能代码逻辑。
@@ -19,8 +19,8 @@
 - 作为协作者，我想用更直观的目录命名来理解协作流程，以便减少路径误解与沟通成本。
 
 ## 4. 验收标准 (可测试)
-- [ ] 仓库根目录存在 `requirements/` 与 `context/`，不存在 `requirements/` 与 `context/`。
-- [ ] 全仓文本引用不再出现 `requirements/` 与 `context/` 的路径指向（排除普通英文单词场景）。
+- [ ] 仓库根目录存在 `requirements` 与 `context`，不存在 `work` 与 `memory`。
+- [ ] 全仓文本不再包含旧目录路径指向（`work`、`memory` 作为目录名）。
 - [ ] 关键协作指引文件（如 AGENTS/CLAUDE/skills 模板）已更新为新路径。
 
 ## 5. 约束与依赖

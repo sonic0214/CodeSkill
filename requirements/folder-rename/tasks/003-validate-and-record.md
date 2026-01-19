@@ -10,4 +10,4 @@
 3. 更新 `requirements/folder-rename/status.md` 的阶段与任务勾选。
 
 ## 自动化验收检查
-- 运行 `rg -n "requirements/|context/" -S .`，必须无结果。
+- 运行 `rg -n "work[\\/]|memory[\\/]" -S .`，必须无结果。

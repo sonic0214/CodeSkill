@@ -10,7 +10,7 @@
 - [x] T003 校验与记录（requirements/folder-rename/tasks/003-validate-and-record.md）
 
 ## 3. 测试与验收
-- 最近通过的测试：`test -d requirements && test -d context && test ! -d work && test ! -d memory`；`rg -n "work/|memory/" -S .`
+- 最近通过的测试：`test -d requirements && test -d context && test ! -d work && test ! -d memory`；`rg -n "work[\\/]|memory[\\/]" -S .`
 - 冒烟用例：
 - 最近冒烟结果：
 - 真实验收案例：
