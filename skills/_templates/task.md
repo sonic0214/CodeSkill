@@ -19,14 +19,15 @@ description: "功能实现任务清单模板"
 
 ## 路径约定
 
-- **Web 应用**：`/code/<project>/app`、`/code/<project>/components`、`/code/<project>/lib`、`/code/<project>/tests`
+- 以 `requirements/<feature>/design.md` 的目录结构为准
+- 统一放在 `/code/<project>/` 下
 
 ## 阶段 1：初始化（共享基础设施）
 
 **目的**：项目初始化与基础结构
 
 - [ ] T001 按设计创建 `/code/<project>/` 结构
-- [ ] T002 初始化 Next.js + Tailwind（`/code/<project>/`）
+- [ ] T002 初始化项目基础（框架/构建/依赖）（`/code/<project>/`）
 - [ ] T003 [P] 配置 lint/format 与测试运行器（`/code/<project>/`）
 - [ ] CR01 阶段 1 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR01.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 2）
 
@@ -36,10 +37,10 @@ description: "功能实现任务清单模板"
 
 **目的**：所有用户故事实现前必须完成的基础能力
 
-- [ ] T004 搭建 API 路由骨架（`/code/<project>/app/api/`）
-- [ ] T005 [P] 实现共享 schema/types（`/code/<project>/lib/schema.ts`）
-- [ ] T006 [P] 搭建 JobStore 抽象（`/code/<project>/lib/jobstore/`）
-- [ ] T007 配置环境变量示例（`/code/<project>/.env.example`）
+- [ ] T004 搭建核心入口/接口骨架（按设计路径）
+- [ ] T005 [P] 实现共享类型/DTO/Schema（按设计路径）
+- [ ] T006 [P] 实现核心存储/适配层（如有）（按设计路径）
+- [ ] T007 配置环境变量示例/配置模板（`/code/<project>/`）
 - [ ] CR02 阶段 2 代码评审（使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR02.md`，模板：`skills/_templates/code-review.md`；通过后进入用户故事阶段）
 
 **检查点**：基础能力完成且代码评审通过后，用户故事可并行推进
@@ -54,15 +55,15 @@ description: "功能实现任务清单模板"
 
 ### 用户故事 1 的测试（强制 TDD，MECE）
 
-- [ ] T010 [P] [US1] API 测试：[endpoint]（`/code/<project>/tests/unit/...`）
-- [ ] T011 [P] [US1] 集成测试：[模块边界]（`/code/<project>/tests/integration/...`）
-- [ ] T012 [P] [US1] E2E 测试：[故事流程]（`/code/<project>/tests/e2e/...`）
+- [ ] T010 [P] [US1] API 测试：[endpoint]（按设计路径）
+- [ ] T011 [P] [US1] 集成测试：[模块边界]（按设计路径）
+- [ ] T012 [P] [US1] E2E 测试：[故事流程]（按设计路径）
 
 ### 用户故事 1 的实现
 
-- [ ] T013 [P] [US1] 实现 [module]（`/code/<project>/lib/...`）
-- [ ] T014 [US1] 实现 [API]（`/code/<project>/app/api/...`）
-- [ ] T015 [US1] 实现 [UI]（`/code/<project>/components/...`）
+- [ ] T013 [P] [US1] 实现 [module]（按设计路径）
+- [ ] T014 [US1] 实现 [API]（按设计路径）
+- [ ] T015 [US1] 实现 [UI]（按设计路径）
 - [ ] CR03 阶段 3 代码评审（覆盖 US1 测试与实现；使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR03.md`，模板：`skills/_templates/code-review.md`；通过后进入阶段 4）
 
 **检查点**：用户故事 1 可独立运行与测试，且代码评审通过
@@ -77,15 +78,15 @@ description: "功能实现任务清单模板"
 
 ### 用户故事 2 的测试（强制 TDD，MECE）
 
-- [ ] T020 [P] [US2] API 测试：[endpoint]（`/code/<project>/tests/unit/...`）
-- [ ] T021 [P] [US2] 集成测试：[模块边界]（`/code/<project>/tests/integration/...`）
-- [ ] T022 [P] [US2] E2E 测试：[故事流程]（`/code/<project>/tests/e2e/...`）
+- [ ] T020 [P] [US2] API 测试：[endpoint]（按设计路径）
+- [ ] T021 [P] [US2] 集成测试：[模块边界]（按设计路径）
+- [ ] T022 [P] [US2] E2E 测试：[故事流程]（按设计路径）
 
 ### 用户故事 2 的实现
 
-- [ ] T023 [P] [US2] 实现 [module]（`/code/<project>/lib/...`）
-- [ ] T024 [US2] 实现 [API]（`/code/<project>/app/api/...`）
-- [ ] T025 [US2] 实现 [UI]（`/code/<project>/components/...`）
+- [ ] T023 [P] [US2] 实现 [module]（按设计路径）
+- [ ] T024 [US2] 实现 [API]（按设计路径）
+- [ ] T025 [US2] 实现 [UI]（按设计路径）
 - [ ] CR04 阶段 4 代码评审（覆盖 US2 测试与实现；使用 `vibe-code-review`；产出：`requirements/<feature>/reviews/CR04.md`，模板：`skills/_templates/code-review.md`；通过后进入下一阶段）
 
 **检查点**：用户故事 2 可独立运行与测试，且代码评审通过

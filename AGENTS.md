@@ -21,11 +21,12 @@
 - 非目标明确（YAGNI 约束）。
 
 ## 技能路由（按需求分发）
+- 项目初始化/空项目：`vibe-project-init` → 初始化 `context/*` 与基础说明
 - 新需求或目标不清晰：`vibe-requirement-clarification` → 产出 `requirements/<feature>/spec.md`
 - 交互/状态流未明确：`vibe-ux-flow-design` → 产出 `requirements/<feature>/ux.md`
 - 需要技术方案：`vibe-technical-design` → 产出 `requirements/<feature>/design.md`
 - 方案评审与签字：`vibe-design-review` → 更新 `requirements/<feature>/review.md`
-- 任务拆解：`vibe-task-decomposition` → 产出 `requirements/<feature>/tasks/*.md`
+- 任务拆解：`vibe-task-decomposition` → 产出 `requirements/<feature>/tasks.md`
 - 单任务实现：`vibe-task-execution` → 记录 `changes.md` + 更新 `status.md`
 - 验收与交付：`vibe-acceptance-verification` → 验收通过后进入 `accept`
 - 验收后沉淀：`vibe-context-refresh` → 更新 `context/*`
@@ -37,7 +38,7 @@
 - 代码评审流：使用 `vibe-code-review`（规则已内嵌，无需外部 skill）。
 
 ## 任务执行规则
-- 每个任务必须使用 `requirements/<feature>/tasks/*.md`。任务必须包含：
+- 每个任务必须使用 `requirements/<feature>/tasks.md`。任务必须包含：
   - 与 spec 对应的清晰目标
   - 可执行步骤（初级工程师可完成）
   - 至少 1 条自动化验收检查
